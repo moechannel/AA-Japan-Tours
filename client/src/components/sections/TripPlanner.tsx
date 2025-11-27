@@ -87,9 +87,22 @@ export function TripPlanner() {
     <section id="planner" className="py-24 bg-background">
       <div className="container px-4 md:px-6 mx-auto max-w-2xl">
         
-        <div className="text-center mb-12">
+        <div className="text-center mb-8">
           <h2 className="text-3xl md:text-5xl font-serif font-bold mb-4 text-primary">Configure Your Trip</h2>
           <p className="text-muted-foreground text-lg">Customize your experience with a few taps.</p>
+        </div>
+
+        <div className="mb-8 text-center">
+            <Button 
+              size="lg" 
+              className="w-full rounded-full h-14 text-lg font-medium bg-primary text-white hover:bg-primary/90"
+              onClick={submitPlan}
+            >
+              Request Quote
+            </Button>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Your configuration will be sent to our team for a custom estimate.
+            </p>
         </div>
 
         <div className="bg-[#1C1C1E] rounded-xl overflow-hidden shadow-2xl border border-[#38383A]">
@@ -178,19 +191,6 @@ export function TripPlanner() {
               />
             } 
           />
-        </div>
-
-        <div className="mt-8 text-center">
-            <Button 
-              size="lg" 
-              className="w-full rounded-full h-14 text-lg font-medium bg-primary text-white hover:bg-primary/90"
-              onClick={submitPlan}
-            >
-              Request Quote
-            </Button>
-            <p className="mt-4 text-sm text-muted-foreground">
-              Your configuration will be sent to our team for a custom estimate.
-            </p>
         </div>
 
       </div>
