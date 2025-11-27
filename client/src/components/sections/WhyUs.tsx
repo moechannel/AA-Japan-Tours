@@ -42,6 +42,17 @@ export function WhyUs() {
                 </div>
               ))}
             </div>
+
+            <div className="mt-8 p-6 bg-primary/5 rounded-xl border border-primary/10">
+              <h4 className="font-bold text-primary mb-2">Pricing Transparency</h4>
+              <p className="text-sm text-muted-foreground mb-2">We provide a clear, upfront estimate that includes:</p>
+              <ul className="text-sm text-primary/80 grid grid-cols-2 gap-2">
+                <li>• Vehicle cost</li>
+                <li>• Guide fee</li>
+                <li>• Activities / Tickets</li>
+                <li>• Service fee (25–30%)</li>
+              </ul>
+            </div>
           </div>
 
         </div>
