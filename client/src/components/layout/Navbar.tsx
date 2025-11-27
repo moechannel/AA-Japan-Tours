@@ -1,0 +1,101 @@
+import { useState, useEffect } from "react";
+import { Link } from "wouter";
+import { Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+export function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const navLinks = [
+    { name: "Services", href: "#services" },
+    { name: "Vehicles", href: "#vehicles" },
+    { name: "Process", href: "#process" },
+    { name: "Why Us", href: "#why-us" },
+  ];
+
+  return (
+    <nav
+      className={cn(
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out px-6 md:px-12 py-4",
+        isScrolled
+          ? "bg-background/95 backdrop-blur-md border-b shadow-sm py-3"
+          : "bg-transparent text-white py-6"
+      )}
+    >
+      <div className="max-w-7xl mx-auto flex items-center justify-between">
+        {/* Logo */}
+        <Link href="/">
+          <span className={cn("font-serif text-2xl font-bold tracking-tight cursor-pointer", isScrolled ? "text-primary" : "text-white")}>
+            AA Japan Travel
+          </span>
+        </Link>
+
+        {/* Desktop Nav */}
+        <div className="hidden md:flex items-center gap-8">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              className={cn(
+                "text-sm font-medium transition-colors hover:text-primary/80",
+                isScrolled ? "text-foreground" : "text-white/90 hover:text-white"
+              )}
+            >
+              {link.name}
+            </a>
+          ))}
+          <Button 
+            className={cn(
+              "rounded-full px-6",
+              !isScrolled && "bg-white text-primary hover:bg-white/90"
+            )}
+            asChild
+          >
+            <a href="#contact">Plan My Trip</a>
+          </Button>
+        </div>
+
+        {/* Mobile Toggle */}
+        <button
+          className="md:hidden p-2"
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+        >
+          {isMobileMenuOpen ? (
+            <X className={cn("w-6 h-6", isScrolled ? "text-foreground" : "text-white")} />
+          ) : (
+            <Menu className={cn("w-6 h-6", isScrolled ? "text-foreground" : "text-white")} />
+          )}
+        </button>
+      </div>
+
+      {/* Mobile Menu */}
+      {isMobileMenuOpen && (
+        <div className="absolute top-full left-0 right-0 bg-background border-b p-6 md:hidden flex flex-col gap-4 shadow-xl animate-in slide-in-from-top-5">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              className="text-lg font-medium text-foreground py-2 border-b border-border/50"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              {link.name}
+            </a>
+          ))}
+          <Button className="w-full mt-2" asChild onClick={() => setIsMobileMenuOpen(false)}>
+            <a href="#contact">Plan My Trip</a>
+          </Button>
+        </div>
+      )}
+    </nav>
+  );
+}

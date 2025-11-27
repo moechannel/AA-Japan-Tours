@@ -1,0 +1,142 @@
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Card, CardContent } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { useToast } from "@/hooks/use-toast";
+
+const formSchema = z.object({
+  name: z.string().min(2, "Name is required"),
+  email: z.string().email("Invalid email address"),
+  dates: z.string().min(2, "Travel dates are required"),
+  guests: z.string().min(1, "Number of guests is required"),
+  message: z.string().optional(),
+});
+
+export function Contact() {
+  const { toast } = useToast();
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      dates: "",
+      guests: "",
+      message: "",
+    },
+  });
+
+  function onSubmit(values: z.infer<typeof formSchema>) {
+    console.log(values);
+    toast({
+      title: "Inquiry Sent!",
+      description: "We'll get back to you with an estimate within 24-48 hours.",
+    });
+    form.reset();
+  }
+
+  return (
+    <section id="contact" className="py-24 bg-muted/30">
+      <div className="container px-4 md:px-6 mx-auto max-w-4xl">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-5xl font-serif font-bold mb-6 text-primary">Start Your Journey</h2>
+          <p className="text-muted-foreground text-lg">
+            Tell us about your trip. We'll build the perfect plan for you.
+          </p>
+        </div>
+
+        <Card className="border-none shadow-xl bg-white/80 backdrop-blur-sm">
+          <CardContent className="p-8 md:p-12">
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Full Name</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Jane Doe" {...field} className="bg-white border-input/50" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Email Address</FormLabel>
+                        <FormControl>
+                          <Input placeholder="jane@example.com" {...field} className="bg-white border-input/50" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <FormField
+                    control={form.control}
+                    name="dates"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Travel Dates (Approx)</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Oct 15 - Oct 25, 2024" {...field} className="bg-white border-input/50" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="guests"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Number of Guests</FormLabel>
+                        <FormControl>
+                          <Input placeholder="4 Adults, 2 Children" {...field} className="bg-white border-input/50" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <FormField
+                  control={form.control}
+                  name="message"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Destinations & Interests</FormLabel>
+                      <FormControl>
+                        <Textarea 
+                          placeholder="We want to see Tokyo, Mt Fuji, and maybe Kyoto. We love food and history." 
+                          className="min-h-[120px] bg-white border-input/50 resize-none" 
+                          {...field} 
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <Button type="submit" size="lg" className="w-full md:w-auto px-8 text-base">
+                  Request Free Quote
+                </Button>
+              </form>
+            </Form>
+          </CardContent>
+        </Card>
+      </div>
+    </section>
+  );
+}
