@@ -1,13 +1,15 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
+import { useTripConfig } from "@/contexts/TripContext";
+import { Loader2 } from "lucide-react";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -19,6 +21,9 @@ const formSchema = z.object({
 
 export function Contact() {
   const { toast } = useToast();
+  const { config } = useTripConfig();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -30,13 +35,42 @@ export function Contact() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    toast({
-      title: "Inquiry Sent!",
-      description: "We'll get back to you with an estimate within 24-48 hours.",
-    });
-    form.reset();
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("/api/trip-inquiries", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...values,
+          vehicleType: config.vehicleType,
+          hasGuide: config.hasGuide,
+          hasRestaurants: config.hasRestaurants,
+          hasTickets: config.hasTickets,
+          hasVip: config.hasVip,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to submit inquiry");
+      }
+
+      toast({
+        title: "Inquiry Sent Successfully!",
+        description: "We'll get back to you with a custom estimate within 24-48 hours.",
+      });
+      form.reset();
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to submit your inquiry. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -129,8 +163,14 @@ export function Contact() {
                   )}
                 />
 
-                <Button type="submit" size="lg" className="w-full md:w-auto px-8 text-base">
-                  Request Free Quote
+                <Button 
+                  type="submit" 
+                  size="lg" 
+                  className="w-full md:w-auto px-8 text-base"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                  {isSubmitting ? "Submitting..." : "Request Free Quote"}
                 </Button>
               </form>
             </Form>

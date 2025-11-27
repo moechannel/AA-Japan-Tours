@@ -1,11 +1,10 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { ChevronRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import { useToast } from "@/hooks/use-toast";
+import { useTripConfig } from "@/contexts/TripContext";
 
 import sedanImage from "@assets/generated_images/luxury_black_sedan_tokyo.png";
 import vanImage from "@assets/generated_images/luxury_black_van_at_ryokan.png";
@@ -36,22 +35,16 @@ const vehicles = [
 ];
 
 export function TripPlanner() {
-  const [vehicle, setVehicle] = useState<string | null>("sedan"); // Default to sedan
-  const [isGuideEnabled, setIsGuideEnabled] = useState(false);
-  const [isRestaurantEnabled, setIsRestaurantEnabled] = useState(false);
-  const [isTicketsEnabled, setIsTicketsEnabled] = useState(false);
-  const [isVipEnabled, setIsVipEnabled] = useState(false);
+  const { config, updateConfig } = useTripConfig();
   const [isVehicleModalOpen, setIsVehicleModalOpen] = useState(false);
-  
-  const { toast } = useToast();
 
-  const selectedVehicle = vehicles.find(v => v.id === vehicle);
+  const selectedVehicle = vehicles.find(v => v.id === config.vehicleType);
 
-  const submitPlan = () => {
-    toast({
-      title: "Configuration Saved",
-      description: "We've updated your trip preferences.",
-    });
+  const scrollToContact = () => {
+    const contactSection = document.getElementById("contact");
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   const SettingRow = ({ 
@@ -96,12 +89,12 @@ export function TripPlanner() {
             <Button 
               size="lg" 
               className="w-full rounded-full h-14 text-lg font-medium bg-primary text-white hover:bg-primary/90"
-              onClick={submitPlan}
+              onClick={scrollToContact}
             >
               Request Quote
             </Button>
             <p className="mt-4 text-sm text-muted-foreground">
-              Your configuration will be sent to our team for a custom estimate.
+              Complete the contact form below with your trip configuration.
             </p>
         </div>
 
@@ -128,10 +121,10 @@ export function TripPlanner() {
                     key={v.id}
                     className={cn(
                       "flex items-center gap-4 p-3 rounded-lg cursor-pointer border transition-all",
-                      vehicle === v.id ? "bg-[#2C2C2E] border-primary" : "border-transparent hover:bg-[#2C2C2E]"
+                      config.vehicleType === v.id ? "bg-[#2C2C2E] border-primary" : "border-transparent hover:bg-[#2C2C2E]"
                     )}
                     onClick={() => {
-                      setVehicle(v.id);
+                      updateConfig({ vehicleType: v.id });
                       setIsVehicleModalOpen(false);
                     }}
                   >
@@ -140,7 +133,7 @@ export function TripPlanner() {
                       <div className="font-bold">{v.name}</div>
                       <div className="text-xs text-gray-400">{v.capacity}</div>
                     </div>
-                    {vehicle === v.id && <Check className="text-primary w-5 h-5" />}
+                    {config.vehicleType === v.id && <Check className="text-primary w-5 h-5" />}
                   </div>
                 ))}
               </div>
@@ -152,8 +145,8 @@ export function TripPlanner() {
             label="English Speaking Guide" 
             control={
               <Switch 
-                checked={isGuideEnabled} 
-                onCheckedChange={setIsGuideEnabled} 
+                checked={config.hasGuide} 
+                onCheckedChange={(checked) => updateConfig({ hasGuide: checked })} 
                 className="data-[state=checked]:bg-[#34C759]"
               />
             } 
@@ -163,8 +156,8 @@ export function TripPlanner() {
             label="Restaurant Reservations" 
             control={
               <Switch 
-                checked={isRestaurantEnabled} 
-                onCheckedChange={setIsRestaurantEnabled} 
+                checked={config.hasRestaurants} 
+                onCheckedChange={(checked) => updateConfig({ hasRestaurants: checked })} 
                 className="data-[state=checked]:bg-[#34C759]"
               />
             } 
@@ -174,8 +167,8 @@ export function TripPlanner() {
             label="Ticket Booking" 
             control={
               <Switch 
-                checked={isTicketsEnabled} 
-                onCheckedChange={setIsTicketsEnabled} 
+                checked={config.hasTickets} 
+                onCheckedChange={(checked) => updateConfig({ hasTickets: checked })} 
                 className="data-[state=checked]:bg-[#34C759]"
               />
             } 
@@ -185,8 +178,8 @@ export function TripPlanner() {
             label="Special Access / VIP" 
             control={
               <Switch 
-                checked={isVipEnabled} 
-                onCheckedChange={setIsVipEnabled} 
+                checked={config.hasVip} 
+                onCheckedChange={(checked) => updateConfig({ hasVip: checked })} 
                 className="data-[state=checked]:bg-[#34C759]"
               />
             } 

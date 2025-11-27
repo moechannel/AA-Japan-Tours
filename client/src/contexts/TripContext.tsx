@@ -1,0 +1,44 @@
+import React, { createContext, useContext, useState, ReactNode } from "react";
+
+interface TripConfig {
+  vehicleType: string;
+  hasGuide: boolean;
+  hasRestaurants: boolean;
+  hasTickets: boolean;
+  hasVip: boolean;
+}
+
+interface TripContextType {
+  config: TripConfig;
+  updateConfig: (updates: Partial<TripConfig>) => void;
+}
+
+const TripContext = createContext<TripContextType | undefined>(undefined);
+
+export function TripProvider({ children }: { children: ReactNode }) {
+  const [config, setConfig] = useState<TripConfig>({
+    vehicleType: "sedan",
+    hasGuide: false,
+    hasRestaurants: false,
+    hasTickets: false,
+    hasVip: false,
+  });
+
+  const updateConfig = (updates: Partial<TripConfig>) => {
+    setConfig(prev => ({ ...prev, ...updates }));
+  };
+
+  return (
+    <TripContext.Provider value={{ config, updateConfig }}>
+      {children}
+    </TripContext.Provider>
+  );
+}
+
+export function useTripConfig() {
+  const context = useContext(TripContext);
+  if (!context) {
+    throw new Error("useTripConfig must be used within TripProvider");
+  }
+  return context;
+}
