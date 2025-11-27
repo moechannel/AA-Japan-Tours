@@ -2,7 +2,6 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { Services } from "@/components/sections/Services";
 import { Destinations } from "@/components/sections/Destinations";
-import { Process } from "@/components/sections/Process";
 import { TripPlanner } from "@/components/sections/TripPlanner";
 import { WhyUs } from "@/components/sections/WhyUs";
 import { Contact } from "@/components/sections/Contact";
@@ -13,9 +12,9 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <TripPlanner />
         <Services />
         <Destinations />
-        <TripPlanner />
         <WhyUs />
         <Contact />
       </main>
