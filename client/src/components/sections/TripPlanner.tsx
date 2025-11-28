@@ -1,44 +1,58 @@
 import { useState } from "react";
-import { ChevronRight, Check } from "lucide-react";
+import { ChevronRight, Check, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { useTripConfig } from "@/contexts/TripContext";
 
-import sedanImage from "@assets/generated_images/luxury_black_sedan_tokyo.png";
 import vanImage from "@assets/generated_images/luxury_black_van_at_ryokan.png";
+import sedanImage from "@assets/generated_images/luxury_black_sedan_tokyo.png";
 import busImage from "@assets/generated_images/modern_tour_bus_japan.png";
 
 const vehicles = [
   {
-    id: "sedan",
-    name: "Luxury Sedan",
-    capacity: "1-3 Passengers",
-    desc: "Perfect for couples or solo executives.",
+    id: "luxury-van",
+    name: "Luxury Van",
+    capacity: "1-4 Passengers",
+    price: 550,
+    desc: "Perfect for couples or small families.",
     image: sedanImage
   },
   {
-    id: "van",
+    id: "executive-van",
     name: "Executive Van",
-    capacity: "4-8 Passengers",
+    capacity: "4-6 Passengers",
+    price: 660,
     desc: "Spacious comfort for families.",
     image: vanImage
   },
   {
-    id: "bus",
+    id: "mini-bus",
     name: "Private Mini Bus",
-    capacity: "9-18 Passengers",
-    desc: "Ideal for extended families or corporate groups.",
+    capacity: "8-19 Passengers",
+    price: 1200,
+    desc: "Ideal for large groups or corporate teams.",
     image: busImage
   }
 ];
+
+const GUIDE_PRICE = 600;
 
 export function TripPlanner() {
   const { config, updateConfig } = useTripConfig();
   const [isVehicleModalOpen, setIsVehicleModalOpen] = useState(false);
 
-  const selectedVehicle = vehicles.find(v => v.id === config.vehicleType);
+  const selectedVehicle = vehicles.find(v => v.id === config.vehicleType) || vehicles[0];
+
+  // Calculate total
+  const calculateTotal = () => {
+    let total = selectedVehicle.price;
+    if (config.hasGuide) {
+      total += GUIDE_PRICE;
+    }
+    return total;
+  };
 
   const scrollToContact = () => {
     const contactSection = document.getElementById("contact");
@@ -50,12 +64,14 @@ export function TripPlanner() {
   const SettingRow = ({ 
     label, 
     value, 
+    subtext,
     onClick, 
     hasArrow = false,
     control
   }: { 
     label: string, 
     value?: string, 
+    subtext?: string,
     onClick?: () => void, 
     hasArrow?: boolean,
     control?: React.ReactNode
@@ -63,11 +79,14 @@ export function TripPlanner() {
     <div 
       className={cn(
         "flex items-center justify-between p-4 bg-[#1C1C1E] active:bg-[#2C2C2E] transition-colors cursor-pointer border-b border-[#38383A] last:border-0",
-        !onClick && "cursor-default active:bg-[#1C1C1E]"
+        !onClick && !control && "cursor-default active:bg-[#1C1C1E]"
       )}
       onClick={onClick}
     >
-      <span className="text-white font-medium text-base">{label}</span>
+      <div className="flex flex-col">
+        <span className="text-white font-medium text-base">{label}</span>
+        {subtext && <span className="text-[#98989F] text-xs mt-0.5">{subtext}</span>}
+      </div>
       <div className="flex items-center gap-2">
         {value && <span className="text-[#98989F] text-base">{value}</span>}
         {control}
@@ -105,7 +124,8 @@ export function TripPlanner() {
               <div>
                 <SettingRow 
                   label="Private Vehicle" 
-                  value={selectedVehicle ? selectedVehicle.name : "Select"} 
+                  subtext={`From $${selectedVehicle.price}~`}
+                  value={selectedVehicle.name} 
                   hasArrow 
                   onClick={() => setIsVehicleModalOpen(true)}
                 />
@@ -132,6 +152,7 @@ export function TripPlanner() {
                     <div className="flex-1">
                       <div className="font-bold">{v.name}</div>
                       <div className="text-xs text-gray-400">{v.capacity}</div>
+                      <div className="text-sm text-[#34C759] font-medium">${v.price}~</div>
                     </div>
                     {config.vehicleType === v.id && <Check className="text-primary w-5 h-5" />}
                   </div>
@@ -140,9 +161,10 @@ export function TripPlanner() {
             </DialogContent>
           </Dialog>
 
-          {/* Toggles */}
+          {/* English Speaking Guide */}
           <SettingRow 
             label="English Speaking Guide" 
+            subtext={`$${GUIDE_PRICE}~`}
             control={
               <Switch 
                 checked={config.hasGuide} 
@@ -152,8 +174,10 @@ export function TripPlanner() {
             } 
           />
           
+          {/* Restaurant Reservations - Free */}
           <SettingRow 
             label="Restaurant Reservations" 
+            subtext="Free service"
             control={
               <Switch 
                 checked={config.hasRestaurants} 
@@ -163,27 +187,62 @@ export function TripPlanner() {
             } 
           />
 
+          {/* Ticket Booking - Direct Message */}
           <SettingRow 
             label="Ticket Booking" 
-            control={
-              <Switch 
-                checked={config.hasTickets} 
-                onCheckedChange={(checked) => updateConfig({ hasTickets: checked })} 
-                className="data-[state=checked]:bg-[#34C759]"
-              />
-            } 
+            subtext="15% commission fee"
+            value="Direct Message"
+            hasArrow
+            onClick={scrollToContact}
           />
 
-           <SettingRow 
+          {/* Special Access / VIP - Direct Message */}
+          <SettingRow 
             label="Special Access / VIP" 
-            control={
-              <Switch 
-                checked={config.hasVip} 
-                onCheckedChange={(checked) => updateConfig({ hasVip: checked })} 
-                className="data-[state=checked]:bg-[#34C759]"
-              />
-            } 
+            subtext="15% commission fee"
+            value="Direct Message"
+            hasArrow
+            onClick={scrollToContact}
           />
+        </div>
+
+        {/* Total Display */}
+        <div className="mt-6 bg-primary text-primary-foreground rounded-xl p-6 shadow-lg">
+          <div className="flex justify-between items-center">
+            <div>
+              <span className="text-sm opacity-80">Estimated Total</span>
+              <p className="text-3xl font-bold">${calculateTotal().toLocaleString()}~</p>
+              <span className="text-xs opacity-60">*Starting price per day. Final quote provided after inquiry.</span>
+            </div>
+            <Button 
+              size="lg"
+              variant="secondary"
+              className="rounded-full px-6"
+              onClick={scrollToContact}
+            >
+              Get Quote
+            </Button>
+          </div>
+          
+          {/* Summary */}
+          <div className="mt-4 pt-4 border-t border-white/20 text-sm space-y-1">
+            <div className="flex justify-between">
+              <span className="opacity-80">{selectedVehicle.name}</span>
+              <span>${selectedVehicle.price}~</span>
+            </div>
+            {config.hasGuide && (
+              <div className="flex justify-between">
+                <span className="opacity-80">English Speaking Guide</span>
+                <span>${GUIDE_PRICE}~</span>
+              </div>
+            )}
+            {config.hasRestaurants && (
+              <div className="flex justify-between">
+                <span className="opacity-80">Restaurant Reservations</span>
+                <span className="text-[#34C759]">Free</span>
+              </div>
+            )}
+          </div>
         </div>
 
       </div>

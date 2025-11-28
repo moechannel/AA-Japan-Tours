@@ -17,7 +17,7 @@ const TripContext = createContext<TripContextType | undefined>(undefined);
 
 export function TripProvider({ children }: { children: ReactNode }) {
   const [config, setConfig] = useState<TripConfig>({
-    vehicleType: "sedan",
+    vehicleType: "luxury-van",
     hasGuide: false,
     hasRestaurants: false,
     hasTickets: false,
