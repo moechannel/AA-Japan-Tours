@@ -264,43 +264,59 @@ export function TripPlanner() {
         </div>
 
         {/* Total Display */}
-        <div className="mt-6 bg-primary text-primary-foreground rounded-xl p-6 shadow-lg">
-          <div className="flex justify-between items-center">
-            <div>
-              <span className="text-sm opacity-80">Estimated Total</span>
-              <p className="text-3xl font-bold">
-                {calculateTotal() > 0 ? `$${calculateTotal().toLocaleString()}~` : "Select options"}
-              </p>
-              <span className="text-xs opacity-60">*Starting price per day. Final quote provided after inquiry.</span>
-            </div>
-            <Button 
-              size="lg"
-              variant="secondary"
-              className="rounded-full px-6"
-              onClick={scrollToContact}
-            >
-              Get Quote
-            </Button>
-          </div>
-          
-          {/* Summary */}
-          {(config.hasVehicle || config.hasGuide) && (
-            <div className="mt-4 pt-4 border-t border-white/20 text-sm space-y-1">
-              {config.hasVehicle && (
-                <div className="flex justify-between">
-                  <span className="opacity-80">{selectedVehicle.name}</span>
-                  <span>${selectedVehicle.price}~</span>
+        {(() => {
+          const hasHandlingFeeOnly = (config.hasRestaurants || config.hasTickets || config.hasVip) && 
+                                      !config.hasVehicle && !config.hasGuide;
+          return (
+            <div className={cn(
+              "mt-6 rounded-xl p-6 shadow-lg",
+              hasHandlingFeeOnly ? "bg-[#34C759] text-white" : "bg-primary text-primary-foreground"
+            )}>
+              <div className="flex justify-between items-center">
+                <div>
+                  <span className="text-sm opacity-80">Estimated Total</span>
+                  <p className="text-3xl font-bold">
+                    {calculateTotal() > 0 ? `$${calculateTotal().toLocaleString()}~` : 
+                     hasHandlingFeeOnly ? "Contact for Quote" : "Select options"}
+                  </p>
+                  <span className="text-xs opacity-60">
+                    {hasHandlingFeeOnly ? "*15% handling fee applies. Final quote provided after inquiry." : 
+                     "*Starting price per day. Final quote provided after inquiry."}
+                  </span>
+                </div>
+                <Button 
+                  size="lg"
+                  variant={hasHandlingFeeOnly ? "outline" : "secondary"}
+                  className={cn(
+                    "rounded-full px-6",
+                    hasHandlingFeeOnly && "bg-white text-[#34C759] hover:bg-white/90 border-white"
+                  )}
+                  onClick={scrollToContact}
+                >
+                  Get Quote
+                </Button>
+              </div>
+              
+              {/* Summary */}
+              {(config.hasVehicle || config.hasGuide) && (
+                <div className="mt-4 pt-4 border-t border-white/20 text-sm space-y-1">
+                  {config.hasVehicle && (
+                    <div className="flex justify-between">
+                      <span className="opacity-80">{selectedVehicle.name}</span>
+                      <span>${selectedVehicle.price}~</span>
+                    </div>
+                  )}
+                  {config.hasGuide && (
+                    <div className="flex justify-between">
+                      <span className="opacity-80">English Speaking Guide</span>
+                      <span>${GUIDE_PRICE}~</span>
+                    </div>
+                  )}
                 </div>
               )}
-              {config.hasGuide && (
-                <div className="flex justify-between">
-                  <span className="opacity-80">English Speaking Guide</span>
-                  <span>${GUIDE_PRICE}~</span>
-                </div>
-              )}
             </div>
-          )}
-        </div>
+          );
+        })()}
 
       </div>
     </section>
