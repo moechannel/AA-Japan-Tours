@@ -196,13 +196,17 @@ export function TripPlanner() {
             } 
           />
           
-          {/* Restaurant Reservations - Direct Message */}
+          {/* Restaurant Reservations */}
           <SettingRow 
             label="Restaurant Reservations" 
             subtext="15% handling fee"
-            value="Direct Message"
-            hasArrow
-            onClick={scrollToContact}
+            control={
+              <Switch 
+                checked={config.hasRestaurants} 
+                onCheckedChange={(checked) => updateConfig({ hasRestaurants: checked })} 
+                className="data-[state=checked]:bg-[#34C759]"
+              />
+            } 
           />
 
           {/* Ticket Booking */}
