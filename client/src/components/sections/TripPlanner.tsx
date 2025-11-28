@@ -205,22 +205,30 @@ export function TripPlanner() {
             onClick={scrollToContact}
           />
 
-          {/* Ticket Booking - Direct Message */}
+          {/* Ticket Booking */}
           <SettingRow 
             label="Ticket Booking" 
             subtext="15% handling fee"
-            value="Direct Message"
-            hasArrow
-            onClick={scrollToContact}
+            control={
+              <Switch 
+                checked={config.hasTickets} 
+                onCheckedChange={(checked) => updateConfig({ hasTickets: checked })} 
+                className="data-[state=checked]:bg-[#34C759]"
+              />
+            } 
           />
 
-          {/* Special Access / VIP - Direct Message */}
+          {/* Special Access / VIP */}
           <SettingRow 
             label="Special Access / VIP" 
             subtext="15% handling fee"
-            value="Direct Message"
-            hasArrow
-            onClick={scrollToContact}
+            control={
+              <Switch 
+                checked={config.hasVip} 
+                onCheckedChange={(checked) => updateConfig({ hasVip: checked })} 
+                className="data-[state=checked]:bg-[#34C759]"
+              />
+            } 
           />
         </div>
 
