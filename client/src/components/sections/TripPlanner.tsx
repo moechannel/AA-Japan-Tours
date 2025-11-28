@@ -10,6 +10,8 @@ import vanImage from "@assets/generated_images/luxury_black_van_at_ryokan.png";
 import sedanImage from "@assets/generated_images/luxury_black_sedan_tokyo.png";
 import busImage from "@assets/generated_images/modern_tour_bus_japan.png";
 
+const locations = ["Tokyo", "Osaka", "Kyoto", "Fuji", "Fukuoka"];
+
 const vehicles = [
   {
     id: "luxury-van",
@@ -42,6 +44,7 @@ const GUIDE_PRICE = 600;
 export function TripPlanner() {
   const { config, updateConfig } = useTripConfig();
   const [isVehicleModalOpen, setIsVehicleModalOpen] = useState(false);
+  const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
 
   const selectedVehicle = vehicles.find(v => v.id === config.vehicleType) || vehicles[0];
 
@@ -107,20 +110,44 @@ export function TripPlanner() {
           <p className="text-muted-foreground text-lg">Customize your experience with a few taps.</p>
         </div>
 
-        <div className="mb-8 text-center">
-            <Button 
-              size="lg" 
-              className="w-full rounded-full h-14 text-lg font-medium bg-primary text-white hover:bg-primary/90"
-              onClick={scrollToContact}
-            >
-              Request Quote
-            </Button>
-            <p className="mt-4 text-sm text-muted-foreground">
-              Complete the contact form below with your trip configuration.
-            </p>
-        </div>
-
         <div className="bg-[#1C1C1E] rounded-xl overflow-hidden shadow-2xl border border-[#38383A]">
+          {/* Location Selection */}
+          <Dialog open={isLocationModalOpen} onOpenChange={setIsLocationModalOpen}>
+            <DialogTrigger asChild>
+              <div>
+                <SettingRow 
+                  label="Location" 
+                  value={config.location} 
+                  hasArrow 
+                  onClick={() => setIsLocationModalOpen(true)}
+                />
+              </div>
+            </DialogTrigger>
+            <DialogContent className="bg-[#1C1C1E] border-[#38383A] text-white max-w-md">
+              <DialogHeader>
+                <DialogTitle>Select Location</DialogTitle>
+              </DialogHeader>
+              <div className="grid gap-2 mt-4">
+                {locations.map((loc) => (
+                  <div 
+                    key={loc}
+                    className={cn(
+                      "flex items-center justify-between p-4 rounded-lg cursor-pointer border transition-all",
+                      config.location === loc ? "bg-[#2C2C2E] border-primary" : "border-transparent hover:bg-[#2C2C2E]"
+                    )}
+                    onClick={() => {
+                      updateConfig({ location: loc });
+                      setIsLocationModalOpen(false);
+                    }}
+                  >
+                    <span className="font-medium">{loc}</span>
+                    {config.location === loc && <Check className="text-primary w-5 h-5" />}
+                  </div>
+                ))}
+              </div>
+            </DialogContent>
+          </Dialog>
+
           {/* Private Vehicle Toggle + Selection */}
           <div className="border-b border-[#38383A]">
             {/* Toggle row */}

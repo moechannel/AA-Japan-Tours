@@ -45,6 +45,7 @@ export function Contact() {
         },
         body: JSON.stringify({
           ...values,
+          location: config.location,
           hasVehicle: config.hasVehicle,
           vehicleType: config.vehicleType,
           hasGuide: config.hasGuide,

@@ -24,6 +24,7 @@ export const tripInquiries = pgTable("trip_inquiries", {
   dates: text("dates").notNull(),
   guests: text("guests").notNull(),
   message: text("message"),
+  location: text("location").notNull().default("Tokyo"),
   hasVehicle: boolean("has_vehicle").notNull().default(true),
   vehicleType: text("vehicle_type").notNull(),
   hasGuide: boolean("has_guide").notNull().default(false),
