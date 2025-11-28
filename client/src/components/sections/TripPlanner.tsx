@@ -196,23 +196,19 @@ export function TripPlanner() {
             } 
           />
           
-          {/* Restaurant Reservations - Free */}
+          {/* Restaurant Reservations - Direct Message */}
           <SettingRow 
             label="Restaurant Reservations" 
-            subtext="Free service"
-            control={
-              <Switch 
-                checked={config.hasRestaurants} 
-                onCheckedChange={(checked) => updateConfig({ hasRestaurants: checked })} 
-                className="data-[state=checked]:bg-[#34C759]"
-              />
-            } 
+            subtext="15% handling fee"
+            value="Direct Message"
+            hasArrow
+            onClick={scrollToContact}
           />
 
           {/* Ticket Booking - Direct Message */}
           <SettingRow 
             label="Ticket Booking" 
-            subtext="15% commission fee"
+            subtext="15% handling fee"
             value="Direct Message"
             hasArrow
             onClick={scrollToContact}
@@ -221,7 +217,7 @@ export function TripPlanner() {
           {/* Special Access / VIP - Direct Message */}
           <SettingRow 
             label="Special Access / VIP" 
-            subtext="15% commission fee"
+            subtext="15% handling fee"
             value="Direct Message"
             hasArrow
             onClick={scrollToContact}
@@ -249,7 +245,7 @@ export function TripPlanner() {
           </div>
           
           {/* Summary */}
-          {(config.hasVehicle || config.hasGuide || config.hasRestaurants) && (
+          {(config.hasVehicle || config.hasGuide) && (
             <div className="mt-4 pt-4 border-t border-white/20 text-sm space-y-1">
               {config.hasVehicle && (
                 <div className="flex justify-between">
@@ -261,12 +257,6 @@ export function TripPlanner() {
                 <div className="flex justify-between">
                   <span className="opacity-80">English Speaking Guide</span>
                   <span>${GUIDE_PRICE}~</span>
-                </div>
-              )}
-              {config.hasRestaurants && (
-                <div className="flex justify-between">
-                  <span className="opacity-80">Restaurant Reservations</span>
-                  <span className="text-[#34C759]">Free</span>
                 </div>
               )}
             </div>
