@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, ReactNode } from "react";
 
 interface TripConfig {
+  hasVehicle: boolean;
   vehicleType: string;
   hasGuide: boolean;
   hasRestaurants: boolean;
@@ -17,6 +18,7 @@ const TripContext = createContext<TripContextType | undefined>(undefined);
 
 export function TripProvider({ children }: { children: ReactNode }) {
   const [config, setConfig] = useState<TripConfig>({
+    hasVehicle: true,
     vehicleType: "luxury-van",
     hasGuide: false,
     hasRestaurants: false,

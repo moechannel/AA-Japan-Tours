@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronRight, Check, MessageCircle } from "lucide-react";
+import { ChevronRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -47,7 +47,10 @@ export function TripPlanner() {
 
   // Calculate total
   const calculateTotal = () => {
-    let total = selectedVehicle.price;
+    let total = 0;
+    if (config.hasVehicle) {
+      total += selectedVehicle.price;
+    }
     if (config.hasGuide) {
       total += GUIDE_PRICE;
     }
@@ -118,48 +121,67 @@ export function TripPlanner() {
         </div>
 
         <div className="bg-[#1C1C1E] rounded-xl overflow-hidden shadow-2xl border border-[#38383A]">
-          {/* Vehicle Selection Row */}
-          <Dialog open={isVehicleModalOpen} onOpenChange={setIsVehicleModalOpen}>
-            <DialogTrigger asChild>
-              <div>
-                <SettingRow 
-                  label="Private Vehicle" 
-                  subtext={`From $${selectedVehicle.price}~`}
-                  value={selectedVehicle.name} 
-                  hasArrow 
-                  onClick={() => setIsVehicleModalOpen(true)}
-                />
+          {/* Private Vehicle Toggle + Selection */}
+          <div className="border-b border-[#38383A]">
+            {/* Toggle row */}
+            <div className="flex items-center justify-between p-4 bg-[#1C1C1E]">
+              <div className="flex flex-col">
+                <span className="text-white font-medium text-base">Private Vehicle</span>
+                <span className="text-[#98989F] text-xs mt-0.5">From ${selectedVehicle.price}~</span>
               </div>
-            </DialogTrigger>
-            <DialogContent className="bg-[#1C1C1E] border-[#38383A] text-white max-w-md">
-              <DialogHeader>
-                <DialogTitle>Select Vehicle</DialogTitle>
-              </DialogHeader>
-              <div className="grid gap-4 mt-4">
-                {vehicles.map((v) => (
+              <Switch 
+                checked={config.hasVehicle} 
+                onCheckedChange={(checked) => updateConfig({ hasVehicle: checked })} 
+                className="data-[state=checked]:bg-[#34C759]"
+              />
+            </div>
+            
+            {/* Vehicle type selector - only show when vehicle is enabled */}
+            {config.hasVehicle && (
+              <Dialog open={isVehicleModalOpen} onOpenChange={setIsVehicleModalOpen}>
+                <DialogTrigger asChild>
                   <div 
-                    key={v.id}
-                    className={cn(
-                      "flex items-center gap-4 p-3 rounded-lg cursor-pointer border transition-all",
-                      config.vehicleType === v.id ? "bg-[#2C2C2E] border-primary" : "border-transparent hover:bg-[#2C2C2E]"
-                    )}
-                    onClick={() => {
-                      updateConfig({ vehicleType: v.id });
-                      setIsVehicleModalOpen(false);
-                    }}
+                    className="flex items-center justify-between p-4 pl-8 bg-[#2C2C2E] cursor-pointer active:bg-[#3C3C3E] transition-colors"
+                    onClick={() => setIsVehicleModalOpen(true)}
                   >
-                    <img src={v.image} alt={v.name} className="w-16 h-12 object-cover rounded-md" />
-                    <div className="flex-1">
-                      <div className="font-bold">{v.name}</div>
-                      <div className="text-xs text-gray-400">{v.capacity}</div>
-                      <div className="text-sm text-[#34C759] font-medium">${v.price}~</div>
+                    <span className="text-[#98989F] text-sm">Vehicle Type</span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-white text-sm">{selectedVehicle.name}</span>
+                      <ChevronRight className="text-[#98989F] w-5 h-5 opacity-50" />
                     </div>
-                    {config.vehicleType === v.id && <Check className="text-primary w-5 h-5" />}
                   </div>
-                ))}
-              </div>
-            </DialogContent>
-          </Dialog>
+                </DialogTrigger>
+                <DialogContent className="bg-[#1C1C1E] border-[#38383A] text-white max-w-md">
+                  <DialogHeader>
+                    <DialogTitle>Select Vehicle</DialogTitle>
+                  </DialogHeader>
+                  <div className="grid gap-4 mt-4">
+                    {vehicles.map((v) => (
+                      <div 
+                        key={v.id}
+                        className={cn(
+                          "flex items-center gap-4 p-3 rounded-lg cursor-pointer border transition-all",
+                          config.vehicleType === v.id ? "bg-[#2C2C2E] border-primary" : "border-transparent hover:bg-[#2C2C2E]"
+                        )}
+                        onClick={() => {
+                          updateConfig({ vehicleType: v.id });
+                          setIsVehicleModalOpen(false);
+                        }}
+                      >
+                        <img src={v.image} alt={v.name} className="w-16 h-12 object-cover rounded-md" />
+                        <div className="flex-1">
+                          <div className="font-bold">{v.name}</div>
+                          <div className="text-xs text-gray-400">{v.capacity}</div>
+                          <div className="text-sm text-[#34C759] font-medium">${v.price}~</div>
+                        </div>
+                        {config.vehicleType === v.id && <Check className="text-primary w-5 h-5" />}
+                      </div>
+                    ))}
+                  </div>
+                </DialogContent>
+              </Dialog>
+            )}
+          </div>
 
           {/* English Speaking Guide */}
           <SettingRow 
@@ -211,7 +233,9 @@ export function TripPlanner() {
           <div className="flex justify-between items-center">
             <div>
               <span className="text-sm opacity-80">Estimated Total</span>
-              <p className="text-3xl font-bold">${calculateTotal().toLocaleString()}~</p>
+              <p className="text-3xl font-bold">
+                {calculateTotal() > 0 ? `$${calculateTotal().toLocaleString()}~` : "Select options"}
+              </p>
               <span className="text-xs opacity-60">*Starting price per day. Final quote provided after inquiry.</span>
             </div>
             <Button 
@@ -225,24 +249,28 @@ export function TripPlanner() {
           </div>
           
           {/* Summary */}
-          <div className="mt-4 pt-4 border-t border-white/20 text-sm space-y-1">
-            <div className="flex justify-between">
-              <span className="opacity-80">{selectedVehicle.name}</span>
-              <span>${selectedVehicle.price}~</span>
+          {(config.hasVehicle || config.hasGuide || config.hasRestaurants) && (
+            <div className="mt-4 pt-4 border-t border-white/20 text-sm space-y-1">
+              {config.hasVehicle && (
+                <div className="flex justify-between">
+                  <span className="opacity-80">{selectedVehicle.name}</span>
+                  <span>${selectedVehicle.price}~</span>
+                </div>
+              )}
+              {config.hasGuide && (
+                <div className="flex justify-between">
+                  <span className="opacity-80">English Speaking Guide</span>
+                  <span>${GUIDE_PRICE}~</span>
+                </div>
+              )}
+              {config.hasRestaurants && (
+                <div className="flex justify-between">
+                  <span className="opacity-80">Restaurant Reservations</span>
+                  <span className="text-[#34C759]">Free</span>
+                </div>
+              )}
             </div>
-            {config.hasGuide && (
-              <div className="flex justify-between">
-                <span className="opacity-80">English Speaking Guide</span>
-                <span>${GUIDE_PRICE}~</span>
-              </div>
-            )}
-            {config.hasRestaurants && (
-              <div className="flex justify-between">
-                <span className="opacity-80">Restaurant Reservations</span>
-                <span className="text-[#34C759]">Free</span>
-              </div>
-            )}
-          </div>
+          )}
         </div>
 
       </div>
