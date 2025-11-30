@@ -2,6 +2,7 @@ import { CheckCircle2 } from "lucide-react";
 import mtFujiImage from "@assets/generated_images/mt_fuji_with_cherry_blossoms.png";
 import templeImage from "@assets/generated_images/tourists_at_japanese_temple.png";
 import busImage from "@assets/website用写真_1764474805895.png";
+import pagodaImage from "@assets/generated_images/mt_fuji_pagoda_cherry_blossoms.png";
 
 const reasons = [
   "Tokyo specialists with 10+ years of experience",
@@ -18,22 +19,34 @@ export function WhyUs() {
         <div className="grid md:grid-cols-2 gap-16 items-center">
           
           <div className="space-y-4">
-            <div className="grid grid-cols-3 gap-4">
+            {/* Large bus photo on top */}
+            <div className="rounded-xl overflow-hidden shadow-lg">
+              <img src={busImage} alt="Tour bus service" className="w-full h-48 object-cover" />
+            </div>
+            
+            {/* 3 smaller equal photos */}
+            <div className="grid grid-cols-3 gap-3">
               <div className="rounded-xl overflow-hidden shadow-lg">
-                <img src={mtFujiImage} alt="Mt Fuji" className="w-full h-48 object-cover hover:scale-105 transition-transform duration-300" />
+                <img src={mtFujiImage} alt="Mt Fuji" className="w-full h-28 object-cover hover:scale-105 transition-transform duration-300" />
               </div>
               <div className="rounded-xl overflow-hidden shadow-lg">
-                <img src={templeImage} alt="Temple visit experience" className="w-full h-48 object-cover hover:scale-105 transition-transform duration-300" />
+                <img src={templeImage} alt="Temple visit experience" className="w-full h-28 object-cover hover:scale-105 transition-transform duration-300" />
               </div>
               <div className="rounded-xl overflow-hidden shadow-lg">
-                <img src={busImage} alt="Tour bus service" className="w-full h-48 object-cover hover:scale-105 transition-transform duration-300" />
+                <img src={mtFujiImage} alt="Mt Fuji cherry blossoms" className="w-full h-28 object-cover hover:scale-105 transition-transform duration-300" />
               </div>
             </div>
             
-            <div className="bg-white p-4 rounded-xl shadow-lg">
+            {/* Quote */}
+            <div className="bg-secondary/10 p-4 rounded-xl">
               <p className="font-serif text-lg font-bold text-primary italic text-center">
                 "Your Trip, Managed by Tokyo Experts"
               </p>
+            </div>
+            
+            {/* Large scenic photo at bottom */}
+            <div className="rounded-xl overflow-hidden shadow-lg">
+              <img src={pagodaImage} alt="Mt Fuji with pagoda" className="w-full h-48 object-cover" />
             </div>
           </div>
 
