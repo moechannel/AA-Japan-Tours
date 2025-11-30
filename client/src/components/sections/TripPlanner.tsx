@@ -261,11 +261,24 @@ export function TripPlanner() {
               />
             } 
           />
+
+          {/* Cultural Experience */}
+          <SettingRow 
+            label="Cultural Experience" 
+            subtext="20% handling fee"
+            control={
+              <Switch 
+                checked={config.hasCulture} 
+                onCheckedChange={(checked) => updateConfig({ hasCulture: checked })} 
+                className="data-[state=checked]:bg-[#34C759]"
+              />
+            } 
+          />
         </div>
 
         {/* Total Display */}
         {(() => {
-          const hasHandlingFeeOnly = (config.hasRestaurants || config.hasTickets || config.hasVip) && 
+          const hasHandlingFeeOnly = (config.hasRestaurants || config.hasTickets || config.hasVip || config.hasCulture) && 
                                       !config.hasVehicle && !config.hasGuide;
           return (
             <div className={cn(

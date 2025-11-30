@@ -31,6 +31,7 @@ export const tripInquiries = pgTable("trip_inquiries", {
   hasRestaurants: boolean("has_restaurants").notNull().default(false),
   hasTickets: boolean("has_tickets").notNull().default(false),
   hasVip: boolean("has_vip").notNull().default(false),
+  hasCulture: boolean("has_culture").notNull().default(false),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 

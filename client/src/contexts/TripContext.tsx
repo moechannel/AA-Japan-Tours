@@ -8,6 +8,7 @@ interface TripConfig {
   hasRestaurants: boolean;
   hasTickets: boolean;
   hasVip: boolean;
+  hasCulture: boolean;
 }
 
 interface TripContextType {
@@ -26,6 +27,7 @@ export function TripProvider({ children }: { children: ReactNode }) {
     hasRestaurants: false,
     hasTickets: false,
     hasVip: false,
+    hasCulture: false,
   });
 
   const updateConfig = (updates: Partial<TripConfig>) => {
