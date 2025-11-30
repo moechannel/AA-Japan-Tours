@@ -53,6 +53,7 @@ export function Contact() {
           hasTickets: config.hasTickets,
           hasVip: config.hasVip,
           hasCulture: config.hasCulture,
+          cultureExperiences: config.cultureExperiences,
         }),
       });
 

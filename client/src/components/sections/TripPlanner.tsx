@@ -12,6 +12,14 @@ import busImage from "@assets/generated_images/modern_tour_bus_japan.png";
 
 const locations = ["Tokyo", "Osaka", "Kyoto", "Fuji", "Fukuoka"];
 
+const cultureOptions = [
+  "Tea Ceremony Experience",
+  "Kimono Dressing & Stroll",
+  "Calligraphy Class",
+  "Samurai & Katana Experience",
+  "Traditional Japanese Garden Tour"
+];
+
 const vehicles = [
   {
     id: "luxury-van",
@@ -45,6 +53,16 @@ export function TripPlanner() {
   const { config, updateConfig } = useTripConfig();
   const [isVehicleModalOpen, setIsVehicleModalOpen] = useState(false);
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
+  const [isCultureModalOpen, setIsCultureModalOpen] = useState(false);
+
+  const toggleCultureExperience = (experience: string) => {
+    const current = config.cultureExperiences;
+    if (current.includes(experience)) {
+      updateConfig({ cultureExperiences: current.filter(e => e !== experience) });
+    } else {
+      updateConfig({ cultureExperiences: [...current, experience] });
+    }
+  };
 
   const selectedVehicle = vehicles.find(v => v.id === config.vehicleType) || vehicles[0];
 
@@ -262,18 +280,78 @@ export function TripPlanner() {
             } 
           />
 
-          {/* Cultural Experience */}
-          <SettingRow 
-            label="Cultural Experience" 
-            subtext="20% handling fee"
-            control={
+          {/* Cultural Experience Toggle + Selection */}
+          <div className="border-b border-[#38383A] last:border-0">
+            {/* Toggle row */}
+            <div className="flex items-center justify-between p-4 bg-[#1C1C1E]">
+              <div className="flex flex-col">
+                <span className="text-white font-medium text-base">Cultural Experience</span>
+                <span className="text-[#98989F] text-xs mt-0.5">20% handling fee</span>
+              </div>
               <Switch 
                 checked={config.hasCulture} 
-                onCheckedChange={(checked) => updateConfig({ hasCulture: checked })} 
+                onCheckedChange={(checked) => {
+                  updateConfig({ hasCulture: checked });
+                  if (!checked) {
+                    updateConfig({ cultureExperiences: [] });
+                  }
+                }} 
                 className="data-[state=checked]:bg-[#34C759]"
               />
-            } 
-          />
+            </div>
+            
+            {/* Experience selector - only show when culture is enabled */}
+            {config.hasCulture && (
+              <Dialog open={isCultureModalOpen} onOpenChange={setIsCultureModalOpen}>
+                <DialogTrigger asChild>
+                  <div 
+                    className="flex items-center justify-between p-4 pl-8 bg-[#2C2C2E] cursor-pointer active:bg-[#3C3C3E] transition-colors"
+                    onClick={() => setIsCultureModalOpen(true)}
+                  >
+                    <span className="text-[#98989F] text-sm">Select Experiences</span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-white text-sm">
+                        {config.cultureExperiences.length > 0 
+                          ? `${config.cultureExperiences.length} selected` 
+                          : "Choose"}
+                      </span>
+                      <ChevronRight className="text-[#98989F] w-5 h-5 opacity-50" />
+                    </div>
+                  </div>
+                </DialogTrigger>
+                <DialogContent className="bg-[#1C1C1E] border-[#38383A] text-white max-w-md">
+                  <DialogHeader>
+                    <DialogTitle>Select Cultural Experiences</DialogTitle>
+                  </DialogHeader>
+                  <div className="grid gap-2 mt-4">
+                    {cultureOptions.map((option) => (
+                      <div 
+                        key={option}
+                        className={cn(
+                          "flex items-center justify-between p-4 rounded-lg cursor-pointer border transition-all",
+                          config.cultureExperiences.includes(option) 
+                            ? "bg-[#2C2C2E] border-primary" 
+                            : "border-transparent hover:bg-[#2C2C2E]"
+                        )}
+                        onClick={() => toggleCultureExperience(option)}
+                      >
+                        <span className="font-medium text-sm">{option}</span>
+                        {config.cultureExperiences.includes(option) && (
+                          <Check className="text-primary w-5 h-5" />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                  <Button 
+                    className="mt-4 w-full"
+                    onClick={() => setIsCultureModalOpen(false)}
+                  >
+                    Done
+                  </Button>
+                </DialogContent>
+              </Dialog>
+            )}
+          </div>
         </div>
 
         {/* Total Display */}
