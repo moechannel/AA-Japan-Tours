@@ -1,7 +1,7 @@
 import { CheckCircle2 } from "lucide-react";
 import mtFujiImage from "@assets/generated_images/mt_fuji_with_cherry_blossoms.png";
 import templeImage from "@assets/generated_images/tourists_at_japanese_temple.png";
-import cherryBlossomRoadImage from "@assets/generated_images/luxury_car_cherry_blossom_road.png";
+import busImage from "@assets/website用写真_1764474805895.png";
 
 const reasons = [
   "Tokyo specialists with 10+ years of experience",
@@ -18,25 +18,22 @@ export function WhyUs() {
         <div className="grid md:grid-cols-2 gap-16 items-center">
           
           <div className="space-y-4">
-            <div className="relative">
-              <div className="absolute -inset-4 bg-secondary/20 rounded-3xl transform -rotate-2"></div>
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-                <img src={mtFujiImage} alt="Mt Fuji" className="w-full h-auto object-cover" />
+            <div className="grid grid-cols-3 gap-4">
+              <div className="rounded-xl overflow-hidden shadow-lg">
+                <img src={mtFujiImage} alt="Mt Fuji" className="w-full h-48 object-cover hover:scale-105 transition-transform duration-300" />
               </div>
-              <div className="absolute -bottom-8 -right-8 bg-white p-6 rounded-xl shadow-xl max-w-xs hidden md:block z-10">
-                 <p className="font-serif text-xl font-bold text-primary italic">
-                   "Your Trip, Managed by Tokyo Experts"
-                 </p>
+              <div className="rounded-xl overflow-hidden shadow-lg">
+                <img src={templeImage} alt="Temple visit experience" className="w-full h-48 object-cover hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div className="rounded-xl overflow-hidden shadow-lg">
+                <img src={busImage} alt="Tour bus service" className="w-full h-48 object-cover hover:scale-105 transition-transform duration-300" />
               </div>
             </div>
             
-            <div className="grid grid-cols-2 gap-4 mt-12">
-              <div className="rounded-xl overflow-hidden shadow-lg">
-                <img src={templeImage} alt="Temple visit experience" className="w-full h-40 object-cover hover:scale-105 transition-transform duration-300" />
-              </div>
-              <div className="rounded-xl overflow-hidden shadow-lg">
-                <img src={cherryBlossomRoadImage} alt="Scenic drive through Japan" className="w-full h-40 object-cover hover:scale-105 transition-transform duration-300" />
-              </div>
+            <div className="bg-white p-4 rounded-xl shadow-lg">
+              <p className="font-serif text-lg font-bold text-primary italic text-center">
+                "Your Trip, Managed by Tokyo Experts"
+              </p>
             </div>
           </div>
 
