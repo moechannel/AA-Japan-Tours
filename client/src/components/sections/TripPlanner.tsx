@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { useTripConfig } from "@/contexts/TripContext";
 
 import vanImage from "@assets/generated_images/luxury_black_van_at_ryokan.png";
-import sedanImage from "@assets/generated_images/luxury_black_sedan_tokyo.png";
+import luxuryVanImage from "@assets/generated_images/luxury_black_van_japan.png";
 import busImage from "@assets/generated_images/modern_tour_bus_japan.png";
 
 const locations = ["Tokyo", "Osaka", "Kyoto", "Fuji", "Fukuoka"];
@@ -19,7 +19,7 @@ const vehicles = [
     capacity: "1-4 Passengers",
     price: 550,
     desc: "Perfect for couples or small families.",
-    image: sedanImage
+    image: luxuryVanImage
   },
   {
     id: "executive-van",
