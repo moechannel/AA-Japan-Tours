@@ -5,6 +5,7 @@ import osakaImage from "@assets/generated_images/osaka_castle_cherry_blossoms.pn
 import kyotoImage from "@assets/generated_images/kyoto_fushimi_inari_gates.png";
 import fujiImage from "@assets/generated_images/mount_fuji_lake_reflection.png";
 import fukuokaImage from "@assets/generated_images/fukuoka_yatai_food_stalls.png";
+import sumoImage from "@assets/generated_images/sumo_wrestlers_in_ring.png";
 
 const destinations = [
   {
@@ -36,6 +37,12 @@ const destinations = [
     image: fukuokaImage,
     tags: ["Food", "Beaches", "Gateway"],
     desc: "Discover famous yatai food stalls, beautiful beaches, and gateway to Kyushu's wonders."
+  },
+  {
+    title: "Cultural Experiences",
+    image: sumoImage,
+    tags: ["Sumo", "Tea Ceremony", "Baseball"],
+    desc: "Immerse yourself in authentic Japanese traditions or catch a thrilling baseball game."
   }
 ];
 
@@ -51,7 +58,7 @@ export function Destinations() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {destinations.map((dest, index) => (
             <motion.div
               key={index}
