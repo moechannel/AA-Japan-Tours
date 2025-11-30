@@ -453,6 +453,16 @@ export function TripPlanner() {
                   )}
                 </div>
               )}
+              
+              {/* Deposit Fee */}
+              {calculateTotal() > 0 && (
+                <div className="mt-4 pt-4 border-t border-white/20">
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm opacity-80">Deposit (20%)</span>
+                    <span className="text-lg font-semibold">${Math.round(calculateTotal() * 0.2).toLocaleString()}~</span>
+                  </div>
+                </div>
+              )}
             </div>
           );
         })()}
