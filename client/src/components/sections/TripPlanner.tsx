@@ -226,7 +226,7 @@ export function TripPlanner() {
           {/* Restaurant Reservations */}
           <SettingRow 
             label="Restaurant Reservations" 
-            subtext="15% handling fee"
+            subtext="20% handling fee"
             control={
               <Switch 
                 checked={config.hasRestaurants} 
@@ -239,7 +239,7 @@ export function TripPlanner() {
           {/* Ticket Booking */}
           <SettingRow 
             label="Ticket Booking" 
-            subtext="15% handling fee"
+            subtext="20% handling fee"
             control={
               <Switch 
                 checked={config.hasTickets} 
@@ -252,7 +252,7 @@ export function TripPlanner() {
           {/* Special Access / VIP */}
           <SettingRow 
             label="Special Access / VIP" 
-            subtext="15% handling fee"
+            subtext="20% handling fee"
             control={
               <Switch 
                 checked={config.hasVip} 
@@ -280,7 +280,7 @@ export function TripPlanner() {
                      hasHandlingFeeOnly ? "Contact for Quote" : "Select options"}
                   </p>
                   <span className="text-xs opacity-60">
-                    {hasHandlingFeeOnly ? "*15% handling fee applies. Final quote provided after inquiry." : 
+                    {hasHandlingFeeOnly ? "*20% handling fee applies. Final quote provided after inquiry." : 
                      "*Starting price per day. Final quote provided after inquiry."}
                   </span>
                 </div>
