@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronRight, Check } from "lucide-react";
+import { ChevronRight, Check, Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -206,6 +206,30 @@ export function TripPlanner() {
                   </div>
                 </DialogContent>
               </Dialog>
+
+              {/* Number of People */}
+              <div className="flex items-center justify-between p-4 bg-white border-b border-gray-100">
+                <span className="text-gray-800 font-medium text-sm">Number of People</span>
+                <div className="flex items-center gap-3">
+                  <button
+                    onClick={() => updateConfig({ numberOfPeople: Math.max(1, config.numberOfPeople - 1) })}
+                    className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors"
+                    data-testid="button-decrease-people"
+                  >
+                    <Minus className="w-4 h-4 text-gray-600" />
+                  </button>
+                  <span className="text-gray-800 font-medium w-8 text-center" data-testid="text-number-of-people">
+                    {config.numberOfPeople}
+                  </span>
+                  <button
+                    onClick={() => updateConfig({ numberOfPeople: Math.min(20, config.numberOfPeople + 1) })}
+                    className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors"
+                    data-testid="button-increase-people"
+                  >
+                    <Plus className="w-4 h-4 text-gray-600" />
+                  </button>
+                </div>
+              </div>
 
               {/* Cultural Experience Toggle + Selection */}
               <div className="border-b border-gray-100">
