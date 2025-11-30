@@ -9,15 +9,50 @@ import { useTripConfig } from "@/contexts/TripContext";
 import vanImage from "@assets/generated_images/luxury_black_van_at_ryokan.png";
 import luxuryVanImage from "@assets/generated_images/luxury_black_van_japan.png";
 import busImage from "@assets/generated_images/modern_tour_bus_japan.png";
+import teaCeremonyImage from "@assets/generated_images/japanese_tea_ceremony_experience.png";
+import kimonoImage from "@assets/generated_images/kimono_dressing_and_stroll.png";
+import calligraphyImage from "@assets/generated_images/japanese_calligraphy_class.png";
+import samuraiImage from "@assets/generated_images/samurai_katana_experience.png";
+import gardenImage from "@assets/generated_images/japanese_garden_tour.png";
 
 const locations = ["Tokyo", "Osaka", "Kyoto", "Fuji", "Fukuoka"];
 
 const cultureOptions = [
-  "Tea Ceremony Experience",
-  "Kimono Dressing & Stroll",
-  "Calligraphy Class",
-  "Samurai & Katana Experience",
-  "Traditional Japanese Garden Tour"
+  {
+    id: "Tea Ceremony Experience",
+    name: "Tea Ceremony Experience",
+    duration: "1-1.5 hours",
+    desc: "Learn the ancient art of matcha preparation in a traditional tatami room with a tea master.",
+    image: teaCeremonyImage
+  },
+  {
+    id: "Kimono Dressing & Stroll",
+    name: "Kimono Dressing & Stroll",
+    duration: "2-3 hours",
+    desc: "Get dressed in an authentic kimono and explore historic streets like a local.",
+    image: kimonoImage
+  },
+  {
+    id: "Calligraphy Class",
+    name: "Calligraphy Class",
+    duration: "1-2 hours",
+    desc: "Master the brush strokes of Japanese calligraphy and create your own artwork to take home.",
+    image: calligraphyImage
+  },
+  {
+    id: "Samurai & Katana Experience",
+    name: "Samurai & Katana Experience",
+    duration: "1.5-2 hours",
+    desc: "Train in the way of the samurai with sword techniques taught by martial arts experts.",
+    image: samuraiImage
+  },
+  {
+    id: "Traditional Japanese Garden Tour",
+    name: "Japanese Garden Tour",
+    duration: "1-2 hours",
+    desc: "Guided walk through serene zen gardens, learning about Japanese landscape philosophy.",
+    image: gardenImage
+  }
 ];
 
 const vehicles = [
@@ -319,26 +354,39 @@ export function TripPlanner() {
                     </div>
                   </div>
                 </DialogTrigger>
-                <DialogContent className="bg-[#1C1C1E] border-[#38383A] text-white max-w-md">
+                <DialogContent className="bg-[#1C1C1E] border-[#38383A] text-white max-w-lg max-h-[80vh] overflow-y-auto">
                   <DialogHeader>
                     <DialogTitle>Select Cultural Experiences</DialogTitle>
                   </DialogHeader>
-                  <div className="grid gap-2 mt-4">
+                  <div className="grid gap-3 mt-4">
                     {cultureOptions.map((option) => (
                       <div 
-                        key={option}
+                        key={option.id}
                         className={cn(
-                          "flex items-center justify-between p-4 rounded-lg cursor-pointer border transition-all",
-                          config.cultureExperiences.includes(option) 
+                          "flex gap-3 p-3 rounded-lg cursor-pointer border transition-all",
+                          config.cultureExperiences.includes(option.id) 
                             ? "bg-[#2C2C2E] border-primary" 
                             : "border-transparent hover:bg-[#2C2C2E]"
                         )}
-                        onClick={() => toggleCultureExperience(option)}
+                        onClick={() => toggleCultureExperience(option.id)}
                       >
-                        <span className="font-medium text-sm">{option}</span>
-                        {config.cultureExperiences.includes(option) && (
-                          <Check className="text-primary w-5 h-5" />
-                        )}
+                        <img 
+                          src={option.image} 
+                          alt={option.name} 
+                          className="w-20 h-16 object-cover rounded-md flex-shrink-0" 
+                        />
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-start justify-between gap-2">
+                            <h4 className="font-bold text-sm">{option.name}</h4>
+                            {config.cultureExperiences.includes(option.id) && (
+                              <Check className="text-primary w-5 h-5 flex-shrink-0" />
+                            )}
+                          </div>
+                          <p className="text-xs text-gray-400 mt-0.5 line-clamp-2">{option.desc}</p>
+                          <span className="text-xs text-[#34C759] font-medium mt-1 inline-block">
+                            {option.duration}
+                          </span>
+                        </div>
                       </div>
                     ))}
                   </div>
