@@ -4,7 +4,6 @@ import mtFujiImage from "@assets/generated_images/mt_fuji_with_cherry_blossoms.p
 const reasons = [
   "Tokyo specialists with 10+ years of experience",
   "Perfect for families, seniors, couples, and VIPs",
-  "Support for corporate and school trips",
   "English communication from start to finish",
   "Safe, reliable, fully licensed service",
   "Transparent pricing with no hidden fees"
