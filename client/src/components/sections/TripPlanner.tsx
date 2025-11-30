@@ -101,7 +101,6 @@ export function TripPlanner() {
 
   const selectedVehicle = vehicles.find(v => v.id === config.vehicleType) || vehicles[0];
 
-  // Calculate total
   const calculateTotal = () => {
     let total = 0;
     if (config.hasVehicle) {
@@ -120,6 +119,9 @@ export function TripPlanner() {
     }
   };
 
+  const hasHandlingFeeOnly = (config.hasRestaurants || config.hasTickets || config.hasVip || config.hasCulture) && 
+                              !config.hasVehicle && !config.hasGuide;
+
   const SettingRow = ({ 
     label, 
     value, 
@@ -137,335 +139,368 @@ export function TripPlanner() {
   }) => (
     <div 
       className={cn(
-        "flex items-center justify-between p-4 bg-[#1C1C1E] active:bg-[#2C2C2E] transition-colors cursor-pointer border-b border-[#38383A] last:border-0",
-        !onClick && !control && "cursor-default active:bg-[#1C1C1E]"
+        "flex items-center justify-between p-4 bg-white hover:bg-gray-50 transition-colors cursor-pointer border-b border-gray-100 last:border-0",
+        !onClick && !control && "cursor-default hover:bg-white"
       )}
       onClick={onClick}
     >
       <div className="flex flex-col">
-        <span className="text-white font-medium text-base">{label}</span>
-        {subtext && <span className="text-[#98989F] text-xs mt-0.5">{subtext}</span>}
+        <span className="text-gray-800 font-medium text-sm">{label}</span>
+        {subtext && <span className="text-gray-400 text-xs mt-0.5">{subtext}</span>}
       </div>
       <div className="flex items-center gap-2">
-        {value && <span className="text-[#98989F] text-base">{value}</span>}
+        {value && <span className="text-gray-500 text-sm">{value}</span>}
         {control}
-        {hasArrow && <ChevronRight className="text-[#98989F] w-5 h-5 opacity-50" />}
+        {hasArrow && <ChevronRight className="text-gray-400 w-4 h-4" />}
       </div>
     </div>
   );
 
   return (
-    <section id="planner" className="py-24 bg-background">
-      <div className="container px-4 md:px-6 mx-auto max-w-2xl">
+    <section id="planner" className="py-24 bg-[#F5F5F0]">
+      <div className="container px-4 md:px-6 mx-auto max-w-6xl">
         
-        <div className="text-center mb-8">
-          <h2 className="text-3xl md:text-5xl font-serif font-bold mb-4 text-primary">Configure Your Trip</h2>
-          <p className="text-muted-foreground text-lg">Customize your experience with a few taps.</p>
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-5xl font-serif font-bold mb-4 text-primary">Plan Your Journey</h2>
+          <p className="text-muted-foreground text-lg">Customize your experience with a few taps</p>
         </div>
 
-        <div className="bg-[#1C1C1E] rounded-xl overflow-hidden shadow-2xl border border-[#38383A]">
-          {/* Location Selection */}
-          <Dialog open={isLocationModalOpen} onOpenChange={setIsLocationModalOpen}>
-            <DialogTrigger asChild>
-              <div>
-                <SettingRow 
-                  label="Location" 
-                  value={config.location} 
-                  hasArrow 
-                  onClick={() => setIsLocationModalOpen(true)}
-                />
-              </div>
-            </DialogTrigger>
-            <DialogContent className="bg-[#1C1C1E] border-[#38383A] text-white max-w-md">
-              <DialogHeader>
-                <DialogTitle>Select Location</DialogTitle>
-              </DialogHeader>
-              <div className="grid gap-2 mt-4">
-                {locations.map((loc) => (
-                  <div 
-                    key={loc}
-                    className={cn(
-                      "flex items-center justify-between p-4 rounded-lg cursor-pointer border transition-all",
-                      config.location === loc ? "bg-[#2C2C2E] border-primary" : "border-transparent hover:bg-[#2C2C2E]"
-                    )}
-                    onClick={() => {
-                      updateConfig({ location: loc });
-                      setIsLocationModalOpen(false);
-                    }}
-                  >
-                    <span className="font-medium">{loc}</span>
-                    {config.location === loc && <Check className="text-primary w-5 h-5" />}
-                  </div>
-                ))}
-              </div>
-            </DialogContent>
-          </Dialog>
-
-          {/* Cultural Experience Toggle + Selection */}
-          <div className="border-b border-[#38383A]">
-            {/* Toggle row */}
-            <div className="flex items-center justify-between p-4 bg-[#1C1C1E]">
-              <div className="flex flex-col">
-                <span className="text-white font-medium text-base">Cultural Experience</span>
-                <span className="text-[#98989F] text-xs mt-0.5">20% handling fee · Max 2 per day</span>
-              </div>
-              <Switch 
-                checked={config.hasCulture} 
-                onCheckedChange={(checked) => {
-                  updateConfig({ hasCulture: checked });
-                  if (!checked) {
-                    updateConfig({ cultureExperiences: [] });
-                  }
-                }} 
-                className="data-[state=checked]:bg-[#34C759]"
-              />
-            </div>
-            
-            {/* Experience selector - only show when culture is enabled */}
-            {config.hasCulture && (
-              <Dialog open={isCultureModalOpen} onOpenChange={setIsCultureModalOpen}>
+        <div className="grid lg:grid-cols-2 gap-8">
+          {/* Left Column - Configure Your Trip */}
+          <div>
+            <h3 className="text-xl font-bold text-gray-800 mb-4">Configure Your Trip</h3>
+            <div className="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+              {/* Location Selection */}
+              <Dialog open={isLocationModalOpen} onOpenChange={setIsLocationModalOpen}>
                 <DialogTrigger asChild>
-                  <div 
-                    className="flex items-center justify-between p-4 pl-8 bg-[#2C2C2E] cursor-pointer active:bg-[#3C3C3E] transition-colors"
-                    onClick={() => setIsCultureModalOpen(true)}
-                  >
-                    <span className="text-[#98989F] text-sm">Select Experiences</span>
-                    <div className="flex items-center gap-2">
-                      <span className="text-white text-sm">
-                        {config.cultureExperiences.length > 0 
-                          ? `${config.cultureExperiences.length} selected` 
-                          : "Choose"}
-                      </span>
-                      <ChevronRight className="text-[#98989F] w-5 h-5 opacity-50" />
-                    </div>
+                  <div>
+                    <SettingRow 
+                      label="Location" 
+                      value={config.location} 
+                      hasArrow 
+                      onClick={() => setIsLocationModalOpen(true)}
+                    />
                   </div>
                 </DialogTrigger>
-                <DialogContent className="bg-[#1C1C1E] border-[#38383A] text-white max-w-lg max-h-[80vh] overflow-y-auto">
+                <DialogContent className="bg-white border-gray-200 text-gray-800 max-w-md">
                   <DialogHeader>
-                    <DialogTitle>Select Cultural Experiences</DialogTitle>
+                    <DialogTitle>Select Location</DialogTitle>
                   </DialogHeader>
-                  <div className="grid gap-3 mt-4">
-                    {cultureOptions.map((option) => (
+                  <div className="grid gap-2 mt-4">
+                    {locations.map((loc) => (
                       <div 
-                        key={option.id}
+                        key={loc}
                         className={cn(
-                          "flex gap-3 p-3 rounded-lg cursor-pointer border transition-all",
-                          config.cultureExperiences.includes(option.id) 
-                            ? "bg-[#2C2C2E] border-primary" 
-                            : "border-transparent hover:bg-[#2C2C2E]"
-                        )}
-                        onClick={() => toggleCultureExperience(option.id)}
-                      >
-                        <img 
-                          src={option.image} 
-                          alt={option.name} 
-                          className="w-20 h-16 object-cover rounded-md flex-shrink-0" 
-                        />
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-start justify-between gap-2">
-                            <h4 className="font-bold text-sm">{option.name}</h4>
-                            {config.cultureExperiences.includes(option.id) && (
-                              <Check className="text-primary w-5 h-5 flex-shrink-0" />
-                            )}
-                          </div>
-                          <p className="text-xs text-gray-400 mt-0.5 line-clamp-2">{option.desc}</p>
-                          <span className="text-xs text-[#34C759] font-medium mt-1 inline-block">
-                            {option.duration}
-                          </span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  <Button 
-                    className="mt-4 w-full"
-                    onClick={() => setIsCultureModalOpen(false)}
-                  >
-                    Done
-                  </Button>
-                </DialogContent>
-              </Dialog>
-            )}
-          </div>
-
-          {/* Private Vehicle Toggle + Selection */}
-          <div className="border-b border-[#38383A]">
-            {/* Toggle row */}
-            <div className="flex items-center justify-between p-4 bg-[#1C1C1E]">
-              <div className="flex flex-col">
-                <span className="text-white font-medium text-base">Private Vehicle</span>
-                <span className="text-[#98989F] text-xs mt-0.5">From ${selectedVehicle.price}~</span>
-              </div>
-              <Switch 
-                checked={config.hasVehicle} 
-                onCheckedChange={(checked) => updateConfig({ hasVehicle: checked })} 
-                className="data-[state=checked]:bg-[#34C759]"
-              />
-            </div>
-            
-            {/* Vehicle type selector - only show when vehicle is enabled */}
-            {config.hasVehicle && (
-              <Dialog open={isVehicleModalOpen} onOpenChange={setIsVehicleModalOpen}>
-                <DialogTrigger asChild>
-                  <div 
-                    className="flex items-center justify-between p-4 pl-8 bg-[#2C2C2E] cursor-pointer active:bg-[#3C3C3E] transition-colors"
-                    onClick={() => setIsVehicleModalOpen(true)}
-                  >
-                    <span className="text-[#98989F] text-sm">Vehicle Type</span>
-                    <div className="flex items-center gap-2">
-                      <span className="text-white text-sm">{selectedVehicle.name}</span>
-                      <ChevronRight className="text-[#98989F] w-5 h-5 opacity-50" />
-                    </div>
-                  </div>
-                </DialogTrigger>
-                <DialogContent className="bg-[#1C1C1E] border-[#38383A] text-white max-w-md">
-                  <DialogHeader>
-                    <DialogTitle>Select Vehicle</DialogTitle>
-                  </DialogHeader>
-                  <div className="grid gap-4 mt-4">
-                    {vehicles.map((v) => (
-                      <div 
-                        key={v.id}
-                        className={cn(
-                          "flex items-center gap-4 p-3 rounded-lg cursor-pointer border transition-all",
-                          config.vehicleType === v.id ? "bg-[#2C2C2E] border-primary" : "border-transparent hover:bg-[#2C2C2E]"
+                          "flex items-center justify-between p-4 rounded-lg cursor-pointer border transition-all",
+                          config.location === loc ? "bg-primary/10 border-primary" : "border-gray-200 hover:bg-gray-50"
                         )}
                         onClick={() => {
-                          updateConfig({ vehicleType: v.id });
-                          setIsVehicleModalOpen(false);
+                          updateConfig({ location: loc });
+                          setIsLocationModalOpen(false);
                         }}
                       >
-                        <img src={v.image} alt={v.name} className="w-16 h-12 object-cover rounded-md" />
-                        <div className="flex-1">
-                          <div className="font-bold">{v.name}</div>
-                          <div className="text-xs text-gray-400">{v.capacity}</div>
-                          <div className="text-sm text-[#34C759] font-medium">${v.price}~</div>
-                        </div>
-                        {config.vehicleType === v.id && <Check className="text-primary w-5 h-5" />}
+                        <span className="font-medium">{loc}</span>
+                        {config.location === loc && <Check className="text-primary w-5 h-5" />}
                       </div>
                     ))}
                   </div>
                 </DialogContent>
               </Dialog>
-            )}
+
+              {/* Cultural Experience Toggle + Selection */}
+              <div className="border-b border-gray-100">
+                <div className="flex items-center justify-between p-4 bg-white">
+                  <div className="flex flex-col">
+                    <span className="text-gray-800 font-medium text-sm">Cultural Experience</span>
+                    <span className="text-gray-400 text-xs mt-0.5">20% handling fee · Max 2 per day</span>
+                  </div>
+                  <Switch 
+                    checked={config.hasCulture} 
+                    onCheckedChange={(checked) => {
+                      updateConfig({ hasCulture: checked });
+                      if (!checked) {
+                        updateConfig({ cultureExperiences: [] });
+                      }
+                    }} 
+                    className="data-[state=checked]:bg-[#34C759]"
+                  />
+                </div>
+                
+                {config.hasCulture && (
+                  <Dialog open={isCultureModalOpen} onOpenChange={setIsCultureModalOpen}>
+                    <DialogTrigger asChild>
+                      <div 
+                        className="flex items-center justify-between p-4 pl-8 bg-gray-50 cursor-pointer hover:bg-gray-100 transition-colors"
+                        onClick={() => setIsCultureModalOpen(true)}
+                      >
+                        <span className="text-gray-500 text-sm">Select Experiences</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-gray-700 text-sm">
+                            {config.cultureExperiences.length > 0 
+                              ? `${config.cultureExperiences.length} selected` 
+                              : "Choose"}
+                          </span>
+                          <ChevronRight className="text-gray-400 w-4 h-4" />
+                        </div>
+                      </div>
+                    </DialogTrigger>
+                    <DialogContent className="bg-white border-gray-200 text-gray-800 max-w-lg max-h-[80vh] overflow-y-auto">
+                      <DialogHeader>
+                        <DialogTitle>Select Cultural Experiences</DialogTitle>
+                      </DialogHeader>
+                      <div className="grid gap-3 mt-4">
+                        {cultureOptions.map((option) => (
+                          <div 
+                            key={option.id}
+                            className={cn(
+                              "flex gap-3 p-3 rounded-lg cursor-pointer border transition-all",
+                              config.cultureExperiences.includes(option.id) 
+                                ? "bg-primary/10 border-primary" 
+                                : "border-gray-200 hover:bg-gray-50"
+                            )}
+                            onClick={() => toggleCultureExperience(option.id)}
+                          >
+                            <img 
+                              src={option.image} 
+                              alt={option.name} 
+                              className="w-20 h-16 object-cover rounded-md flex-shrink-0" 
+                            />
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-start justify-between gap-2">
+                                <h4 className="font-bold text-sm">{option.name}</h4>
+                                {config.cultureExperiences.includes(option.id) && (
+                                  <Check className="text-primary w-5 h-5 flex-shrink-0" />
+                                )}
+                              </div>
+                              <p className="text-xs text-gray-500 mt-0.5 line-clamp-2">{option.desc}</p>
+                              <span className="text-xs text-[#34C759] font-medium mt-1 inline-block">
+                                {option.duration}
+                              </span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                      <Button 
+                        className="mt-4 w-full"
+                        onClick={() => setIsCultureModalOpen(false)}
+                      >
+                        Done
+                      </Button>
+                    </DialogContent>
+                  </Dialog>
+                )}
+              </div>
+
+              {/* Private Vehicle Toggle + Selection */}
+              <div className="border-b border-gray-100">
+                <div className="flex items-center justify-between p-4 bg-white">
+                  <div className="flex flex-col">
+                    <span className="text-gray-800 font-medium text-sm">Private Vehicle</span>
+                    <span className="text-gray-400 text-xs mt-0.5">From ${selectedVehicle.price}~</span>
+                  </div>
+                  <Switch 
+                    checked={config.hasVehicle} 
+                    onCheckedChange={(checked) => updateConfig({ hasVehicle: checked })} 
+                    className="data-[state=checked]:bg-[#34C759]"
+                  />
+                </div>
+                
+                {config.hasVehicle && (
+                  <Dialog open={isVehicleModalOpen} onOpenChange={setIsVehicleModalOpen}>
+                    <DialogTrigger asChild>
+                      <div 
+                        className="flex items-center justify-between p-4 pl-8 bg-gray-50 cursor-pointer hover:bg-gray-100 transition-colors"
+                        onClick={() => setIsVehicleModalOpen(true)}
+                      >
+                        <span className="text-gray-500 text-sm">Vehicle Type</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-gray-700 text-sm">{selectedVehicle.name}</span>
+                          <ChevronRight className="text-gray-400 w-4 h-4" />
+                        </div>
+                      </div>
+                    </DialogTrigger>
+                    <DialogContent className="bg-white border-gray-200 text-gray-800 max-w-md">
+                      <DialogHeader>
+                        <DialogTitle>Select Vehicle</DialogTitle>
+                      </DialogHeader>
+                      <div className="grid gap-4 mt-4">
+                        {vehicles.map((v) => (
+                          <div 
+                            key={v.id}
+                            className={cn(
+                              "flex items-center gap-4 p-3 rounded-lg cursor-pointer border transition-all",
+                              config.vehicleType === v.id ? "bg-primary/10 border-primary" : "border-gray-200 hover:bg-gray-50"
+                            )}
+                            onClick={() => {
+                              updateConfig({ vehicleType: v.id });
+                              setIsVehicleModalOpen(false);
+                            }}
+                          >
+                            <img src={v.image} alt={v.name} className="w-16 h-12 object-cover rounded-md" />
+                            <div className="flex-1">
+                              <div className="font-bold">{v.name}</div>
+                              <div className="text-xs text-gray-400">{v.capacity}</div>
+                              <div className="text-sm text-[#34C759] font-medium">${v.price}~</div>
+                            </div>
+                            {config.vehicleType === v.id && <Check className="text-primary w-5 h-5" />}
+                          </div>
+                        ))}
+                      </div>
+                    </DialogContent>
+                  </Dialog>
+                )}
+              </div>
+
+              {/* English Speaking Guide */}
+              <SettingRow 
+                label="English Speaking Guide" 
+                subtext={`$${GUIDE_PRICE}~`}
+                control={
+                  <Switch 
+                    checked={config.hasGuide} 
+                    onCheckedChange={(checked) => updateConfig({ hasGuide: checked })} 
+                    className="data-[state=checked]:bg-[#34C759]"
+                  />
+                } 
+              />
+
+              {/* Restaurant Reservations */}
+              <SettingRow 
+                label="Restaurant Reservations" 
+                subtext="20% handling fee"
+                control={
+                  <Switch 
+                    checked={config.hasRestaurants} 
+                    onCheckedChange={(checked) => updateConfig({ hasRestaurants: checked })} 
+                    className="data-[state=checked]:bg-[#34C759]"
+                  />
+                } 
+              />
+
+              {/* Ticket Booking */}
+              <SettingRow 
+                label="Ticket Booking" 
+                subtext="20% handling fee"
+                control={
+                  <Switch 
+                    checked={config.hasTickets} 
+                    onCheckedChange={(checked) => updateConfig({ hasTickets: checked })} 
+                    className="data-[state=checked]:bg-[#34C759]"
+                  />
+                } 
+              />
+
+              {/* Special Access / VIP */}
+              <SettingRow 
+                label="Special Access / VIP" 
+                subtext="20% handling fee"
+                control={
+                  <Switch 
+                    checked={config.hasVip} 
+                    onCheckedChange={(checked) => updateConfig({ hasVip: checked })} 
+                    className="data-[state=checked]:bg-[#34C759]"
+                  />
+                } 
+              />
+            </div>
           </div>
 
-          {/* English Speaking Guide */}
-          <SettingRow 
-            label="English Speaking Guide" 
-            subtext={`$${GUIDE_PRICE}~`}
-            control={
-              <Switch 
-                checked={config.hasGuide} 
-                onCheckedChange={(checked) => updateConfig({ hasGuide: checked })} 
-                className="data-[state=checked]:bg-[#34C759]"
-              />
-            } 
-          />
-          
-          {/* Restaurant Reservations */}
-          <SettingRow 
-            label="Restaurant Reservations" 
-            subtext="20% handling fee"
-            control={
-              <Switch 
-                checked={config.hasRestaurants} 
-                onCheckedChange={(checked) => updateConfig({ hasRestaurants: checked })} 
-                className="data-[state=checked]:bg-[#34C759]"
-              />
-            } 
-          />
-
-          {/* Ticket Booking */}
-          <SettingRow 
-            label="Ticket Booking" 
-            subtext="20% handling fee"
-            control={
-              <Switch 
-                checked={config.hasTickets} 
-                onCheckedChange={(checked) => updateConfig({ hasTickets: checked })} 
-                className="data-[state=checked]:bg-[#34C759]"
-              />
-            } 
-          />
-
-          {/* Special Access / VIP */}
-          <SettingRow 
-            label="Special Access / VIP" 
-            subtext="20% handling fee"
-            control={
-              <Switch 
-                checked={config.hasVip} 
-                onCheckedChange={(checked) => updateConfig({ hasVip: checked })} 
-                className="data-[state=checked]:bg-[#34C759]"
-              />
-            } 
-          />
-        </div>
-
-        {/* Total Display */}
-        {(() => {
-          const hasHandlingFeeOnly = (config.hasRestaurants || config.hasTickets || config.hasVip || config.hasCulture) && 
-                                      !config.hasVehicle && !config.hasGuide;
-          return (
+          {/* Right Column - Estimated Total */}
+          <div>
+            <h3 className="text-xl font-bold text-gray-800 mb-4">Estimated Total</h3>
             <div className={cn(
-              "mt-6 rounded-xl p-6 shadow-lg",
+              "rounded-2xl p-6 shadow-lg h-fit sticky top-24",
               hasHandlingFeeOnly ? "bg-[#34C759] text-white" : "bg-primary text-primary-foreground"
             )}>
-              <div className="flex justify-between items-center">
+              <div className="space-y-4">
                 <div>
-                  <span className="text-sm opacity-80">Estimated Total</span>
-                  <p className="text-3xl font-bold">
+                  <span className="text-sm opacity-80">Per Day Starting From</span>
+                  <p className="text-4xl font-bold mt-1">
                     {calculateTotal() > 0 ? `$${calculateTotal().toLocaleString()}~` : 
                      hasHandlingFeeOnly ? "Contact for Quote" : "Select options"}
                   </p>
-                  <span className="text-xs opacity-60">
+                </div>
+                
+                {/* Summary */}
+                {(config.hasVehicle || config.hasGuide) && (
+                  <div className="pt-4 border-t border-white/20 text-sm space-y-2">
+                    {config.hasVehicle && (
+                      <div className="flex justify-between">
+                        <span className="opacity-80">{selectedVehicle.name}</span>
+                        <span>${selectedVehicle.price}~</span>
+                      </div>
+                    )}
+                    {config.hasGuide && (
+                      <div className="flex justify-between">
+                        <span className="opacity-80">English Speaking Guide</span>
+                        <span>${GUIDE_PRICE}~</span>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Handling Fee Services */}
+                {(config.hasRestaurants || config.hasTickets || config.hasVip || config.hasCulture) && (
+                  <div className="pt-4 border-t border-white/20 text-sm space-y-2">
+                    <span className="text-xs opacity-60 block mb-2">Additional Services (20% handling fee)</span>
+                    {config.hasCulture && config.cultureExperiences.length > 0 && (
+                      <div className="flex justify-between">
+                        <span className="opacity-80">Cultural Experiences ({config.cultureExperiences.length})</span>
+                        <span>Quote</span>
+                      </div>
+                    )}
+                    {config.hasRestaurants && (
+                      <div className="flex justify-between">
+                        <span className="opacity-80">Restaurant Reservations</span>
+                        <span>Quote</span>
+                      </div>
+                    )}
+                    {config.hasTickets && (
+                      <div className="flex justify-between">
+                        <span className="opacity-80">Ticket Booking</span>
+                        <span>Quote</span>
+                      </div>
+                    )}
+                    {config.hasVip && (
+                      <div className="flex justify-between">
+                        <span className="opacity-80">Special Access / VIP</span>
+                        <span>Quote</span>
+                      </div>
+                    )}
+                  </div>
+                )}
+                
+                {/* Deposit Fee */}
+                {calculateTotal() > 0 && (
+                  <div className="pt-4 border-t border-white/20">
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm opacity-80">Deposit (20%)</span>
+                      <span className="text-xl font-bold">${Math.round(calculateTotal() * 0.2).toLocaleString()}~</span>
+                    </div>
+                  </div>
+                )}
+
+                <div className="pt-4">
+                  <span className="text-xs opacity-60 block mb-4">
                     {hasHandlingFeeOnly ? "*20% handling fee applies. Final quote provided after inquiry." : 
                      "*Starting price per day. Final quote provided after inquiry."}
                   </span>
+                  <Button 
+                    size="lg"
+                    variant={hasHandlingFeeOnly ? "outline" : "secondary"}
+                    className={cn(
+                      "w-full rounded-full",
+                      hasHandlingFeeOnly && "bg-white text-[#34C759] hover:bg-white/90 border-white"
+                    )}
+                    onClick={scrollToContact}
+                  >
+                    Get Quote
+                  </Button>
                 </div>
-                <Button 
-                  size="lg"
-                  variant={hasHandlingFeeOnly ? "outline" : "secondary"}
-                  className={cn(
-                    "rounded-full px-6",
-                    hasHandlingFeeOnly && "bg-white text-[#34C759] hover:bg-white/90 border-white"
-                  )}
-                  onClick={scrollToContact}
-                >
-                  Get Quote
-                </Button>
               </div>
-              
-              {/* Summary */}
-              {(config.hasVehicle || config.hasGuide) && (
-                <div className="mt-4 pt-4 border-t border-white/20 text-sm space-y-1">
-                  {config.hasVehicle && (
-                    <div className="flex justify-between">
-                      <span className="opacity-80">{selectedVehicle.name}</span>
-                      <span>${selectedVehicle.price}~</span>
-                    </div>
-                  )}
-                  {config.hasGuide && (
-                    <div className="flex justify-between">
-                      <span className="opacity-80">English Speaking Guide</span>
-                      <span>${GUIDE_PRICE}~</span>
-                    </div>
-                  )}
-                </div>
-              )}
-              
-              {/* Deposit Fee */}
-              {calculateTotal() > 0 && (
-                <div className="mt-4 pt-4 border-t border-white/20">
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm opacity-80">Deposit (20%)</span>
-                    <span className="text-lg font-semibold">${Math.round(calculateTotal() * 0.2).toLocaleString()}~</span>
-                  </div>
-                </div>
-              )}
             </div>
-          );
-        })()}
+          </div>
+        </div>
 
       </div>
     </section>
