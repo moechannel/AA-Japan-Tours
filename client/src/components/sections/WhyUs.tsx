@@ -49,7 +49,7 @@ export function WhyUs() {
                 <li>• Vehicle cost</li>
                 <li>• Guide fee</li>
                 <li>• Activities / Tickets</li>
-                <li>• Service fee (25–30%)</li>
+                <li>• Handling fee (20%)</li>
               </ul>
             </div>
           </div>
