@@ -207,7 +207,7 @@ export function TripPlanner() {
             <div className="flex items-center justify-between p-4 bg-[#1C1C1E]">
               <div className="flex flex-col">
                 <span className="text-white font-medium text-base">Cultural Experience</span>
-                <span className="text-[#98989F] text-xs mt-0.5">20% handling fee · Select 1 or 2</span>
+                <span className="text-[#98989F] text-xs mt-0.5">20% handling fee · Max 2 per day</span>
               </div>
               <Switch 
                 checked={config.hasCulture} 
