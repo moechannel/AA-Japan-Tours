@@ -1,8 +1,5 @@
 import { CheckCircle2 } from "lucide-react";
-import mtFujiImage from "@assets/generated_images/mt_fuji_with_cherry_blossoms.png";
-import templeImage from "@assets/generated_images/tourists_at_japanese_temple.png";
 import busImage from "@assets/website用写真_1764474805895.png";
-import pagodaImage from "@assets/generated_images/mt_fuji_pagoda_cherry_blossoms.png";
 
 const reasons = [
   "Tokyo specialists with 10+ years of experience",
@@ -18,35 +15,15 @@ export function WhyUs() {
       <div className="container px-4 md:px-6 mx-auto">
         <div className="grid md:grid-cols-2 gap-16 items-center">
           
-          <div className="space-y-4">
-            {/* Large bus photo on top */}
-            <div className="rounded-xl overflow-hidden shadow-lg">
-              <img src={busImage} alt="Tour bus service" className="w-full h-48 object-cover" />
+          <div className="relative">
+            <div className="absolute -inset-4 bg-secondary/20 rounded-3xl transform -rotate-2"></div>
+            <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+              <img src={busImage} alt="Tour bus service" className="w-full h-auto object-cover" />
             </div>
-            
-            {/* 3 smaller equal photos */}
-            <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-xl overflow-hidden shadow-lg">
-                <img src={mtFujiImage} alt="Mt Fuji" className="w-full h-28 object-cover hover:scale-105 transition-transform duration-300" />
-              </div>
-              <div className="rounded-xl overflow-hidden shadow-lg">
-                <img src={templeImage} alt="Temple visit experience" className="w-full h-28 object-cover hover:scale-105 transition-transform duration-300" />
-              </div>
-              <div className="rounded-xl overflow-hidden shadow-lg">
-                <img src={mtFujiImage} alt="Mt Fuji cherry blossoms" className="w-full h-28 object-cover hover:scale-105 transition-transform duration-300" />
-              </div>
-            </div>
-            
-            {/* Quote */}
-            <div className="bg-secondary/10 p-4 rounded-xl">
-              <p className="font-serif text-lg font-bold text-primary italic text-center">
+            <div className="absolute -bottom-6 -right-6 bg-white p-5 rounded-xl shadow-xl max-w-xs hidden md:block z-10">
+              <p className="font-serif text-lg font-bold text-primary italic">
                 "Your Trip, Managed by Tokyo Experts"
               </p>
-            </div>
-            
-            {/* Large scenic photo at bottom */}
-            <div className="rounded-xl overflow-hidden shadow-lg">
-              <img src={pagodaImage} alt="Mt Fuji with pagoda" className="w-full h-48 object-cover" />
             </div>
           </div>
 
