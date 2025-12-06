@@ -1,0 +1,53 @@
+Here’s a prompt you can copy-paste directly into Replit AI so it sets everything up for publishing your site:
+
+---
+
+**Prompt for Replit AI**
+
+> I want to publish this project as a public website (with a shareable URL), not just run it in Preview.
+>
+> 1. **Check the project type**
+>
+>    * Detect whether this is a React/Vite (or other frontend) project.
+>    * Confirm which commands we should use for:
+>
+>      * Installing: `npm install`
+>      * Building: `npm run build`
+>      * Start (if needed): usually `npm run dev` for preview, but for a static deploy only the build output is needed.
+> 2. **Make sure the project builds**
+>
+>    * Run the appropriate install command.
+>    * Run the build command.
+>    * Fix any errors so that the project can successfully build.
+>    * Tell me which folder contains the final static files (for example, usually `dist` for Vite/React).
+> 3. **Configure deployment on Replit**
+>
+>    * Open the **Deploy** (or **Publishing**) panel.
+>    * Set up a **Static Site** deployment using:
+>
+>      * Install command: `npm install`
+>      * Build command: `npm run build`
+>      * Output/static directory: the build folder you detected (for example: `dist`).
+>    * Save the deployment configuration.
+> 4. **Deploy the website**
+>
+>    * Run the first deployment.
+>    * After deployment succeeds, show me:
+>
+>      * The public URL of the website.
+>      * How I can redeploy (publish updates) after I change the code.
+>
+> If for some reason a static deployment is not possible, explain why and set up an appropriate web-server deployment instead, then deploy and give me the public URL.
+
+---
+
+If you also want quick **manual steps for yourself** (no AI):
+
+1. In Replit, click **Deploy** (or **Publishing** in the top bar).
+2. Choose **Static Site** (or similar).
+3. Set:
+
+   * Install: `npm install`
+   * Build: `npm run build`
+   * Output directory: `dist` (or whatever your build folder is).
+4. Click **Deploy** → when it finishes, copy the public URL shown there.
