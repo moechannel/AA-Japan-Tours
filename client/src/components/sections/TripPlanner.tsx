@@ -286,7 +286,10 @@ export function TripPlanner() {
                 <span className="text-gray-800 font-medium text-sm">Number of People</span>
                 <div className="flex items-center gap-3">
                   <button
-                    onClick={() => updateConfig({ numberOfPeople: Math.max(1, config.numberOfPeople - 1) })}
+                    onClick={() => {
+                      const newCount = Math.max(1, config.numberOfPeople - 1);
+                      updateConfig({ numberOfPeople: newCount });
+                    }}
                     className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors"
                     data-testid="button-decrease-people"
                   >
@@ -296,7 +299,14 @@ export function TripPlanner() {
                     {config.numberOfPeople}
                   </span>
                   <button
-                    onClick={() => updateConfig({ numberOfPeople: Math.min(20, config.numberOfPeople + 1) })}
+                    onClick={() => {
+                      const newCount = Math.min(20, config.numberOfPeople + 1);
+                      if (newCount > 7) {
+                        updateConfig({ numberOfPeople: newCount, vehicleType: "mini-bus" });
+                      } else {
+                        updateConfig({ numberOfPeople: newCount });
+                      }
+                    }}
                     className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors"
                     data-testid="button-increase-people"
                   >
