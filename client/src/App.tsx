@@ -7,6 +7,8 @@ import { TripProvider } from "@/contexts/TripContext";
 import Home from "@/pages/home";
 import DestinationsPage from "@/pages/destinations";
 import DestinationDetailPage from "@/pages/destination-detail";
+import PaymentSuccess from "@/pages/payment-success";
+import PaymentCancelled from "@/pages/payment-cancelled";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -15,6 +17,8 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/destinations" component={DestinationsPage} />
       <Route path="/destinations/:id" component={DestinationDetailPage} />
+      <Route path="/payment-success" component={PaymentSuccess} />
+      <Route path="/payment-cancelled" component={PaymentCancelled} />
       <Route component={NotFound} />
     </Switch>
   );

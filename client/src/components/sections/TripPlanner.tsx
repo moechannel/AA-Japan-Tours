@@ -1,10 +1,13 @@
 import { useState } from "react";
-import { ChevronRight, Check, Minus, Plus } from "lucide-react";
+import { ChevronRight, Check, Minus, Plus, CreditCard, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { useTripConfig } from "@/contexts/TripContext";
+import { useMutation } from "@tanstack/react-query";
 
 import vanImage from "@assets/generated_images/luxury_black_van_at_ryokan.png";
 import luxuryVanImage from "@assets/generated_images/luxury_black_van_japan.png";
@@ -89,6 +92,77 @@ export function TripPlanner() {
   const [isVehicleModalOpen, setIsVehicleModalOpen] = useState(false);
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
   const [isCultureModalOpen, setIsCultureModalOpen] = useState(false);
+  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
+  const [paymentForm, setPaymentForm] = useState({
+    name: "",
+    email: "",
+    dates: "",
+    message: ""
+  });
+
+  const createInquiryMutation = useMutation({
+    mutationFn: async (data: any) => {
+      const response = await fetch("/api/trip-inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (!response.ok) throw new Error("Failed to create inquiry");
+      return response.json();
+    }
+  });
+
+  const checkoutMutation = useMutation({
+    mutationFn: async (inquiryId: number) => {
+      const response = await fetch(`/api/trip-inquiries/${inquiryId}/checkout`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" }
+      });
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || "Failed to create checkout");
+      }
+      return response.json();
+    },
+    onSuccess: (data) => {
+      if (data.url) {
+        window.location.href = data.url;
+      }
+    },
+    onError: (error: Error) => {
+      alert(`Payment error: ${error.message}. Please try again.`);
+    }
+  });
+
+  const handlePayDeposit = async () => {
+    if (!paymentForm.name || !paymentForm.email || !paymentForm.dates) return;
+    
+    const total = calculateTotal();
+    const deposit = Math.round(total * 0.2);
+    
+    const inquiryData = {
+      name: paymentForm.name,
+      email: paymentForm.email,
+      dates: paymentForm.dates,
+      guests: config.numberOfPeople.toString(),
+      message: paymentForm.message || null,
+      location: config.location,
+      hasVehicle: config.hasVehicle,
+      vehicleType: config.vehicleType,
+      hasGuide: config.hasGuide,
+      hasRestaurants: config.hasRestaurants,
+      hasTickets: config.hasTickets,
+      hasVip: config.hasVip,
+      hasCulture: config.hasCulture,
+      cultureExperiences: config.cultureExperiences,
+      estimatedTotal: total,
+      depositAmount: deposit,
+      numberOfPeople: config.numberOfPeople
+    };
+
+    const inquiry = await createInquiryMutation.mutateAsync(inquiryData);
+    await checkoutMutation.mutateAsync(inquiry.id);
+  };
 
   const toggleCultureExperience = (experience: string) => {
     const current = config.cultureExperiences;
@@ -509,17 +583,117 @@ export function TripPlanner() {
                     {hasHandlingFeeOnly ? "*20% handling fee applies. Final quote provided after inquiry." : 
                      "*Starting price per day. Final quote provided after inquiry."}
                   </span>
-                  <Button 
-                    size="lg"
-                    variant={hasHandlingFeeOnly ? "outline" : "secondary"}
-                    className={cn(
-                      "w-full rounded-full",
-                      hasHandlingFeeOnly && "bg-white text-[#34C759] hover:bg-white/90 border-white"
+                  <div className="space-y-3">
+                    {calculateTotal() > 0 && (
+                      <Dialog open={isPaymentModalOpen} onOpenChange={setIsPaymentModalOpen}>
+                        <DialogTrigger asChild>
+                          <Button 
+                            size="lg"
+                            variant="secondary"
+                            className="w-full rounded-full bg-white text-primary hover:bg-white/90 font-semibold"
+                            data-testid="button-pay-deposit"
+                          >
+                            <CreditCard className="w-4 h-4 mr-2" />
+                            Pay Deposit (${Math.round(calculateTotal() * 0.2).toLocaleString()})
+                          </Button>
+                        </DialogTrigger>
+                        <DialogContent className="bg-white text-gray-800 max-w-md">
+                          <DialogHeader>
+                            <DialogTitle>Pay Deposit</DialogTitle>
+                            <DialogDescription>
+                              Secure your booking with a 20% deposit. You'll be redirected to our secure payment page.
+                            </DialogDescription>
+                          </DialogHeader>
+                          <div className="space-y-4 mt-4">
+                            <div className="space-y-2">
+                              <Label htmlFor="pay-name">Full Name *</Label>
+                              <Input 
+                                id="pay-name"
+                                value={paymentForm.name}
+                                onChange={(e) => setPaymentForm(prev => ({ ...prev, name: e.target.value }))}
+                                placeholder="Your name"
+                                data-testid="input-pay-name"
+                              />
+                            </div>
+                            <div className="space-y-2">
+                              <Label htmlFor="pay-email">Email *</Label>
+                              <Input 
+                                id="pay-email"
+                                type="email"
+                                value={paymentForm.email}
+                                onChange={(e) => setPaymentForm(prev => ({ ...prev, email: e.target.value }))}
+                                placeholder="your@email.com"
+                                data-testid="input-pay-email"
+                              />
+                            </div>
+                            <div className="space-y-2">
+                              <Label htmlFor="pay-dates">Travel Dates *</Label>
+                              <Input 
+                                id="pay-dates"
+                                value={paymentForm.dates}
+                                onChange={(e) => setPaymentForm(prev => ({ ...prev, dates: e.target.value }))}
+                                placeholder="e.g., March 15-20, 2025"
+                                data-testid="input-pay-dates"
+                              />
+                            </div>
+                            <div className="space-y-2">
+                              <Label htmlFor="pay-message">Special Requests (Optional)</Label>
+                              <Input 
+                                id="pay-message"
+                                value={paymentForm.message}
+                                onChange={(e) => setPaymentForm(prev => ({ ...prev, message: e.target.value }))}
+                                placeholder="Any special requirements"
+                                data-testid="input-pay-message"
+                              />
+                            </div>
+                            
+                            <div className="bg-gray-50 rounded-lg p-4 mt-4">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Trip Total</span>
+                                <span className="font-medium">${calculateTotal().toLocaleString()}~</span>
+                              </div>
+                              <div className="flex justify-between text-lg font-bold mt-2">
+                                <span>Deposit (20%)</span>
+                                <span className="text-primary">${Math.round(calculateTotal() * 0.2).toLocaleString()}</span>
+                              </div>
+                            </div>
+                            
+                            <Button 
+                              className="w-full"
+                              onClick={handlePayDeposit}
+                              disabled={!paymentForm.name || !paymentForm.email || !paymentForm.dates || createInquiryMutation.isPending || checkoutMutation.isPending}
+                              data-testid="button-proceed-payment"
+                            >
+                              {(createInquiryMutation.isPending || checkoutMutation.isPending) ? (
+                                <>
+                                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                                  Processing...
+                                </>
+                              ) : (
+                                <>
+                                  <CreditCard className="w-4 h-4 mr-2" />
+                                  Proceed to Payment
+                                </>
+                              )}
+                            </Button>
+                          </div>
+                        </DialogContent>
+                      </Dialog>
                     )}
-                    onClick={scrollToContact}
-                  >
-                    Get Quote
-                  </Button>
+                    <Button 
+                      size="lg"
+                      variant={hasHandlingFeeOnly ? "outline" : "secondary"}
+                      className={cn(
+                        "w-full rounded-full",
+                        hasHandlingFeeOnly ? "bg-white text-[#34C759] hover:bg-white/90 border-white" : 
+                        calculateTotal() > 0 ? "bg-transparent border-2 border-white/50 hover:bg-white/10" : ""
+                      )}
+                      onClick={scrollToContact}
+                      data-testid="button-get-quote"
+                    >
+                      {calculateTotal() > 0 ? "Or Get Quote First" : "Get Quote"}
+                    </Button>
+                  </div>
                 </div>
               </div>
             </div>

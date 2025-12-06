@@ -8,6 +8,8 @@ export interface IStorage {
   createUser(user: InsertUser): Promise<User>;
   createTripInquiry(inquiry: InsertTripInquiry): Promise<TripInquiry>;
   getAllTripInquiries(): Promise<TripInquiry[]>;
+  getTripInquiry(id: number): Promise<TripInquiry | undefined>;
+  updateTripInquiryPayment(id: number, sessionId: string, status: string): Promise<TripInquiry | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -33,6 +35,19 @@ export class DatabaseStorage implements IStorage {
 
   async getAllTripInquiries(): Promise<TripInquiry[]> {
     return await db.select().from(tripInquiries);
+  }
+
+  async getTripInquiry(id: number): Promise<TripInquiry | undefined> {
+    const result = await db.select().from(tripInquiries).where(eq(tripInquiries.id, id));
+    return result[0];
+  }
+
+  async updateTripInquiryPayment(id: number, sessionId: string, status: string): Promise<TripInquiry | undefined> {
+    const result = await db.update(tripInquiries)
+      .set({ stripeCheckoutSessionId: sessionId, paymentStatus: status })
+      .where(eq(tripInquiries.id, id))
+      .returning();
+    return result[0];
   }
 }
 

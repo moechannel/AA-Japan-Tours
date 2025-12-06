@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, serial, boolean, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, serial, boolean, timestamp, integer } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -33,6 +33,11 @@ export const tripInquiries = pgTable("trip_inquiries", {
   hasVip: boolean("has_vip").notNull().default(false),
   hasCulture: boolean("has_culture").notNull().default(false),
   cultureExperiences: text("culture_experiences").array().notNull().default([]),
+  estimatedTotal: integer("estimated_total").notNull().default(0),
+  depositAmount: integer("deposit_amount").notNull().default(0),
+  numberOfPeople: integer("number_of_people").notNull().default(2),
+  stripeCheckoutSessionId: text("stripe_checkout_session_id"),
+  paymentStatus: text("payment_status").notNull().default("pending"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
