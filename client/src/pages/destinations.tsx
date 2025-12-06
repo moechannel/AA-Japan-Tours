@@ -109,63 +109,68 @@ export default function DestinationsPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
               >
-                <Card className="overflow-hidden border-none shadow-lg h-full group hover:shadow-xl transition-shadow" data-testid={`card-destination-${dest.id}`}>
-                  <div className="relative h-56 overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10" />
-                    <img 
-                      src={dest.image} 
-                      alt={dest.title} 
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
-                    <div className="absolute bottom-4 left-4 z-20">
-                      <div className="flex flex-wrap gap-1 mb-2">
-                        {dest.tags.map(tag => (
-                          <span key={tag} className="text-[10px] uppercase tracking-wider font-bold text-white bg-white/20 backdrop-blur-sm px-2 py-0.5 rounded-sm">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                      <h2 className="font-serif text-2xl font-bold text-white">{dest.title}</h2>
-                    </div>
-                  </div>
-                  <CardContent className="p-6">
-                    <p className="text-muted-foreground mb-4 leading-relaxed">
-                      {dest.fullDesc}
-                    </p>
-                    
-                    {/* Highlights */}
-                    <div className="mb-4">
-                      <h4 className="font-bold text-sm text-primary mb-2 flex items-center gap-1">
-                        <Star className="w-4 h-4" /> Highlights
-                      </h4>
-                      <div className="flex flex-wrap gap-2">
-                        {dest.highlights.map(highlight => (
-                          <span key={highlight} className="text-xs bg-secondary/50 text-secondary-foreground px-2 py-1 rounded-full">
-                            {highlight}
-                          </span>
-                        ))}
+                <Link href={`/destinations/${dest.id}`}>
+                  <Card className="overflow-hidden border-none shadow-lg h-full group hover:shadow-xl transition-shadow cursor-pointer" data-testid={`card-destination-${dest.id}`}>
+                    <div className="relative h-56 overflow-hidden">
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10" />
+                      <img 
+                        src={dest.image} 
+                        alt={dest.title} 
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+                      <div className="absolute bottom-4 left-4 z-20">
+                        <div className="flex flex-wrap gap-1 mb-2">
+                          {dest.tags.map(tag => (
+                            <span key={tag} className="text-[10px] uppercase tracking-wider font-bold text-white bg-white/20 backdrop-blur-sm px-2 py-0.5 rounded-sm">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                        <h2 className="font-serif text-2xl font-bold text-white">{dest.title}</h2>
                       </div>
                     </div>
+                    <CardContent className="p-6">
+                      <p className="text-muted-foreground mb-4 leading-relaxed line-clamp-3">
+                        {dest.shortDesc}
+                      </p>
+                      
+                      {/* Highlights */}
+                      <div className="mb-4">
+                        <h4 className="font-bold text-sm text-primary mb-2 flex items-center gap-1">
+                          <Star className="w-4 h-4" /> Highlights
+                        </h4>
+                        <div className="flex flex-wrap gap-2">
+                          {dest.highlights.slice(0, 3).map(highlight => (
+                            <span key={highlight} className="text-xs bg-secondary/50 text-secondary-foreground px-2 py-1 rounded-full">
+                              {highlight}
+                            </span>
+                          ))}
+                          {dest.highlights.length > 3 && (
+                            <span className="text-xs text-primary font-medium">+{dest.highlights.length - 3} more</span>
+                          )}
+                        </div>
+                      </div>
 
-                    {/* Info */}
-                    <div className="grid grid-cols-2 gap-4 pt-4 border-t border-border">
-                      <div className="flex items-start gap-2">
-                        <MapPin className="w-4 h-4 text-primary mt-0.5" />
-                        <div>
-                          <span className="text-xs text-muted-foreground block">Best Time</span>
-                          <span className="text-xs font-medium">{dest.bestTime}</span>
+                      {/* Info */}
+                      <div className="grid grid-cols-2 gap-4 pt-4 border-t border-border">
+                        <div className="flex items-start gap-2">
+                          <MapPin className="w-4 h-4 text-primary mt-0.5" />
+                          <div>
+                            <span className="text-xs text-muted-foreground block">Best Time</span>
+                            <span className="text-xs font-medium">{dest.bestTime}</span>
+                          </div>
+                        </div>
+                        <div className="flex items-start gap-2">
+                          <Clock className="w-4 h-4 text-primary mt-0.5" />
+                          <div>
+                            <span className="text-xs text-muted-foreground block">Duration</span>
+                            <span className="text-xs font-medium">{dest.duration}</span>
+                          </div>
                         </div>
                       </div>
-                      <div className="flex items-start gap-2">
-                        <Clock className="w-4 h-4 text-primary mt-0.5" />
-                        <div>
-                          <span className="text-xs text-muted-foreground block">Duration</span>
-                          <span className="text-xs font-medium">{dest.duration}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+                    </CardContent>
+                  </Card>
+                </Link>
               </motion.div>
             ))}
           </div>

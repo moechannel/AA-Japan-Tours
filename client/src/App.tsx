@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { TripProvider } from "@/contexts/TripContext";
 import Home from "@/pages/home";
 import DestinationsPage from "@/pages/destinations";
+import DestinationDetailPage from "@/pages/destination-detail";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -13,6 +14,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/destinations" component={DestinationsPage} />
+      <Route path="/destinations/:id" component={DestinationDetailPage} />
       <Route component={NotFound} />
     </Switch>
   );

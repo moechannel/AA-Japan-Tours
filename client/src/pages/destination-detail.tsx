@@ -1,0 +1,318 @@
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft, MapPin, Clock, Star, CheckCircle2 } from "lucide-react";
+import { Link, useParams } from "wouter";
+import tokyoImage from "@assets/generated_images/tokyo_cityscape_at_dusk.png";
+import osakaImage from "@assets/generated_images/osaka_castle_cherry_blossoms.png";
+import kyotoImage from "@assets/generated_images/kyoto_fushimi_inari_gates.png";
+import fujiImage from "@assets/generated_images/mount_fuji_lake_reflection.png";
+import fukuokaImage from "@assets/generated_images/fukuoka_yatai_food_stalls.png";
+import sumoImage from "@assets/generated_images/sumo_wrestlers_in_ring.png";
+
+const destinationsData: Record<string, {
+  title: string;
+  image: string;
+  tags: string[];
+  heroText: string;
+  overview: string;
+  highlights: { name: string; description: string }[];
+  activities: string[];
+  bestTime: string;
+  duration: string;
+  tips: string[];
+}> = {
+  tokyo: {
+    title: "Tokyo",
+    image: tokyoImage,
+    tags: ["Urban", "Culture", "Shopping"],
+    heroText: "Where tradition meets tomorrow",
+    overview: "Tokyo is a city of contrasts where ultra-modern skyscrapers stand alongside ancient temples. As Japan's bustling capital, it offers an unparalleled mix of cutting-edge technology, world-class cuisine, rich history, and vibrant pop culture. From the iconic Shibuya Crossing to the serene Meiji Shrine, Tokyo promises endless discoveries for every type of traveler.",
+    highlights: [
+      { name: "Shibuya Crossing", description: "The world's busiest pedestrian crossing, a symbol of Tokyo's energy" },
+      { name: "Senso-ji Temple", description: "Tokyo's oldest temple in the historic Asakusa district" },
+      { name: "Tokyo Skytree", description: "Panoramic views from Japan's tallest structure at 634 meters" },
+      { name: "Harajuku", description: "Youth culture and fashion hub with quirky boutiques" },
+      { name: "Tsukiji Outer Market", description: "Fresh seafood and authentic Japanese street food" },
+      { name: "Meiji Shrine", description: "Peaceful Shinto shrine surrounded by a forested park" }
+    ],
+    activities: ["City sightseeing tours", "Shopping in Ginza", "Traditional tea ceremony", "Sumo wrestling viewing", "Anime and manga exploration in Akihabara", "Imperial Palace gardens walk"],
+    bestTime: "March-May for cherry blossoms, September-November for autumn colors",
+    duration: "3-5 days recommended",
+    tips: ["Get a Suica or Pasmo card for easy transit", "Book popular restaurants in advance", "Visit shrines early morning to avoid crowds"]
+  },
+  osaka: {
+    title: "Osaka",
+    image: osakaImage,
+    tags: ["Food", "Entertainment", "History"],
+    heroText: "Japan's kitchen and entertainment capital",
+    overview: "Known as Japan's Kitchen, Osaka is a food lover's paradise with a laid-back atmosphere that contrasts with Tokyo's intensity. The city's vibrant Dotonbori district comes alive at night with neon lights and street food vendors. Beyond the culinary delights, Osaka boasts historic castles, world-class theme parks, and some of Japan's friendliest locals.",
+    highlights: [
+      { name: "Dotonbori", description: "Iconic entertainment district with neon signs and street food" },
+      { name: "Osaka Castle", description: "Magnificent 16th-century castle surrounded by beautiful gardens" },
+      { name: "Kuromon Market", description: "Fresh seafood market known as Osaka's Kitchen" },
+      { name: "Shinsekai", description: "Retro district famous for kushikatsu deep-fried skewers" },
+      { name: "Universal Studios Japan", description: "World-class theme park with exclusive attractions" },
+      { name: "Sumiyoshi Taisha", description: "Ancient shrine with distinctive architecture" }
+    ],
+    activities: ["Food tour through Dotonbori", "Castle exploration", "Day trip to Nara deer park", "Shopping in Shinsaibashi", "Universal Studios adventure", "Night cruise on Dotonbori River"],
+    bestTime: "April-May for pleasant weather, October-November for autumn",
+    duration: "2-3 days recommended",
+    tips: ["Try takoyaki and okonomiyaki - Osaka specialties", "Osaka people are known for comedy - enjoy the humor!", "Consider an Osaka Amazing Pass for free attractions"]
+  },
+  kyoto: {
+    title: "Kyoto",
+    image: kyotoImage,
+    tags: ["Temples", "Tradition", "Gardens"],
+    heroText: "The soul of traditional Japan",
+    overview: "Kyoto was Japan's imperial capital for over a thousand years, and its legacy lives on in over 2,000 temples and shrines, traditional wooden townhouses, and exquisite zen gardens. This city offers a window into Japan's soul, where geisha still walk through historic districts and ancient traditions are preserved with reverence.",
+    highlights: [
+      { name: "Fushimi Inari Shrine", description: "Mesmerizing tunnel of 10,000 vermillion torii gates" },
+      { name: "Kinkaku-ji", description: "The stunning Golden Pavilion reflected in a serene pond" },
+      { name: "Arashiyama Bamboo Grove", description: "Towering bamboo stalks creating an otherworldly atmosphere" },
+      { name: "Gion District", description: "Historic geisha district with traditional machiya houses" },
+      { name: "Kiyomizu-dera", description: "Iconic temple with a wooden stage overlooking the city" },
+      { name: "Philosopher's Path", description: "Scenic cherry tree-lined canal walk" }
+    ],
+    activities: ["Temple and shrine pilgrimage", "Geisha spotting in Gion", "Tea ceremony experience", "Kimono rental and photo walk", "Zen garden meditation", "Traditional kaiseki dining"],
+    bestTime: "March-May for cherry blossoms, November for stunning autumn foliage",
+    duration: "3-4 days recommended",
+    tips: ["Rent a bicycle to explore efficiently", "Visit popular spots early morning", "Book tea ceremony experiences in advance"]
+  },
+  fuji: {
+    title: "Mount Fuji",
+    image: fujiImage,
+    tags: ["Nature", "Scenic", "Iconic"],
+    heroText: "Japan's sacred symbol of beauty",
+    overview: "Mount Fuji, Japan's highest peak at 3,776 meters, is an iconic symbol recognized worldwide. The Fuji Five Lakes region offers spectacular views of the sacred mountain reflected in crystal-clear waters. Whether you seek adventure, photography opportunities, or peaceful hot spring relaxation with mountain views, this region delivers unforgettable experiences.",
+    highlights: [
+      { name: "Lake Kawaguchiko", description: "Most popular lake with stunning Fuji reflections" },
+      { name: "Chureito Pagoda", description: "Iconic five-story pagoda with Fuji backdrop" },
+      { name: "Hakone", description: "Hot spring resort town with ropeway and lake cruises" },
+      { name: "Oshino Hakkai", description: "Eight crystalline spring-fed ponds in a traditional village" },
+      { name: "Fuji-Q Highland", description: "Thrilling amusement park with world-record roller coasters" },
+      { name: "Aokigahara Forest", description: "Mystical forest at the base of Mount Fuji" }
+    ],
+    activities: ["Photography tours", "Hot spring bathing with Fuji views", "Lake boat cruises", "Hiking trails", "Traditional ryokan stay", "Scenic ropeway rides"],
+    bestTime: "November-February for clearest views, July-August for climbing season",
+    duration: "1-2 days recommended",
+    tips: ["Weather changes quickly - have backup plans", "Early morning offers best photo opportunities", "Book ryokan with Fuji-view rooms in advance"]
+  },
+  fukuoka: {
+    title: "Fukuoka",
+    image: fukuokaImage,
+    tags: ["Food", "Beaches", "Gateway"],
+    heroText: "Gateway to Kyushu's treasures",
+    overview: "Fukuoka is Kyushu's largest city and a gateway to southern Japan's natural wonders. Famous for its yatai street food stalls serving the city's signature Hakata ramen, Fukuoka perfectly blends urban excitement with natural beauty. The city's relaxed atmosphere, sandy beaches, and friendly locals make it a favorite among travelers seeking authentic experiences.",
+    highlights: [
+      { name: "Yatai Food Stalls", description: "Open-air street food stalls along the river" },
+      { name: "Ohori Park", description: "Beautiful park with a large pond and Japanese garden" },
+      { name: "Kushida Shrine", description: "Historic shrine famous for the Hakata Gion festival" },
+      { name: "Canal City", description: "Massive shopping and entertainment complex" },
+      { name: "Fukuoka Tower", description: "Seaside tower with panoramic city views" },
+      { name: "Dazaifu Tenmangu", description: "Historic shrine dedicated to learning" }
+    ],
+    activities: ["Yatai hopping for Hakata ramen", "Beach time at Momochi", "Day trip to Dazaifu", "Shopping and entertainment", "Hot spring day trips", "Island hopping to nearby islands"],
+    bestTime: "March-May and September-November for comfortable weather",
+    duration: "2-3 days recommended",
+    tips: ["Yatai stalls open around 6pm - arrive early for seats", "Try mentaiko (spicy cod roe) - a local specialty", "Consider day trips to Nagasaki or Kumamoto"]
+  },
+  cultural: {
+    title: "Cultural Experiences",
+    image: sumoImage,
+    tags: ["Sumo", "Tea Ceremony", "Baseball"],
+    heroText: "Immerse yourself in authentic Japan",
+    overview: "Japan offers unparalleled cultural experiences that go beyond sightseeing. From the ancient sport of sumo wrestling to the meditative art of tea ceremony, these experiences provide deep insight into Japanese traditions, values, and way of life. We arrange unique cultural activities that create lasting memories and meaningful connections.",
+    highlights: [
+      { name: "Sumo Wrestling", description: "Watch Japan's national sport with 2,000 years of history" },
+      { name: "Tea Ceremony", description: "Learn the art of matcha preparation with a tea master" },
+      { name: "Japanese Baseball", description: "Experience the electric atmosphere of NPB games" },
+      { name: "Kimono Experience", description: "Dress in traditional kimono and explore historic areas" },
+      { name: "Sake Tasting", description: "Visit breweries and learn about Japan's beloved rice wine" },
+      { name: "Samurai Experience", description: "Train in sword techniques and samurai traditions" }
+    ],
+    activities: ["Sumo stable morning practice visits", "Private tea ceremony lessons", "Baseball game tickets with local guide", "Calligraphy workshops", "Sake brewery tours", "Traditional cooking classes"],
+    bestTime: "Sumo tournaments: January, May, September (Tokyo); March (Osaka); July (Nagoya); November (Fukuoka)",
+    duration: "Half-day to full-day experiences",
+    tips: ["Book sumo experiences well in advance", "Tea ceremony requires sitting on tatami - inform us of mobility needs", "Baseball games are family-friendly with great food"]
+  }
+};
+
+export default function DestinationDetailPage() {
+  const params = useParams<{ id: string }>();
+  const destination = destinationsData[params.id || ""];
+
+  if (!destination) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold mb-4">Destination not found</h1>
+          <Link href="/destinations">
+            <Button>View All Destinations</Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Hero Section */}
+      <div className="relative h-[50vh] min-h-[400px]">
+        <div className="absolute inset-0">
+          <img 
+            src={destination.image} 
+            alt={destination.title} 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
+        </div>
+        
+        <div className="absolute top-6 left-6 z-20">
+          <Link href="/destinations">
+            <Button variant="secondary" className="rounded-full" data-testid="button-back-destinations">
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              All Destinations
+            </Button>
+          </Link>
+        </div>
+
+        <div className="absolute bottom-0 left-0 right-0 p-8 z-20">
+          <div className="container mx-auto max-w-5xl">
+            <div className="flex flex-wrap gap-2 mb-3">
+              {destination.tags.map(tag => (
+                <span key={tag} className="text-xs uppercase tracking-wider font-bold text-white bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full">
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <h1 className="text-4xl md:text-6xl font-serif font-bold text-white mb-2">{destination.title}</h1>
+            <p className="text-xl text-white/80 italic">{destination.heroText}</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Content */}
+      <main className="py-16">
+        <div className="container px-4 md:px-6 mx-auto max-w-5xl">
+          {/* Overview */}
+          <motion.section 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-12"
+          >
+            <h2 className="text-2xl font-serif font-bold text-primary mb-4">Overview</h2>
+            <p className="text-lg text-muted-foreground leading-relaxed">{destination.overview}</p>
+            
+            <div className="grid grid-cols-2 gap-6 mt-6 p-6 bg-muted/30 rounded-xl">
+              <div className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-primary mt-1" />
+                <div>
+                  <span className="text-sm text-muted-foreground block">Best Time to Visit</span>
+                  <span className="font-medium">{destination.bestTime}</span>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <Clock className="w-5 h-5 text-primary mt-1" />
+                <div>
+                  <span className="text-sm text-muted-foreground block">Recommended Duration</span>
+                  <span className="font-medium">{destination.duration}</span>
+                </div>
+              </div>
+            </div>
+          </motion.section>
+
+          {/* Highlights */}
+          <motion.section 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="mb-12"
+          >
+            <h2 className="text-2xl font-serif font-bold text-primary mb-6 flex items-center gap-2">
+              <Star className="w-6 h-6" /> Top Highlights
+            </h2>
+            <div className="grid md:grid-cols-2 gap-4">
+              {destination.highlights.map((highlight, index) => (
+                <div key={index} className="p-4 bg-white rounded-xl shadow-sm border border-border hover:shadow-md transition-shadow">
+                  <h3 className="font-bold text-primary mb-1">{highlight.name}</h3>
+                  <p className="text-sm text-muted-foreground">{highlight.description}</p>
+                </div>
+              ))}
+            </div>
+          </motion.section>
+
+          {/* Activities */}
+          <motion.section 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="mb-12"
+          >
+            <h2 className="text-2xl font-serif font-bold text-primary mb-6">Things to Do</h2>
+            <div className="grid md:grid-cols-2 gap-3">
+              {destination.activities.map((activity, index) => (
+                <div key={index} className="flex items-center gap-3 p-3 bg-secondary/10 rounded-lg">
+                  <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
+                  <span>{activity}</span>
+                </div>
+              ))}
+            </div>
+          </motion.section>
+
+          {/* Tips */}
+          <motion.section 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="mb-12"
+          >
+            <h2 className="text-2xl font-serif font-bold text-primary mb-6">Travel Tips</h2>
+            <div className="bg-primary/5 p-6 rounded-xl border border-primary/10">
+              <ul className="space-y-3">
+                {destination.tips.map((tip, index) => (
+                  <li key={index} className="flex items-start gap-3">
+                    <span className="w-6 h-6 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-sm font-bold shrink-0">
+                      {index + 1}
+                    </span>
+                    <span className="text-muted-foreground">{tip}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </motion.section>
+
+          {/* CTA */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+            className="text-center p-8 bg-primary text-primary-foreground rounded-2xl"
+          >
+            <h3 className="text-2xl font-serif font-bold mb-2">Ready to Explore {destination.title}?</h3>
+            <p className="opacity-80 mb-6">Let us plan your perfect journey with private transportation and expert guidance.</p>
+            <Link href="/#contact">
+              <Button size="lg" variant="secondary" className="rounded-full" data-testid="button-get-quote">
+                Get a Free Quote
+              </Button>
+            </Link>
+          </motion.div>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-primary text-primary-foreground py-8">
+        <div className="container px-4 md:px-6 mx-auto text-center">
+          <p className="opacity-80">AA Japan Travel - Your Journey, Our Expertise</p>
+          <div className="flex justify-center gap-4 mt-4">
+            <Link href="/">
+              <Button variant="link" className="text-primary-foreground">Home</Button>
+            </Link>
+            <Link href="/destinations">
+              <Button variant="link" className="text-primary-foreground">All Destinations</Button>
+            </Link>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
