@@ -11,36 +11,42 @@ import sumoImage from "@assets/generated_images/sumo_wrestlers_in_ring.png";
 
 const destinations = [
   {
+    id: "tokyo",
     title: "Tokyo",
     image: tokyoImage,
     tags: ["Urban", "Culture", "Shopping"],
     desc: "Experience the vibrant energy of Japan's capital, from Shibuya crossing to serene temples."
   },
   {
+    id: "osaka",
     title: "Osaka",
     image: osakaImage,
     tags: ["Food", "Entertainment", "History"],
     desc: "Japan's kitchen awaits with incredible street food, historic castles, and lively nightlife."
   },
   {
+    id: "kyoto",
     title: "Kyoto",
     image: kyotoImage,
     tags: ["Temples", "Tradition", "Gardens"],
     desc: "Step back in time through thousands of vermillion torii gates and ancient temple gardens."
   },
   {
+    id: "fuji",
     title: "Fuji",
     image: fujiImage,
     tags: ["Nature", "Scenic", "Iconic"],
     desc: "Witness Japan's most iconic landmark with stunning lake views and mountain adventures."
   },
   {
+    id: "fukuoka",
     title: "Fukuoka",
     image: fukuokaImage,
     tags: ["Food", "Beaches", "Gateway"],
     desc: "Discover famous yatai food stalls, beautiful beaches, and gateway to Kyushu's wonders."
   },
   {
+    id: "cultural",
     title: "Cultural Experiences",
     image: sumoImage,
     tags: ["Sumo", "Tea Ceremony", "Baseball"],
@@ -61,35 +67,37 @@ export function Destinations() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {destinations.map((dest, index) => (
+          {destinations.map((dest) => (
             <motion.div
-              key={index}
+              key={dest.id}
               whileHover={{ y: -5 }}
               transition={{ duration: 0.2 }}
             >
-              <Card className="overflow-hidden border-none shadow-md h-full group">
-                <div className="relative h-48 overflow-hidden">
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors z-10" />
-                  <img 
-                    src={dest.image} 
-                    alt={dest.title} 
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                </div>
-                <CardContent className="p-5">
-                  <div className="flex flex-wrap gap-1 mb-2">
-                    {dest.tags.map(tag => (
-                      <span key={tag} className="text-[9px] uppercase tracking-wider font-bold text-primary/70 bg-primary/5 px-2 py-0.5 rounded-sm">
-                        {tag}
-                      </span>
-                    ))}
+              <Link href={`/destinations/${dest.id}`}>
+                <Card className="overflow-hidden border-none shadow-md h-full group cursor-pointer" data-testid={`card-home-destination-${dest.id}`}>
+                  <div className="relative h-48 overflow-hidden">
+                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors z-10" />
+                    <img 
+                      src={dest.image} 
+                      alt={dest.title} 
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
                   </div>
-                  <h3 className="font-serif text-lg font-bold mb-1 group-hover:text-primary transition-colors">{dest.title}</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    {dest.desc}
-                  </p>
-                </CardContent>
-              </Card>
+                  <CardContent className="p-5">
+                    <div className="flex flex-wrap gap-1 mb-2">
+                      {dest.tags.map(tag => (
+                        <span key={tag} className="text-[9px] uppercase tracking-wider font-bold text-primary/70 bg-primary/5 px-2 py-0.5 rounded-sm">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <h3 className="font-serif text-lg font-bold mb-1 group-hover:text-primary transition-colors">{dest.title}</h3>
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                      {dest.desc}
+                    </p>
+                  </CardContent>
+                </Card>
+              </Link>
             </motion.div>
           ))}
         </div>
