@@ -38,6 +38,7 @@ export function Contact() {
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
     try {
+      // Save to database
       const response = await fetch("/api/trip-inquiries", {
         method: "POST",
         headers: {
@@ -46,6 +47,7 @@ export function Contact() {
         body: JSON.stringify({
           ...values,
           location: config.location,
+          numberOfPeople: config.numberOfPeople,
           hasVehicle: config.hasVehicle,
           vehicleType: config.vehicleType,
           hasGuide: config.hasGuide,
@@ -61,9 +63,46 @@ export function Contact() {
         throw new Error("Failed to submit inquiry");
       }
 
+      // Build email content
+      const services = [];
+      if (config.hasVehicle) services.push(`Private Vehicle (${config.vehicleType})`);
+      if (config.hasGuide) services.push("English Speaking Guide");
+      if (config.hasRestaurants) services.push("Restaurant Reservations");
+      if (config.hasTickets) services.push("Ticket Booking");
+      if (config.hasVip) services.push("Special Access / VIP");
+      if (config.hasCulture && config.cultureExperiences.length > 0) {
+        services.push(`Cultural Experiences: ${config.cultureExperiences.join(", ")}`);
+      }
+
+      const emailSubject = `Quote Request from ${values.name} - ${config.location}`;
+      const emailBody = `
+New Quote Request from AA Japan Travel Website
+
+CUSTOMER INFORMATION:
+- Name: ${values.name}
+- Email: ${values.email}
+- Travel Dates: ${values.dates}
+- Number of Guests: ${values.guests}
+- Number of People: ${config.numberOfPeople}
+
+TRIP CONFIGURATION:
+- Location: ${config.location}
+- Services Requested: ${services.length > 0 ? services.join(", ") : "None selected"}
+
+CUSTOMER MESSAGE:
+${values.message || "No additional message"}
+
+---
+Sent from AA Japan Travel website
+      `.trim();
+
+      // Open email client with pre-filled content
+      const mailtoLink = `mailto:rsv@air-atokyo.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+      window.open(mailtoLink, '_blank');
+
       toast({
-        title: "Inquiry Sent Successfully!",
-        description: "We'll get back to you with a custom estimate within 24-48 hours.",
+        title: "Inquiry Saved!",
+        description: "Your email client will open to send the quote request. We'll respond within 24-48 hours.",
       });
       form.reset();
     } catch (error) {
