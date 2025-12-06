@@ -288,7 +288,11 @@ export function TripPlanner() {
                   <button
                     onClick={() => {
                       const newCount = Math.max(1, config.numberOfPeople - 1);
-                      updateConfig({ numberOfPeople: newCount });
+                      if (newCount <= 7 && config.vehicleType === "mini-bus") {
+                        updateConfig({ numberOfPeople: newCount, vehicleType: "luxury-van" });
+                      } else {
+                        updateConfig({ numberOfPeople: newCount });
+                      }
                     }}
                     className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors"
                     data-testid="button-decrease-people"
