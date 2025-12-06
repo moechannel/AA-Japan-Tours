@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
 import tokyoImage from "@assets/generated_images/tokyo_cityscape_at_dusk.png";
 import osakaImage from "@assets/generated_images/osaka_castle_cherry_blossoms.png";
 import kyotoImage from "@assets/generated_images/kyoto_fushimi_inari_gates.png";
@@ -92,10 +94,15 @@ export function Destinations() {
           ))}
         </div>
         
-        <div className="text-center mt-12">
+        <div className="text-center mt-12 space-y-4">
           <p className="text-muted-foreground italic">
             + Nikko, Hakone, Kamakura, and anywhere else you wish to go.
           </p>
+          <Link href="/destinations">
+            <Button variant="outline" size="lg" className="rounded-full" data-testid="button-view-all-destinations">
+              View All Destinations
+            </Button>
+          </Link>
         </div>
       </div>
     </section>

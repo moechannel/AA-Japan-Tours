@@ -5,12 +5,14 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { TripProvider } from "@/contexts/TripContext";
 import Home from "@/pages/home";
+import DestinationsPage from "@/pages/destinations";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/destinations" component={DestinationsPage} />
       <Route component={NotFound} />
     </Switch>
   );
