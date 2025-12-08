@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertTripInquirySchema } from "@shared/schema";
+import { insertTripInquirySchema, insertBlogPostSchema } from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
 import { stripeService } from "./stripeService";
 import { getStripePublishableKey } from "./stripeClient";
@@ -80,6 +80,83 @@ export async function registerRoutes(
     } catch (error: any) {
       console.error('Checkout error:', error);
       res.status(500).json({ message: error.message || "Failed to create checkout session" });
+    }
+  });
+
+  // Blog routes
+  // Get published blogs (public)
+  app.get("/api/blogs", async (_req, res) => {
+    try {
+      const posts = await storage.getPublishedBlogPosts();
+      res.json(posts);
+    } catch (error: any) {
+      res.status(500).json({ message: error.message || "Failed to fetch blogs" });
+    }
+  });
+
+  // Get all blogs (admin)
+  app.get("/api/admin/blogs", async (_req, res) => {
+    try {
+      const posts = await storage.getAllBlogPosts();
+      res.json(posts);
+    } catch (error: any) {
+      res.status(500).json({ message: error.message || "Failed to fetch blogs" });
+    }
+  });
+
+  // Get single blog by slug
+  app.get("/api/blogs/:slug", async (req, res) => {
+    try {
+      const post = await storage.getBlogPostBySlug(req.params.slug);
+      if (!post) {
+        return res.status(404).json({ message: "Blog post not found" });
+      }
+      res.json(post);
+    } catch (error: any) {
+      res.status(500).json({ message: error.message || "Failed to fetch blog" });
+    }
+  });
+
+  // Create blog post (admin)
+  app.post("/api/admin/blogs", async (req, res) => {
+    try {
+      const validationResult = insertBlogPostSchema.safeParse(req.body);
+      if (!validationResult.success) {
+        const error = fromZodError(validationResult.error);
+        return res.status(400).json({ message: error.message });
+      }
+      const post = await storage.createBlogPost(validationResult.data);
+      res.status(201).json(post);
+    } catch (error: any) {
+      res.status(500).json({ message: error.message || "Failed to create blog" });
+    }
+  });
+
+  // Update blog post (admin)
+  app.put("/api/admin/blogs/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const post = await storage.updateBlogPost(id, req.body);
+      if (!post) {
+        return res.status(404).json({ message: "Blog post not found" });
+      }
+      res.json(post);
+    } catch (error: any) {
+      res.status(500).json({ message: error.message || "Failed to update blog" });
+    }
+  });
+
+  // Delete blog post (admin)
+  app.delete("/api/admin/blogs/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const deleted = await storage.deleteBlogPost(id);
+      if (!deleted) {
+        return res.status(404).json({ message: "Blog post not found" });
+      }
+      res.json({ success: true });
+    } catch (error: any) {
+      res.status(500).json({ message: error.message || "Failed to delete blog" });
     }
   });
 

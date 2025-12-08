@@ -9,6 +9,9 @@ import DestinationsPage from "@/pages/destinations";
 import DestinationDetailPage from "@/pages/destination-detail";
 import PaymentSuccess from "@/pages/payment-success";
 import PaymentCancelled from "@/pages/payment-cancelled";
+import BlogsPage from "@/pages/blogs";
+import BlogDetailPage from "@/pages/blog-detail";
+import AdminBlogsPage from "@/pages/admin-blogs";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -19,6 +22,9 @@ function Router() {
       <Route path="/destinations/:id" component={DestinationDetailPage} />
       <Route path="/payment-success" component={PaymentSuccess} />
       <Route path="/payment-cancelled" component={PaymentCancelled} />
+      <Route path="/blogs" component={BlogsPage} />
+      <Route path="/blogs/:slug" component={BlogDetailPage} />
+      <Route path="/admin/blogs" component={AdminBlogsPage} />
       <Route component={NotFound} />
     </Switch>
   );
