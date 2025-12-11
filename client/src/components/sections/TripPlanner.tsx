@@ -87,11 +87,87 @@ const vehicles = [
 
 const GUIDE_PRICE = 600;
 
+const ticketOptions = [
+  {
+    id: "sumo-wrestling",
+    name: "Sumo Wrestling Tournament",
+    price: 80,
+    desc: "Watch Japan's national sport at a grand tournament with premium seating."
+  },
+  {
+    id: "tea-ceremony",
+    name: "Tea Ceremony",
+    price: 50,
+    desc: "Learn matcha preparation in a traditional tatami room with a tea master."
+  },
+  {
+    id: "kimono-rental",
+    name: "Kimono Rental & Experience",
+    price: 45,
+    desc: "Full-day kimono rental with professional dressing and photo opportunities."
+  },
+  {
+    id: "sushi-class",
+    name: "Sushi Making Class",
+    price: 85,
+    desc: "Learn to prepare sushi from professional chefs and enjoy your creations."
+  },
+  {
+    id: "calligraphy",
+    name: "Calligraphy Workshop",
+    price: 40,
+    desc: "Master Japanese brush writing and create artwork to take home."
+  },
+  {
+    id: "taiko-drumming",
+    name: "Taiko Drumming",
+    price: 55,
+    desc: "Experience the powerful rhythms of traditional Japanese drums."
+  },
+  {
+    id: "sake-tasting",
+    name: "Sake Brewery Tour & Tasting",
+    price: 60,
+    desc: "Visit a sake brewery, learn the brewing process, and taste premium sake."
+  },
+  {
+    id: "onsen",
+    name: "Onsen (Hot Spring) Experience",
+    price: 35,
+    desc: "Relax in traditional Japanese thermal baths with scenic views."
+  },
+  {
+    id: "ikebana",
+    name: "Ikebana Flower Arrangement",
+    price: 50,
+    desc: "Discover the meditative art of Japanese floral design with a master."
+  },
+  {
+    id: "kabuki",
+    name: "Kabuki Theater",
+    price: 95,
+    desc: "Watch classical Japanese dance-drama at a historic theater."
+  },
+  {
+    id: "samurai",
+    name: "Samurai Sword Experience",
+    price: 70,
+    desc: "Train in sword techniques and learn samurai traditions."
+  },
+  {
+    id: "baseball",
+    name: "Japanese Baseball Game",
+    price: 65,
+    desc: "Experience the electric atmosphere of NPB games with local fans."
+  }
+];
+
 export function TripPlanner() {
   const { config, updateConfig } = useTripConfig();
   const [isVehicleModalOpen, setIsVehicleModalOpen] = useState(false);
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
   const [isCultureModalOpen, setIsCultureModalOpen] = useState(false);
+  const [isTicketModalOpen, setIsTicketModalOpen] = useState(false);
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
   const [paymentForm, setPaymentForm] = useState({
     name: "",
@@ -173,6 +249,22 @@ export function TripPlanner() {
     }
   };
 
+  const toggleTicketExperience = (experienceId: string) => {
+    const current = config.ticketExperiences;
+    if (current.includes(experienceId)) {
+      updateConfig({ ticketExperiences: current.filter(e => e !== experienceId) });
+    } else {
+      updateConfig({ ticketExperiences: [...current, experienceId] });
+    }
+  };
+
+  const calculateTicketTotal = () => {
+    return config.ticketExperiences.reduce((total, id) => {
+      const exp = ticketOptions.find(t => t.id === id);
+      return total + (exp?.price || 0);
+    }, 0);
+  };
+
   const selectedVehicle = vehicles.find(v => v.id === config.vehicleType) || vehicles[0];
 
   const calculateTotal = () => {
@@ -193,7 +285,7 @@ export function TripPlanner() {
     }
   };
 
-  const hasHandlingFeeOnly = (config.hasRestaurants || config.hasTickets || config.hasVip || config.hasCulture) && 
+  const hasHandlingFeeOnly = (config.hasRestaurants || config.ticketExperiences.length > 0 || config.hasVip || config.hasCulture) && 
                               !config.hasVehicle && !config.hasGuide;
 
   const SettingRow = ({ 
@@ -490,17 +582,76 @@ export function TripPlanner() {
               />
 
               {/* Ticket Booking */}
-              <SettingRow 
-                label="Ticket Booking" 
-                subtext="20% handling fee"
-                control={
-                  <Switch 
-                    checked={config.hasTickets} 
-                    onCheckedChange={(checked) => updateConfig({ hasTickets: checked })} 
-                    className="data-[state=checked]:bg-[#34C759]"
-                  />
-                } 
-              />
+              <div className="py-4 border-b border-gray-100">
+                <div className="flex items-center justify-between">
+                  <div className="flex-1">
+                    <div className="font-medium text-gray-800">Ticket Booking</div>
+                    <div className="text-xs text-gray-400">
+                      {config.ticketExperiences.length > 0 
+                        ? `${config.ticketExperiences.length} selected - $${calculateTicketTotal()}~ + 20% fee`
+                        : "Select cultural experiences"}
+                    </div>
+                  </div>
+                  <Dialog open={isTicketModalOpen} onOpenChange={setIsTicketModalOpen}>
+                    <DialogTrigger asChild>
+                      <Button 
+                        variant="outline" 
+                        size="sm"
+                        className="text-primary border-primary hover:bg-primary/10"
+                        data-testid="button-select-tickets"
+                      >
+                        {config.ticketExperiences.length > 0 ? "Edit" : "Select"}
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+                      <DialogHeader>
+                        <DialogTitle>Select Cultural Experiences</DialogTitle>
+                        <DialogDescription>
+                          Choose the experiences you'd like to book. Prices shown are per person, 20% handling fee applies.
+                        </DialogDescription>
+                      </DialogHeader>
+                      <div className="grid gap-3 mt-4">
+                        {ticketOptions.map((option) => (
+                          <div 
+                            key={option.id}
+                            className={cn(
+                              "flex items-center gap-4 p-3 rounded-lg cursor-pointer border transition-all",
+                              config.ticketExperiences.includes(option.id) 
+                                ? "bg-primary/10 border-primary" 
+                                : "border-gray-200 hover:bg-gray-50"
+                            )}
+                            onClick={() => toggleTicketExperience(option.id)}
+                            data-testid={`ticket-option-${option.id}`}
+                          >
+                            <div className="flex-1">
+                              <div className="font-bold text-gray-800">{option.name}</div>
+                              <div className="text-xs text-gray-500">{option.desc}</div>
+                            </div>
+                            <div className="text-right flex-shrink-0">
+                              <div className="text-sm text-[#34C759] font-bold">${option.price}~</div>
+                              <div className="text-xs text-gray-400">per person</div>
+                            </div>
+                            {config.ticketExperiences.includes(option.id) && (
+                              <Check className="text-primary w-5 h-5 flex-shrink-0" />
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                      {config.ticketExperiences.length > 0 && (
+                        <div className="mt-4 p-4 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-center">
+                            <span className="font-medium">Total (before handling fee)</span>
+                            <span className="text-lg font-bold text-[#34C759]">${calculateTicketTotal()}~</span>
+                          </div>
+                          <div className="text-xs text-gray-500 mt-1">
+                            + 20% handling fee = ${Math.round(calculateTicketTotal() * 1.2)}~ per person
+                          </div>
+                        </div>
+                      )}
+                    </DialogContent>
+                  </Dialog>
+                </div>
+              </div>
 
               {/* Special Access / VIP */}
               <SettingRow 
@@ -552,7 +703,7 @@ export function TripPlanner() {
                 )}
 
                 {/* Handling Fee Services */}
-                {(config.hasRestaurants || config.hasTickets || config.hasVip || config.hasCulture) && (
+                {(config.hasRestaurants || config.ticketExperiences.length > 0 || config.hasVip || config.hasCulture) && (
                   <div className="pt-4 border-t border-white/20 text-sm space-y-2">
                     <span className="text-xs opacity-60 block mb-2">Additional Services (20% handling fee)</span>
                     {config.hasCulture && config.cultureExperiences.length > 0 && (
@@ -567,10 +718,10 @@ export function TripPlanner() {
                         <span>Quote</span>
                       </div>
                     )}
-                    {config.hasTickets && (
+                    {config.ticketExperiences.length > 0 && (
                       <div className="flex justify-between">
-                        <span className="opacity-80">Ticket Booking</span>
-                        <span>Quote</span>
+                        <span className="opacity-80">Ticket Booking ({config.ticketExperiences.length})</span>
+                        <span>${Math.round(calculateTicketTotal() * 1.2)}~</span>
                       </div>
                     )}
                     {config.hasVip && (

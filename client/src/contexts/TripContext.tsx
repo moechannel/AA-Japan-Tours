@@ -11,6 +11,7 @@ interface TripConfig {
   hasVip: boolean;
   hasCulture: boolean;
   cultureExperiences: string[];
+  ticketExperiences: string[];
 }
 
 interface TripContextType {
@@ -32,6 +33,7 @@ export function TripProvider({ children }: { children: ReactNode }) {
     hasVip: false,
     hasCulture: false,
     cultureExperiences: [],
+    ticketExperiences: [],
   });
 
   const updateConfig = (updates: Partial<TripConfig>) => {
