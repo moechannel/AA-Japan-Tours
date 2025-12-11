@@ -275,6 +275,9 @@ export function TripPlanner() {
     if (config.hasGuide) {
       total += GUIDE_PRICE;
     }
+    if (config.ticketExperiences.length > 0) {
+      total += Math.round(calculateTicketTotal() * 1.2);
+    }
     return total;
   };
 
@@ -581,11 +584,11 @@ export function TripPlanner() {
                 } 
               />
 
-              {/* Ticket Booking */}
+              {/* Cultural Experiences */}
               <div className="py-4 border-b border-gray-100">
                 <div className="flex items-center justify-between">
                   <div className="flex-1">
-                    <div className="font-medium text-gray-800">Ticket Booking</div>
+                    <div className="font-medium text-gray-800">Cultural Experiences</div>
                     <div className="text-xs text-gray-400">
                       {config.ticketExperiences.length > 0 
                         ? `${config.ticketExperiences.length} selected - $${calculateTicketTotal()}~ + 20% fee`
@@ -720,7 +723,7 @@ export function TripPlanner() {
                     )}
                     {config.ticketExperiences.length > 0 && (
                       <div className="flex justify-between">
-                        <span className="opacity-80">Ticket Booking ({config.ticketExperiences.length})</span>
+                        <span className="opacity-80">Cultural Experiences ({config.ticketExperiences.length})</span>
                         <span>${Math.round(calculateTicketTotal() * 1.2)}~</span>
                       </div>
                     )}
