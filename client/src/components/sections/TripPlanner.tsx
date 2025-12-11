@@ -869,6 +869,46 @@ export function TripPlanner() {
         </div>
 
       </div>
+
+      {/* Mobile Sticky Footer */}
+      <div className="fixed bottom-0 left-0 right-0 lg:hidden z-50">
+        <div className={cn(
+          "p-4 shadow-lg border-t",
+          hasHandlingFeeOnly ? "bg-[#34C759] text-white" : "bg-primary text-white"
+        )}>
+          <div className="container mx-auto flex items-center justify-between gap-4">
+            <div>
+              <div className="text-xs opacity-80">Per Day Starting From</div>
+              <div className="text-2xl font-bold">
+                {calculateTotal() > 0 ? `$${calculateTotal().toLocaleString()}~` : 
+                 hasHandlingFeeOnly ? "Quote" : "Select options"}
+              </div>
+            </div>
+            <div className="flex gap-2">
+              {calculateTotal() > 0 && (
+                <Button 
+                  size="sm"
+                  className="bg-white text-primary hover:bg-white/90 rounded-full"
+                  onClick={() => setIsPaymentModalOpen(true)}
+                  data-testid="button-mobile-pay"
+                >
+                  <CreditCard className="w-4 h-4 mr-1" />
+                  Pay Deposit
+                </Button>
+              )}
+              <Button 
+                size="sm"
+                variant="outline"
+                className="border-white text-white hover:bg-white/10 rounded-full"
+                onClick={scrollToContact}
+                data-testid="button-mobile-quote"
+              >
+                Get Quote
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
