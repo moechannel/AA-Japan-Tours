@@ -60,27 +60,35 @@ const cultureOptions = [
 
 const vehicles = [
   {
-    id: "luxury-van",
-    name: "Luxury Van",
-    capacity: "1-4 Passengers",
-    price: 550,
-    desc: "Perfect for couples or small families.",
+    id: "sedan",
+    name: "Sedan",
+    capacity: "1-3 People",
+    price: 450,
+    desc: "Perfect for couples or solo travelers.",
     image: luxuryVanImage
   },
   {
-    id: "executive-van",
-    name: "Executive Van",
-    capacity: "4-6 Passengers",
-    price: 660,
-    desc: "Spacious comfort for families.",
+    id: "luxury-van",
+    name: "Luxury Van",
+    capacity: "4-8 People",
+    price: 550,
+    desc: "Spacious comfort for families and small groups.",
     image: vanImage
   },
   {
     id: "mini-bus",
-    name: "Private Mini Bus",
-    capacity: "8-19 Passengers",
+    name: "Mini Bus",
+    capacity: "9-18 People",
     price: 1200,
-    desc: "Ideal for large groups or corporate teams.",
+    desc: "Ideal for extended families or corporate teams.",
+    image: busImage
+  },
+  {
+    id: "large-bus",
+    name: "Large Bus",
+    capacity: "20-45 People",
+    price: 2000,
+    desc: "Complete solution for large tour groups.",
     image: busImage
   }
 ];
@@ -383,11 +391,12 @@ export function TripPlanner() {
                   <button
                     onClick={() => {
                       const newCount = Math.max(1, config.numberOfPeople - 1);
-                      if (newCount <= 7 && config.vehicleType === "mini-bus") {
-                        updateConfig({ numberOfPeople: newCount, vehicleType: "luxury-van" });
-                      } else {
-                        updateConfig({ numberOfPeople: newCount });
-                      }
+                      let newVehicle = config.vehicleType;
+                      if (newCount <= 3) newVehicle = "sedan";
+                      else if (newCount <= 8) newVehicle = "luxury-van";
+                      else if (newCount <= 18) newVehicle = "mini-bus";
+                      else newVehicle = "large-bus";
+                      updateConfig({ numberOfPeople: newCount, vehicleType: newVehicle });
                     }}
                     className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors"
                     data-testid="button-decrease-people"
@@ -399,12 +408,13 @@ export function TripPlanner() {
                   </span>
                   <button
                     onClick={() => {
-                      const newCount = Math.min(20, config.numberOfPeople + 1);
-                      if (newCount > 7) {
-                        updateConfig({ numberOfPeople: newCount, vehicleType: "mini-bus" });
-                      } else {
-                        updateConfig({ numberOfPeople: newCount });
-                      }
+                      const newCount = Math.min(45, config.numberOfPeople + 1);
+                      let newVehicle = config.vehicleType;
+                      if (newCount <= 3) newVehicle = "sedan";
+                      else if (newCount <= 8) newVehicle = "luxury-van";
+                      else if (newCount <= 18) newVehicle = "mini-bus";
+                      else newVehicle = "large-bus";
+                      updateConfig({ numberOfPeople: newCount, vehicleType: newVehicle });
                     }}
                     className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors"
                     data-testid="button-increase-people"

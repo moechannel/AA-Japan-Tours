@@ -26,7 +26,7 @@ export function TripProvider({ children }: { children: ReactNode }) {
     location: "Tokyo",
     numberOfPeople: 2,
     hasVehicle: true,
-    vehicleType: "luxury-van",
+    vehicleType: "sedan",
     hasGuide: false,
     hasRestaurants: false,
     hasTickets: false,
