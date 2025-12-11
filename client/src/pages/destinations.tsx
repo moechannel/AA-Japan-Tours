@@ -18,7 +18,7 @@ const destinations = [
     tags: ["Urban", "Culture", "Shopping"],
     shortDesc: "Experience the vibrant energy of Japan's capital, from Shibuya crossing to serene temples.",
     fullDesc: "Tokyo is a city of contrasts where ultra-modern skyscrapers stand alongside ancient temples. From the iconic Shibuya Crossing to the serene Meiji Shrine, Tokyo offers endless discoveries. Experience world-class shopping in Ginza, explore the otaku paradise of Akihabara, or enjoy the traditional gardens of the Imperial Palace.",
-    highlights: ["Shibuya Crossing", "Senso-ji Temple", "Tokyo Skytree", "Harajuku", "Tsukiji Outer Market"],
+    highlights: ["Shibuya Crossing", "Senso-ji Temple", "Tokyo Skytree", "Harajuku", "Teamlab Borderless", "Tokyo Tower", "Odaiba", "Ueno Park", "Nezu Shrine", "Hamarikyu Gardens"],
     bestTime: "March-May, September-November",
     duration: "3-5 days recommended"
   },

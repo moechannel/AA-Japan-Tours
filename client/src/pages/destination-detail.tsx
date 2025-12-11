@@ -33,7 +33,17 @@ const destinationsData: Record<string, {
       { name: "Tokyo Skytree", description: "Panoramic views from Japan's tallest structure at 634 meters" },
       { name: "Harajuku", description: "Youth culture and fashion hub with quirky boutiques" },
       { name: "Tsukiji Outer Market", description: "Fresh seafood and authentic Japanese street food" },
-      { name: "Meiji Shrine", description: "Peaceful Shinto shrine surrounded by a forested park" }
+      { name: "Meiji Shrine", description: "Peaceful Shinto shrine surrounded by a forested park" },
+      { name: "Teamlab Borderless / Planets", description: "Immersive digital art museum offering interactive, border-breaking experiences" },
+      { name: "Kiyosumi Japanese Garden", description: "A beautifully landscaped traditional stroll garden featuring ponds, stepping-stones, and historic tea houses" },
+      { name: "Tokyo Great Buddha (Jōrenji Temple)", description: "A lesser-known but impressive 13-meter bronze Buddha statue in northern Tokyo" },
+      { name: "Odaiba Bay Area", description: "Futuristic entertainment zone with waterfront views, shopping, and attractions" },
+      { name: "Roppongi Hills & Mori Art Museum", description: "Modern arts, city views, and luxury shopping all in one urban complex" },
+      { name: "Tokyo Tower", description: "Classic red-and-white landmark with panoramic observatory floors" },
+      { name: "Yanaka Ginza", description: "Retro shopping street offering old-town Tokyo vibes and local snacks" },
+      { name: "Nezu Shrine", description: "Historic Shinto shrine with iconic winding torii gates and seasonal azalea gardens" },
+      { name: "Hamarikyu Gardens", description: "Edo-period garden with seawater ponds and a traditional tea house in the heart of the city" },
+      { name: "Ueno Park & Museums", description: "Tokyo National Museum, Ueno Zoo, and vast cultural spaces in one major green area" }
     ],
     activities: ["City sightseeing tours", "Shopping in Ginza", "Traditional tea ceremony", "Sumo wrestling viewing", "Anime and manga exploration in Akihabara", "Imperial Palace gardens walk"],
     bestTime: "March-May for cherry blossoms, September-November for autumn colors",
