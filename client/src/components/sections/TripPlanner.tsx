@@ -276,7 +276,7 @@ export function TripPlanner() {
       total += GUIDE_PRICE;
     }
     if (config.ticketExperiences.length > 0) {
-      total += Math.round(calculateTicketTotal() * 1.2);
+      total += Math.round(calculateTicketTotal() * 1.2 * config.numberOfPeople);
     }
     return total;
   };
@@ -591,7 +591,7 @@ export function TripPlanner() {
                     <div className="font-medium text-gray-800">Cultural Experiences</div>
                     <div className="text-xs text-gray-400">
                       {config.ticketExperiences.length > 0 
-                        ? `${config.ticketExperiences.length} selected - $${calculateTicketTotal()}~ + 20% fee`
+                        ? `${config.ticketExperiences.length} selected - $${calculateTicketTotal()}~/person + 20% fee`
                         : "Select cultural experiences"}
                     </div>
                   </div>
@@ -723,8 +723,8 @@ export function TripPlanner() {
                     )}
                     {config.ticketExperiences.length > 0 && (
                       <div className="flex justify-between">
-                        <span className="opacity-80">Cultural Experiences ({config.ticketExperiences.length})</span>
-                        <span>${Math.round(calculateTicketTotal() * 1.2)}~</span>
+                        <span className="opacity-80">Cultural Experiences ({config.ticketExperiences.length} x {config.numberOfPeople})</span>
+                        <span>${Math.round(calculateTicketTotal() * 1.2 * config.numberOfPeople)}~</span>
                       </div>
                     )}
                     {config.hasVip && (
