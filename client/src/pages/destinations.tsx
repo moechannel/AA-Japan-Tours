@@ -29,7 +29,7 @@ const destinations = [
     tags: ["Food", "Entertainment", "History"],
     shortDesc: "Japan's kitchen awaits with incredible street food, historic castles, and lively nightlife.",
     fullDesc: "Known as Japan's Kitchen, Osaka is a food lover's paradise. The city's vibrant Dotonbori district comes alive at night with neon lights and street food vendors. Don't miss takoyaki (octopus balls) and okonomiyaki (savory pancakes). Osaka Castle stands as a testament to the city's rich samurai history, while Universal Studios Japan offers world-class entertainment.",
-    highlights: ["Dotonbori", "Osaka Castle", "Kuromon Market", "Shinsekai", "Universal Studios Japan"],
+    highlights: ["Dotonbori", "Osaka Castle", "Kuromon Market", "Shinsekai", "Universal Studios Japan", "Umeda Sky Building", "Shitennoji Temple", "Abeno Harukas", "Namba Yasaka Shrine"],
     bestTime: "April-May, October-November",
     duration: "2-3 days recommended"
   },
@@ -40,7 +40,7 @@ const destinations = [
     tags: ["Temples", "Tradition", "Gardens"],
     shortDesc: "Step back in time through thousands of vermillion torii gates and ancient temple gardens.",
     fullDesc: "Kyoto was Japan's imperial capital for over a thousand years, and its legacy lives on in over 2,000 temples and shrines. Walk through the mesmerizing tunnel of vermillion torii gates at Fushimi Inari, experience the golden pavilion of Kinkaku-ji, and spot geisha in the historic Gion district. The city's traditional machiya townhouses and zen gardens offer a window into Japan's soul.",
-    highlights: ["Fushimi Inari Shrine", "Kinkaku-ji", "Arashiyama Bamboo Grove", "Gion District", "Kiyomizu-dera"],
+    highlights: ["Fushimi Inari Shrine", "Kinkaku-ji", "Arashiyama Bamboo Grove", "Gion District", "Kiyomizu-dera", "Nijo Castle", "Nishiki Market", "Ryoan-ji Temple", "Pontocho Alley"],
     bestTime: "March-May, October-November",
     duration: "3-4 days recommended"
   },
@@ -51,7 +51,7 @@ const destinations = [
     tags: ["Nature", "Scenic", "Iconic"],
     shortDesc: "Witness Japan's most iconic landmark with stunning lake views and mountain adventures.",
     fullDesc: "Mount Fuji, Japan's highest peak at 3,776 meters, is an iconic symbol recognized worldwide. The Fuji Five Lakes region offers spectacular views of the sacred mountain reflected in crystal-clear waters. Visit the charming town of Kawaguchiko, explore the mystical Aokigahara forest, or relax in traditional hot spring resorts with Fuji views. The area is perfect for photography, hiking, and experiencing Japan's natural beauty.",
-    highlights: ["Lake Kawaguchiko", "Chureito Pagoda", "Hakone Ropeway", "Oshino Hakkai", "Fuji-Q Highland"],
+    highlights: ["Lake Kawaguchiko", "Chureito Pagoda", "Hakone", "Oshino Hakkai", "Fuji-Q Highland", "Izu Peninsula", "Shiraito Falls", "Gotemba Outlets", "Ice Cave"],
     bestTime: "November-February for clear views, July-August for climbing",
     duration: "1-2 days recommended"
   },
@@ -62,7 +62,7 @@ const destinations = [
     tags: ["Food", "Beaches", "Gateway"],
     shortDesc: "Discover famous yatai food stalls, beautiful beaches, and gateway to Kyushu's wonders.",
     fullDesc: "Fukuoka is Kyushu's largest city and a gateway to southern Japan. Famous for its yatai (street food stalls) that line the riverside, serving the city's signature Hakata ramen. The city perfectly blends urban excitement with natural beauty, featuring sandy beaches and easy access to hot springs. Fukuoka's relaxed atmosphere and friendly locals make it a favorite among travelers seeking authentic experiences.",
-    highlights: ["Yatai Food Stalls", "Ohori Park", "Kushida Shrine", "Hakata Ramen", "Canal City"],
+    highlights: ["Yatai Food Stalls", "Ohori Park", "Kushida Shrine", "Dazaifu Tenmangu", "Canal City", "Momochi Beach", "Nanzoin Temple", "Yanagawa Canal", "Nokonoshima Island"],
     bestTime: "March-May, September-November",
     duration: "2-3 days recommended"
   },
@@ -73,7 +73,7 @@ const destinations = [
     tags: ["Sumo", "Tea Ceremony", "Baseball"],
     shortDesc: "Immerse yourself in authentic Japanese traditions or catch a thrilling baseball game.",
     fullDesc: "Japan offers unparalleled cultural experiences that go beyond sightseeing. Witness the ancient sport of sumo wrestling at a grand tournament, participate in a traditional tea ceremony with a tea master, or experience the electric atmosphere of a Japanese baseball game. From kimono dressing to calligraphy classes, sake brewery tours to samurai sword experiences, we can arrange unique cultural activities that create lasting memories.",
-    highlights: ["Sumo Wrestling", "Tea Ceremony", "Japanese Baseball", "Kimono Experience", "Sake Tasting"],
+    highlights: ["Sumo Wrestling", "Tea Ceremony", "Japanese Baseball", "Kimono Experience", "Sake Tasting", "Calligraphy", "Taiko Drumming", "Sushi Making", "Kabuki Theater"],
     bestTime: "Year-round (Sumo tournaments: Jan, May, Sep in Tokyo)",
     duration: "Half-day to full-day experiences"
   }

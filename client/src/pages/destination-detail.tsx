@@ -62,7 +62,13 @@ const destinationsData: Record<string, {
       { name: "Kuromon Market", description: "Fresh seafood market known as Osaka's Kitchen" },
       { name: "Shinsekai", description: "Retro district famous for kushikatsu deep-fried skewers" },
       { name: "Universal Studios Japan", description: "World-class theme park with exclusive attractions" },
-      { name: "Sumiyoshi Taisha", description: "Ancient shrine with distinctive architecture" }
+      { name: "Sumiyoshi Taisha", description: "Ancient shrine with distinctive architecture" },
+      { name: "Shitennoji Temple", description: "One of Japan's oldest temples founded in 593 AD" },
+      { name: "Umeda Sky Building", description: "Futuristic twin towers with floating garden observatory" },
+      { name: "Namba Yasaka Shrine", description: "Unique shrine with a giant lion head stage" },
+      { name: "Tennoji Zoo & Abeno Harukas", description: "Japan's tallest skyscraper with observation deck and nearby zoo" },
+      { name: "Nakanoshima Park", description: "Beautiful rose garden on a river island in the city center" },
+      { name: "Hozenji Yokocho Alley", description: "Atmospheric cobblestone alley with traditional lanterns and bars" }
     ],
     activities: ["Food tour through Dotonbori", "Castle exploration", "Day trip to Nara deer park", "Shopping in Shinsaibashi", "Universal Studios adventure", "Night cruise on Dotonbori River"],
     bestTime: "April-May for pleasant weather, October-November for autumn",
@@ -81,7 +87,13 @@ const destinationsData: Record<string, {
       { name: "Arashiyama Bamboo Grove", description: "Towering bamboo stalks creating an otherworldly atmosphere" },
       { name: "Gion District", description: "Historic geisha district with traditional machiya houses" },
       { name: "Kiyomizu-dera", description: "Iconic temple with a wooden stage overlooking the city" },
-      { name: "Philosopher's Path", description: "Scenic cherry tree-lined canal walk" }
+      { name: "Philosopher's Path", description: "Scenic cherry tree-lined canal walk" },
+      { name: "Nijo Castle", description: "UNESCO World Heritage site with squeaky nightingale floors" },
+      { name: "Ryoan-ji Temple", description: "Famous zen garden with mysterious rock arrangement" },
+      { name: "Nishiki Market", description: "Kyoto's kitchen - a vibrant food market stretching five blocks" },
+      { name: "Ginkaku-ji (Silver Pavilion)", description: "Elegant temple with meticulously raked sand gardens" },
+      { name: "Tenryu-ji Temple", description: "Stunning temple with Arashiyama's most beautiful garden" },
+      { name: "Pontocho Alley", description: "Narrow atmospheric alley lined with traditional restaurants" }
     ],
     activities: ["Temple and shrine pilgrimage", "Geisha spotting in Gion", "Tea ceremony experience", "Kimono rental and photo walk", "Zen garden meditation", "Traditional kaiseki dining"],
     bestTime: "March-May for cherry blossoms, November for stunning autumn foliage",
@@ -100,7 +112,13 @@ const destinationsData: Record<string, {
       { name: "Hakone", description: "Hot spring resort town with ropeway and lake cruises" },
       { name: "Oshino Hakkai", description: "Eight crystalline spring-fed ponds in a traditional village" },
       { name: "Fuji-Q Highland", description: "Thrilling amusement park with world-record roller coasters" },
-      { name: "Aokigahara Forest", description: "Mystical forest at the base of Mount Fuji" }
+      { name: "Aokigahara Forest", description: "Mystical forest at the base of Mount Fuji" },
+      { name: "Lake Yamanakako", description: "Largest of the Fuji Five Lakes with water sports activities" },
+      { name: "Izu Peninsula", description: "Coastal resort area with hot springs, beaches, and ocean views" },
+      { name: "Gotemba Premium Outlets", description: "Japan's largest outlet mall with stunning Fuji views" },
+      { name: "Fujisan World Heritage Center", description: "Modern museum dedicated to Mount Fuji's cultural significance" },
+      { name: "Narusawa Ice Cave & Wind Cave", description: "Natural lava caves with year-round ice formations" },
+      { name: "Shiraito Falls", description: "Stunning 150-meter wide curtain waterfall near Mount Fuji" }
     ],
     activities: ["Photography tours", "Hot spring bathing with Fuji views", "Lake boat cruises", "Hiking trails", "Traditional ryokan stay", "Scenic ropeway rides"],
     bestTime: "November-February for clearest views, July-August for climbing season",
@@ -119,7 +137,13 @@ const destinationsData: Record<string, {
       { name: "Kushida Shrine", description: "Historic shrine famous for the Hakata Gion festival" },
       { name: "Canal City", description: "Massive shopping and entertainment complex" },
       { name: "Fukuoka Tower", description: "Seaside tower with panoramic city views" },
-      { name: "Dazaifu Tenmangu", description: "Historic shrine dedicated to learning" }
+      { name: "Dazaifu Tenmangu", description: "Historic shrine dedicated to learning" },
+      { name: "Momochi Beach", description: "Urban beach with stunning views of Fukuoka Tower" },
+      { name: "Hakata Machiya Folk Museum", description: "Traditional townhouse showcasing local crafts and culture" },
+      { name: "Tochoji Temple", description: "Houses Japan's largest wooden seated Buddha statue" },
+      { name: "Nanzoin Temple", description: "Home to the world's largest bronze reclining Buddha" },
+      { name: "Nokonoshima Island Park", description: "Island flower park with seasonal blooms and ocean views" },
+      { name: "Yanagawa Canal", description: "Scenic boat rides through historic castle moat waterways" }
     ],
     activities: ["Yatai hopping for Hakata ramen", "Beach time at Momochi", "Day trip to Dazaifu", "Shopping and entertainment", "Hot spring day trips", "Island hopping to nearby islands"],
     bestTime: "March-May and September-November for comfortable weather",
@@ -138,7 +162,13 @@ const destinationsData: Record<string, {
       { name: "Japanese Baseball", description: "Experience the electric atmosphere of NPB games" },
       { name: "Kimono Experience", description: "Dress in traditional kimono and explore historic areas" },
       { name: "Sake Tasting", description: "Visit breweries and learn about Japan's beloved rice wine" },
-      { name: "Samurai Experience", description: "Train in sword techniques and samurai traditions" }
+      { name: "Samurai Experience", description: "Train in sword techniques and samurai traditions" },
+      { name: "Calligraphy Workshop", description: "Learn the ancient art of Japanese brush writing" },
+      { name: "Taiko Drumming", description: "Experience the powerful rhythms of traditional Japanese drums" },
+      { name: "Sushi Making Class", description: "Learn to prepare sushi from professional chefs" },
+      { name: "Onsen (Hot Spring) Bathing", description: "Relax in traditional Japanese thermal baths" },
+      { name: "Ikebana Flower Arrangement", description: "Discover the meditative art of Japanese floral design" },
+      { name: "Kabuki Theater", description: "Watch classical Japanese dance-drama performances" }
     ],
     activities: ["Sumo stable morning practice visits", "Private tea ceremony lessons", "Baseball game tickets with local guide", "Calligraphy workshops", "Sake brewery tours", "Traditional cooking classes"],
     bestTime: "Sumo tournaments: January, May, September (Tokyo); March (Osaka); July (Nagoya); November (Fukuoka)",
