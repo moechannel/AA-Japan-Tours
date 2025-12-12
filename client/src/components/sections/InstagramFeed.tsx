@@ -4,22 +4,30 @@ import { Button } from "@/components/ui/button";
 
 export function InstagramFeed() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const scriptLoaded = useRef(false);
 
   useEffect(() => {
-    if (scriptLoaded.current) return;
+    if (!containerRef.current) return;
+    
+    containerRef.current.innerHTML = `
+      <div class="taggbox" style="width:100%;height:100%;overflow:auto;" data-widget-id="311048" data-website="1"></div>
+    `;
     
     const existingScript = document.querySelector('script[src="https://widget.taggbox.com/embed.min.js"]');
-    
-    if (!existingScript) {
-      const script = document.createElement("script");
-      script.src = "https://widget.taggbox.com/embed.min.js";
-      script.type = "text/javascript";
-      script.async = true;
-      document.body.appendChild(script);
+    if (existingScript) {
+      existingScript.remove();
     }
     
-    scriptLoaded.current = true;
+    const script = document.createElement("script");
+    script.src = "https://widget.taggbox.com/embed.min.js";
+    script.type = "text/javascript";
+    script.async = true;
+    document.body.appendChild(script);
+    
+    return () => {
+      if (containerRef.current) {
+        containerRef.current.innerHTML = '';
+      }
+    };
   }, []);
 
   return (
@@ -38,14 +46,7 @@ export function InstagramFeed() {
           </p>
         </div>
 
-        <div ref={containerRef} className="min-h-[400px] mb-8">
-          <div 
-            className="taggbox" 
-            style={{ width: "100%", height: "100%", overflow: "auto" }}
-            data-widget-id="311048"
-            data-website="1"
-          />
-        </div>
+        <div ref={containerRef} className="min-h-[400px] mb-8" />
 
         <div className="text-center">
           <Button 
