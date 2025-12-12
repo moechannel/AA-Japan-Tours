@@ -1,22 +1,25 @@
-import { useEffect, useState } from "react";
-import { Instagram, ExternalLink, Loader2 } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { Instagram, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function InstagramFeed() {
-  const [widgetLoaded, setWidgetLoaded] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const scriptLoaded = useRef(false);
 
   useEffect(() => {
-    const existingScript = document.querySelector('script[src="https://static.elfsight.com/platform/platform.js"]');
+    if (scriptLoaded.current) return;
+    
+    const existingScript = document.querySelector('script[src="https://widget.taggbox.com/embed.min.js"]');
     
     if (!existingScript) {
       const script = document.createElement("script");
-      script.src = "https://static.elfsight.com/platform/platform.js";
+      script.src = "https://widget.taggbox.com/embed.min.js";
+      script.type = "text/javascript";
       script.async = true;
-      script.onload = () => setWidgetLoaded(true);
       document.body.appendChild(script);
-    } else {
-      setWidgetLoaded(true);
     }
+    
+    scriptLoaded.current = true;
   }, []);
 
   return (
@@ -35,32 +38,13 @@ export function InstagramFeed() {
           </p>
         </div>
 
-        <div className="min-h-[300px] flex items-center justify-center mb-8">
-          {!widgetLoaded ? (
-            <div className="flex flex-col items-center gap-4 text-muted-foreground">
-              <Loader2 className="w-8 h-8 animate-spin text-pink-500" />
-              <span>Loading Instagram feed...</span>
-            </div>
-          ) : (
-            <div className="w-full">
-              <div 
-                className="elfsight-app-b5c3a8e0-5e4f-4a2d-8f1c-9d3e7b6a4c2f" 
-                data-elfsight-app-lazy
-              />
-              <noscript>
-                <div className="text-center py-8">
-                  <a
-                    href="https://www.instagram.com/aa_japantours/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-pink-500 hover:underline"
-                  >
-                    View our Instagram @aa_japantours
-                  </a>
-                </div>
-              </noscript>
-            </div>
-          )}
+        <div ref={containerRef} className="min-h-[400px] mb-8">
+          <div 
+            className="taggbox" 
+            style={{ width: "100%", height: "100%", overflow: "auto" }}
+            data-widget-id="311048"
+            data-website="1"
+          />
         </div>
 
         <div className="text-center">
