@@ -544,8 +544,8 @@ export function TripPlanner() {
             </div>
           </div>
 
-          {/* Right Column - Estimated Total (hidden on mobile, shown on desktop) */}
-          <div className="hidden lg:block">
+          {/* Right Column - Estimated Total */}
+          <div>
             <h3 className="text-xl font-bold text-gray-800 mb-4">Estimated Total</h3>
             <div className={cn(
               "rounded-2xl p-6 shadow-lg h-fit sticky top-24",
