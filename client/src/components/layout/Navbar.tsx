@@ -67,6 +67,20 @@ export function Navbar() {
           >
             <Instagram className="w-5 h-5" />
           </a>
+          <a
+            href="https://x.com/aa_japantours"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              "transition-colors hover:text-gray-600",
+              isScrolled ? "text-foreground" : "text-white/90 hover:text-white"
+            )}
+            data-testid="link-twitter-header"
+          >
+            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
           <Button 
             className={cn(
               "rounded-full px-6",
@@ -113,6 +127,18 @@ export function Navbar() {
           >
             <Instagram className="w-5 h-5 text-pink-500" />
             Instagram
+          </a>
+          <a
+            href="https://x.com/aa_japantours"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-lg font-medium text-foreground py-2 border-b border-border/50"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
+            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+            X (Twitter)
           </a>
           <Button className="w-full mt-2" asChild onClick={() => setIsMobileMenuOpen(false)}>
             <a href="#contact">Plan My Trip</a>
