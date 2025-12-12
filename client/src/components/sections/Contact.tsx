@@ -63,9 +63,46 @@ export function Contact() {
         throw new Error("Failed to submit inquiry");
       }
 
+      // Build email content for mailto link
+      const services = [];
+      if (config.hasVehicle) services.push(`Private Vehicle (${config.vehicleType})`);
+      if (config.hasGuide) services.push("English Speaking Guide");
+      if (config.hasRestaurants) services.push("Restaurant Reservations");
+      if (config.hasTickets) services.push("Ticket Booking");
+      if (config.hasVip) services.push("Special Access / VIP");
+      if (config.hasCulture && config.cultureExperiences.length > 0) {
+        services.push(`Cultural Experiences: ${config.cultureExperiences.join(", ")}`);
+      }
+
+      const emailSubject = `Quote Request from ${values.name} - ${config.location}`;
+      const emailBody = `
+New Quote Request from AA Japan Tours Website
+
+CUSTOMER INFORMATION:
+- Name: ${values.name}
+- Email: ${values.email}
+- Travel Dates: ${values.dates}
+- Number of Guests: ${values.guests}
+- Number of People: ${config.numberOfPeople}
+
+TRIP CONFIGURATION:
+- Location: ${config.location}
+- Services Requested: ${services.length > 0 ? services.join(", ") : "None selected"}
+
+CUSTOMER MESSAGE:
+${values.message || "No additional message"}
+
+---
+Sent from AA Japan Tours website
+      `.trim();
+
+      // Open email client with pre-filled content
+      const mailtoLink = `mailto:rsv@air-atokyo.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+      window.location.href = mailtoLink;
+
       toast({
-        title: "Quote Request Sent!",
-        description: "Thank you! We've received your request and will respond within 24-48 hours.",
+        title: "Inquiry Saved!",
+        description: "Your email client will open to send the quote request. We'll respond within 24-48 hours.",
       });
       form.reset();
     } catch (error) {
