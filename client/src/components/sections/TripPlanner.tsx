@@ -1,8 +1,11 @@
 import { useState } from "react";
-import { ChevronRight, Check, Minus, Plus, CreditCard, Loader2, Calendar } from "lucide-react";
+import { ChevronRight, Check, Minus, Plus, CreditCard, Loader2, CalendarIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+import { format } from "date-fns";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
@@ -332,23 +335,40 @@ export function TripPlanner() {
               </Dialog>
 
               {/* Travel Dates */}
-              <div className="flex items-center justify-between p-4 bg-white border-b border-gray-100">
-                <div className="flex flex-col">
-                  <span className="text-gray-800 font-medium text-sm">Travel Dates</span>
-                  <span className="text-gray-400 text-xs mt-0.5">When are you visiting?</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <input
-                    type="text"
-                    placeholder="e.g., Mar 15-20, 2025"
-                    value={config.travelDates}
-                    onChange={(e) => updateConfig({ travelDates: e.target.value })}
-                    className="text-sm text-right bg-transparent border-none outline-none w-40 placeholder:text-gray-400"
-                    data-testid="input-travel-dates"
+              <Popover>
+                <PopoverTrigger asChild>
+                  <div className="flex items-center justify-between p-4 bg-white border-b border-gray-100 cursor-pointer hover:bg-gray-50 transition-colors">
+                    <div className="flex flex-col">
+                      <span className="text-gray-800 font-medium text-sm">Travel Dates</span>
+                      <span className="text-gray-400 text-xs mt-0.5">When are you visiting?</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-gray-500 text-sm" data-testid="text-travel-dates">
+                        {config.startDate && config.endDate
+                          ? `${format(config.startDate, "MMM d")} - ${format(config.endDate, "MMM d, yyyy")}`
+                          : config.startDate
+                          ? format(config.startDate, "MMM d, yyyy")
+                          : "Select dates"}
+                      </span>
+                      <CalendarIcon className="w-4 h-4 text-gray-400" />
+                    </div>
+                  </div>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0 bg-white" align="end">
+                  <Calendar
+                    mode="range"
+                    selected={{ from: config.startDate, to: config.endDate }}
+                    onSelect={(range) => {
+                      updateConfig({ 
+                        startDate: range?.from, 
+                        endDate: range?.to 
+                      });
+                    }}
+                    numberOfMonths={2}
+                    disabled={{ before: new Date() }}
                   />
-                  <Calendar className="w-4 h-4 text-gray-400" />
-                </div>
-              </div>
+                </PopoverContent>
+              </Popover>
 
               {/* Number of People */}
               <div className="flex items-center justify-between p-4 bg-white border-b border-gray-100">

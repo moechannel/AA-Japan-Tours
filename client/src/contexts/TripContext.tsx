@@ -3,7 +3,8 @@ import React, { createContext, useContext, useState, ReactNode } from "react";
 interface TripConfig {
   location: string;
   numberOfPeople: number;
-  travelDates: string;
+  startDate: Date | undefined;
+  endDate: Date | undefined;
   hasVehicle: boolean;
   vehicleType: string;
   hasGuide: boolean;
@@ -26,7 +27,8 @@ export function TripProvider({ children }: { children: ReactNode }) {
   const [config, setConfig] = useState<TripConfig>({
     location: "Tokyo",
     numberOfPeople: 2,
-    travelDates: "",
+    startDate: undefined,
+    endDate: undefined,
     hasVehicle: true,
     vehicleType: "sedan",
     hasGuide: false,
