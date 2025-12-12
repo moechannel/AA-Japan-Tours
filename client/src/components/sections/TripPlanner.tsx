@@ -458,11 +458,11 @@ export function TripPlanner() {
               />
 
               {/* Cultural Experiences */}
-              <div className="py-4 border-b border-gray-100">
+              <div className="p-4 border-b border-gray-100">
                 <div className="flex items-center justify-between">
                   <div className="flex-1">
-                    <div className="font-medium text-gray-800">Cultural Experiences</div>
-                    <div className="text-xs text-gray-400">
+                    <div className="font-medium text-gray-800 text-sm">Cultural Experiences</div>
+                    <div className="text-xs text-gray-400 mt-0.5">
                       {config.ticketExperiences.length > 0 
                         ? `${config.ticketExperiences.length} selected - $${calculateTicketTotal()}~/person + 20% fee`
                         : "Select cultural experiences"}
