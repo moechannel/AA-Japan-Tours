@@ -4,6 +4,7 @@ import { Services } from "@/components/sections/Services";
 import { Destinations } from "@/components/sections/Destinations";
 import { TripPlanner } from "@/components/sections/TripPlanner";
 import { WhyUs } from "@/components/sections/WhyUs";
+import { Reviews } from "@/components/sections/Reviews";
 import { Contact } from "@/components/sections/Contact";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
         <Services />
         <Destinations />
         <WhyUs />
+        <Reviews />
         <Contact />
       </main>
       <footer className="bg-primary text-primary-foreground py-12 px-6 text-center border-t border-white/10">
