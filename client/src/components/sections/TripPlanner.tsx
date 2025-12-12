@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronRight, Check, Minus, Plus, CreditCard, Loader2 } from "lucide-react";
+import { ChevronRight, Check, Minus, Plus, CreditCard, Loader2, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
@@ -330,6 +330,25 @@ export function TripPlanner() {
                   </div>
                 </DialogContent>
               </Dialog>
+
+              {/* Travel Dates */}
+              <div className="flex items-center justify-between p-4 bg-white border-b border-gray-100">
+                <div className="flex flex-col">
+                  <span className="text-gray-800 font-medium text-sm">Travel Dates</span>
+                  <span className="text-gray-400 text-xs mt-0.5">When are you visiting?</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    placeholder="e.g., Mar 15-20, 2025"
+                    value={config.travelDates}
+                    onChange={(e) => updateConfig({ travelDates: e.target.value })}
+                    className="text-sm text-right bg-transparent border-none outline-none w-40 placeholder:text-gray-400"
+                    data-testid="input-travel-dates"
+                  />
+                  <Calendar className="w-4 h-4 text-gray-400" />
+                </div>
+              </div>
 
               {/* Number of People */}
               <div className="flex items-center justify-between p-4 bg-white border-b border-gray-100">
