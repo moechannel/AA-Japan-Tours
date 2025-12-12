@@ -188,5 +188,80 @@ export async function registerRoutes(
     }
   });
 
+  // Seed blog posts endpoint (visit once to populate production database)
+  app.get("/api/seed-blogs", async (_req, res) => {
+    try {
+      const existingPosts = await storage.getPublishedBlogPosts();
+      if (existingPosts.length > 0) {
+        return res.json({ message: "Blog posts already exist", count: existingPosts.length });
+      }
+
+      const blogPosts = [
+        {
+          slug: "cherry-blossom-guide-2026",
+          title: "Complete Cherry Blossom Guide 2026",
+          excerpt: "Everything you need to know about planning your hanami experience in Japan, from best viewing spots to peak bloom forecasts.",
+          content: `Cherry blossom season, or sakura season, is undoubtedly the most magical time to visit Japan. Every spring, millions of cherry trees burst into delicate pink and white blooms, transforming parks, rivers, and temple grounds into breathtaking landscapes.\n\nWHEN TO GO\n\nThe cherry blossom front (sakura zensen) typically begins in late March in southern Kyushu and moves northward through April. Here are the typical peak bloom dates:\n\n- Fukuoka: Late March (March 25-31)\n- Kyoto: Early April (April 1-7)\n- Tokyo: Late March to Early April (March 28 - April 5)\n- Osaka: Early April (April 1-7)\n\nKeep in mind that weather conditions can shift these dates by a week or more.\n\nBEST VIEWING SPOTS\n\nTokyo:\n- Ueno Park: Over 1,000 cherry trees and perfect for hanami picnics\n- Meguro River: Stunning tunnel of cherry blossoms along the riverbanks\n- Shinjuku Gyoen: Beautiful garden combining Japanese, French, and English styles\n- Chidorigafuchi: Iconic moat views with boat rentals\n\nKyoto:\n- Maruyama Park: The famous weeping cherry tree illuminated at night\n- Philosopher's Path: 2km canal walk lined with hundreds of cherry trees\n- Arashiyama: Cherry blossoms with bamboo groves and mountain backdrop\n\nOur private drivers can take you to multiple cherry blossom spots in a single day, avoiding the crowds and ensuring you don't miss peak bloom at any location.`,
+          coverImageUrl: "https://images.unsplash.com/photo-1522383225653-ed111181a951?w=800",
+          authorName: "AA Japan Tours",
+          isPublished: true,
+        },
+        {
+          slug: "hidden-gems-tokyo",
+          title: "10 Hidden Gems in Tokyo Most Tourists Miss",
+          excerpt: "Discover Tokyo's best-kept secrets beyond the usual tourist spots - from tranquil gardens to authentic local neighborhoods.",
+          content: `While Shibuya Crossing and Senso-ji Temple are must-sees, Tokyo hides countless treasures that most visitors never discover. Here are our favorite hidden gems:\n\n1. YANAKA DISTRICT\nThis charming neighborhood survived WWII bombing and retains its old-town atmosphere.\n\n2. KIYOSUMI GARDEN\nOne of Tokyo's most beautiful traditional gardens, yet rarely crowded.\n\n3. NEZU SHRINE\nFamous for its tunnel of vermillion torii gates (similar to Fushimi Inari but without the crowds).\n\n4. SHIMOKITAZAWA\nTokyo's bohemian neighborhood filled with vintage shops and independent cafes.\n\n5. TOKYO GREAT BUDDHA\nA 13-meter bronze Buddha statue in Akatsuka that rivals Kamakura's famous statue.\n\nOur guides know all these spots and can create custom itineraries that balance famous landmarks with hidden treasures.`,
+          coverImageUrl: "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?w=800",
+          authorName: "AA Japan Tours",
+          isPublished: true,
+        },
+        {
+          slug: "japan-food-guide",
+          title: "Essential Japan Food Guide: What to Eat in Every Region",
+          excerpt: "From Tokyo's sushi to Osaka's street food - your complete guide to Japan's incredible regional cuisines.",
+          content: `Japan's culinary landscape is incredibly diverse, with each region offering unique specialties.\n\nTOKYO\n- Sushi: Visit Tsukiji Outer Market for the freshest fish\n- Ramen: Tokyo-style features soy sauce-based broth\n- Monjayaki: Tokyo's version of savory pancakes\n\nOSAKA - "Japan's Kitchen"\n- Takoyaki: Crispy octopus balls\n- Okonomiyaki: Savory pancakes grilled on your table\n- Kushikatsu: Deep-fried skewers\n\nKYOTO\n- Kaiseki: Multi-course traditional cuisine\n- Yudofu: Simple but delicious tofu hot pot\n- Matcha everything: From tea to sweets\n\nWe can arrange restaurant reservations at exclusive establishments and create food-focused itineraries tailored to your preferences.`,
+          coverImageUrl: "https://images.unsplash.com/photo-1553621042-f6e147245754?w=800",
+          authorName: "AA Japan Tours",
+          isPublished: true,
+        },
+        {
+          slug: "mount-fuji-day-trip",
+          title: "The Perfect Mount Fuji Day Trip from Tokyo",
+          excerpt: "How to make the most of your day trip to Japan's iconic mountain, including the best viewpoints and timing tips.",
+          content: `Mount Fuji is Japan's most iconic landmark, and a day trip from Tokyo is absolutely achievable with proper planning.\n\nBEST TIME TO VISIT\n- November to February: Clearest skies and snow-capped peak\n- Early morning: Best lighting for photography\n- Weekdays: Significantly less crowded\n\nTOP VIEWPOINTS\n1. LAKE KAWAGUCHIKO - Classic reflections of the mountain\n2. CHUREITO PAGODA - The iconic five-story pagoda with Fuji backdrop\n3. OSHINO HAKKAI - Crystal-clear spring water ponds\n4. HAKONE - Ropeway for aerial Fuji views\n\nWith a private driver, we can adjust the itinerary in real-time to maximize your chances of clear views.`,
+          coverImageUrl: "https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?w=800",
+          authorName: "AA Japan Tours",
+          isPublished: true,
+        },
+        {
+          slug: "cultural-experiences-guide",
+          title: "Top 10 Cultural Experiences You Must Try in Japan",
+          excerpt: "Immerse yourself in Japanese traditions with these unforgettable cultural activities, from tea ceremonies to sumo wrestling.",
+          content: `Japan offers countless opportunities to experience its rich cultural heritage firsthand.\n\n1. TEA CEREMONY (CHADO)\nMore than just drinking tea, this is a meditative practice perfected over centuries.\n\n2. SUMO WRESTLING\nAttend a Grand Tournament or visit a sumo stable during morning practice.\n\n3. KIMONO EXPERIENCE\nRent a traditional kimono and stroll through historic districts.\n\n4. ONSEN (HOT SPRINGS)\nJapanese bathing culture is both relaxing and ritualistic.\n\n5. CALLIGRAPHY (SHODO)\nLearn the art of Japanese brush writing.\n\nWe can book any of these experiences as part of your custom itinerary.`,
+          coverImageUrl: "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=800",
+          authorName: "AA Japan Tours",
+          isPublished: true,
+        },
+        {
+          slug: "best-time-visit-japan",
+          title: "Best Time to Visit Japan: A Season-by-Season Guide",
+          excerpt: "Discover what makes each season in Japan special, from cherry blossoms in spring to snow festivals in winter.",
+          content: `Japan is a year-round destination, with each season offering unique experiences.\n\nSPRING (MARCH - MAY)\nCherry blossom season - the most popular time to visit.\n\nSUMMER (JUNE - AUGUST)\nVibrant festivals and outdoor activities.\n\nAUTUMN (SEPTEMBER - NOVEMBER)\nSpectacular fall foliage and comfortable weather.\n\nWINTER (DECEMBER - FEBRUARY)\nSkiing, snow festivals, and hot spring season.\n\nOur team can help plan your trip for any season.`,
+          coverImageUrl: "https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=800",
+          authorName: "AA Japan Tours",
+          isPublished: true,
+        },
+      ];
+
+      for (const post of blogPosts) {
+        await storage.createBlogPost(post);
+      }
+
+      res.json({ message: "Blog posts seeded successfully", count: blogPosts.length });
+    } catch (error: any) {
+      res.status(500).json({ message: error.message || "Failed to seed blogs" });
+    }
+  });
+
   return httpServer;
 }
