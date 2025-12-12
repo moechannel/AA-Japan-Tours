@@ -747,10 +747,10 @@ export function TripPlanner() {
       <div className="h-24 lg:hidden"></div>
 
       {/* Mobile Sticky Footer */}
-      <div className="fixed bottom-0 left-0 right-0 lg:hidden z-[100]">
+      <div className="fixed bottom-0 left-0 right-0 lg:hidden z-[9999]">
         <div className={cn(
-          "p-4 shadow-lg border-t",
-          hasHandlingFeeOnly ? "bg-[#34C759] text-white" : "bg-primary text-white"
+          "p-4 shadow-[0_-4px_20px_rgba(0,0,0,0.15)] border-t border-white/20",
+          hasHandlingFeeOnly ? "bg-[#34C759] text-white" : "bg-[#1a2e4a] text-white"
         )}>
           <div className="container mx-auto flex items-center justify-between gap-4">
             <div>
