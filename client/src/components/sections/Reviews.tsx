@@ -70,46 +70,49 @@ export function Reviews() {
     <section id="reviews" className="py-24 bg-secondary/10 dark:bg-background">
       <div className="container px-4 md:px-6 mx-auto">
         <div className="text-center mb-16">
-          {/* Prominent 5-Star Banner */}
-          <div className="inline-flex items-center gap-3 bg-gradient-to-r from-yellow-400 to-amber-500 text-primary px-6 py-3 rounded-full mb-8 shadow-lg">
-            <div className="flex">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-6 h-6 fill-primary text-primary" />
-              ))}
-            </div>
-            <span className="font-bold text-lg">5-Star Rated on Viator</span>
-          </div>
-
           <h2 className="text-3xl md:text-5xl font-serif font-bold mb-4 text-primary">
             What Our Guests Say
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8">
-            Trusted by travelers from around the world. 100% of our guests recommend us!
+            Trusted by travelers from around the world
           </p>
           
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-8">
+          {/* Viator-style Rating Card */}
+          <div className="flex justify-center mb-8">
             <a 
               href="https://www.viator.com/tours/Roppongi/Private-Custom-Tokyo-Tour-in-a-Luxury-Vehicle/d51051-43605P1"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-card rounded-2xl p-6 shadow-lg border-2 border-yellow-400 flex items-center gap-4 hover:shadow-xl transition-shadow cursor-pointer group"
+              className="bg-white dark:bg-card rounded-xl p-6 shadow-lg hover:shadow-xl transition-all cursor-pointer group max-w-md w-full border border-gray-200 dark:border-gray-700"
               data-testid="link-viator-badge"
             >
-              <div className="text-center">
-                <div className="text-5xl font-bold text-primary">5.0</div>
-                <div className="flex justify-center mt-1">
+              {/* Viator Logo */}
+              <div className="flex items-center justify-center gap-2 mb-4">
+                <svg viewBox="0 0 100 20" className="h-6 w-auto">
+                  <text x="0" y="16" className="fill-[#00aa6c] font-bold text-lg" style={{ fontFamily: 'Arial, sans-serif', fontSize: '18px' }}>viator</text>
+                </svg>
+                <span className="text-xs text-gray-500 dark:text-gray-400">a Tripadvisor company</span>
+              </div>
+              
+              {/* Rating Display */}
+              <div className="flex items-center justify-center gap-3 mb-3">
+                <div className="flex">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                    <div key={i} className="w-6 h-6 bg-[#00aa6c] rounded-full flex items-center justify-center mx-0.5">
+                      <svg className="w-4 h-4 text-white fill-current" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" />
+                      </svg>
+                    </div>
                   ))}
                 </div>
-                <div className="text-sm text-muted-foreground mt-1 font-medium">Perfect Score</div>
+                <span className="text-2xl font-bold text-gray-900 dark:text-white">5.0</span>
               </div>
-              <div className="h-16 w-px bg-border"></div>
-              <div className="text-left">
-                <div className="text-lg font-bold text-primary">Badge of Excellence</div>
-                <div className="text-sm text-muted-foreground">Recommended by 100% of travelers</div>
-                <div className="text-sm text-yellow-600 font-medium flex items-center gap-1 mt-2 group-hover:underline">
-                  View on Viator <ExternalLink className="w-4 h-4" />
+              
+              <div className="text-center">
+                <div className="text-sm text-gray-600 dark:text-gray-300 mb-1">Based on 50+ reviews</div>
+                <div className="inline-flex items-center gap-1 text-[#00aa6c] font-medium text-sm group-hover:underline">
+                  Read reviews on Viator
+                  <ExternalLink className="w-3 h-3" />
                 </div>
               </div>
             </a>

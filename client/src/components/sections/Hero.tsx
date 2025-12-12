@@ -22,7 +22,7 @@ export function Hero() {
 
       {/* Content */}
       <div className="relative z-20 container px-4 md:px-6 text-center text-white max-w-4xl mx-auto">
-        {/* 5-Star Viator Badge */}
+        {/* Viator-style Badge */}
         <motion.a
           href="https://www.viator.com/tours/Roppongi/Private-Custom-Tokyo-Tour-in-a-Luxury-Vehicle/d51051-43605P1"
           target="_blank"
@@ -30,15 +30,16 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="inline-flex items-center gap-2 py-2 px-4 rounded-full bg-yellow-400/90 backdrop-blur-sm text-primary font-bold text-sm mb-6 hover:bg-yellow-400 transition-colors shadow-lg"
+          className="inline-flex items-center gap-3 py-2 px-5 rounded-full bg-white/95 backdrop-blur-sm font-bold text-sm mb-6 hover:bg-white transition-colors shadow-lg"
           data-testid="badge-viator-hero"
         >
-          <div className="flex">
+          <span className="text-[#00aa6c] font-bold" style={{ fontFamily: 'Arial, sans-serif' }}>viator</span>
+          <div className="flex gap-0.5">
             {[...Array(5)].map((_, i) => (
-              <Star key={i} className="w-4 h-4 fill-primary text-primary" />
+              <div key={i} className="w-4 h-4 bg-[#00aa6c] rounded-full" />
             ))}
           </div>
-          <span>5-Star Rated on Viator</span>
+          <span className="text-gray-800 font-semibold">5.0</span>
         </motion.a>
 
         <motion.span 
