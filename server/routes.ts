@@ -56,6 +56,33 @@ export async function registerRoutes(
     }
   });
 
+  // Test email endpoint (temporary)
+  app.post("/api/test-email", async (_req, res) => {
+    try {
+      await sendQuoteRequestEmail({
+        name: "Test User",
+        email: "test@example.com",
+        dates: "December 15-20, 2024",
+        guests: "2 Adults",
+        message: "This is a test email to confirm the Gmail integration is working correctly.",
+        location: "Tokyo",
+        numberOfPeople: 2,
+        hasVehicle: true,
+        vehicleType: "sedan",
+        hasGuide: true,
+        hasRestaurants: false,
+        hasTickets: false,
+        hasVip: false,
+        hasCulture: false,
+        cultureExperiences: [],
+      });
+      res.json({ success: true, message: "Test email sent to rsv@air-atokyo.com" });
+    } catch (error: any) {
+      console.error('Test email error:', error);
+      res.status(500).json({ success: false, message: error.message });
+    }
+  });
+
   // Get all trip inquiries (optional - for admin view)
   app.get("/api/trip-inquiries", async (_req, res) => {
     try {
