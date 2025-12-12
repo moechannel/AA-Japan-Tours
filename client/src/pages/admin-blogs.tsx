@@ -29,7 +29,7 @@ const emptyPost = {
   excerpt: "",
   content: "",
   coverImageUrl: "",
-  authorName: "AA Japan Travel",
+  authorName: "AA Japan Tours",
   isPublished: false,
 };
 

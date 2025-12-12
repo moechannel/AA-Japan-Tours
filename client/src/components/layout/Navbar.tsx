@@ -37,7 +37,7 @@ export function Navbar() {
         {/* Logo */}
         <Link href="/">
           <span className={cn("font-serif text-2xl font-bold tracking-tight cursor-pointer", isScrolled ? "text-primary" : "text-white")}>
-            AA Japan Travel
+            AA Japan Tours
           </span>
         </Link>
 

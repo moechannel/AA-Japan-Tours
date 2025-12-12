@@ -76,7 +76,7 @@ export function Contact() {
 
       const emailSubject = `Quote Request from ${values.name} - ${config.location}`;
       const emailBody = `
-New Quote Request from AA Japan Travel Website
+New Quote Request from AA Japan Tours Website
 
 CUSTOMER INFORMATION:
 - Name: ${values.name}
@@ -93,7 +93,7 @@ CUSTOMER MESSAGE:
 ${values.message || "No additional message"}
 
 ---
-Sent from AA Japan Travel website
+Sent from AA Japan Tours website
       `.trim();
 
       // Open email client with pre-filled content

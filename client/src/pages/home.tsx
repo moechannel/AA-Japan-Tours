@@ -20,13 +20,13 @@ export default function Home() {
       </main>
       <footer className="bg-primary text-primary-foreground py-12 px-6 text-center border-t border-white/10">
         <div className="container mx-auto">
-          <h3 className="font-serif text-2xl font-bold mb-4">AA Japan Travel</h3>
+          <h3 className="font-serif text-2xl font-bold mb-4">AA Japan Tours</h3>
           <p className="text-white/60 text-sm mb-8">
             Private Driver + Custom Travel Planner in Tokyo.<br/>
             Licensed & Insured.
           </p>
           <p className="text-white/40 text-xs">
-            © {new Date().getFullYear()} AA Japan Travel. All rights reserved.
+            © {new Date().getFullYear()} AA Japan Tours. All rights reserved.
           </p>
         </div>
       </footer>

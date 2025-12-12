@@ -342,7 +342,7 @@ export default function DestinationDetailPage() {
       {/* Footer */}
       <footer className="bg-primary text-primary-foreground py-8">
         <div className="container px-4 md:px-6 mx-auto text-center">
-          <p className="opacity-80">AA Japan Travel - Your Journey, Our Expertise</p>
+          <p className="opacity-80">AA Japan Tours - Your Journey, Our Expertise</p>
           <div className="flex justify-center gap-4 mt-4">
             <Link href="/">
               <Button variant="link" className="text-primary-foreground">Home</Button>

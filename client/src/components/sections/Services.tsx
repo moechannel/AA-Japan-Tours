@@ -42,7 +42,7 @@ export function Services() {
         <div className="text-center max-w-3xl mx-auto mb-20">
           <h2 className="text-3xl md:text-5xl font-serif font-bold mb-6 text-primary">Comprehensive Travel Support</h2>
           <p className="text-muted-foreground text-lg leading-relaxed">
-            AA Japan Travel combines the flexibility of a private car service with the comprehensive planning of a travel agency.
+            AA Japan Tours combines the flexibility of a private car service with the comprehensive planning of a travel agency.
           </p>
         </div>
 
