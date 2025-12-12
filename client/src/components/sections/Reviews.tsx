@@ -96,13 +96,9 @@ export function Reviews() {
               
               {/* Rating Display */}
               <div className="flex items-center justify-center gap-3 mb-3">
-                <div className="flex">
+                <div className="flex gap-0.5">
                   {[...Array(5)].map((_, i) => (
-                    <div key={i} className="w-6 h-6 bg-[#00aa6c] rounded-full flex items-center justify-center mx-0.5">
-                      <svg className="w-4 h-4 text-white fill-current" viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="10" />
-                      </svg>
-                    </div>
+                    <Star key={i} className="w-6 h-6 fill-[#00aa6c] text-[#00aa6c]" />
                   ))}
                 </div>
                 <span className="text-2xl font-bold text-gray-900 dark:text-white">5.0</span>

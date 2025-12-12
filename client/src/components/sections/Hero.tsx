@@ -36,7 +36,7 @@ export function Hero() {
           <span className="text-[#00aa6c] font-bold" style={{ fontFamily: 'Arial, sans-serif' }}>viator</span>
           <div className="flex gap-0.5">
             {[...Array(5)].map((_, i) => (
-              <div key={i} className="w-4 h-4 bg-[#00aa6c] rounded-full" />
+              <Star key={i} className="w-4 h-4 fill-[#00aa6c] text-[#00aa6c]" />
             ))}
           </div>
           <span className="text-gray-800 font-semibold">5.0</span>
