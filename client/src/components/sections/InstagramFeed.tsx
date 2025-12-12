@@ -1,19 +1,22 @@
-import { useEffect, useRef } from "react";
-import { Instagram, ExternalLink } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Instagram, ExternalLink, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function InstagramFeed() {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const [widgetLoaded, setWidgetLoaded] = useState(false);
 
   useEffect(() => {
-    const script = document.createElement("script");
-    script.src = "https://static.elfsight.com/platform/platform.js";
-    script.async = true;
-    document.body.appendChild(script);
-
-    return () => {
-      document.body.removeChild(script);
-    };
+    const existingScript = document.querySelector('script[src="https://static.elfsight.com/platform/platform.js"]');
+    
+    if (!existingScript) {
+      const script = document.createElement("script");
+      script.src = "https://static.elfsight.com/platform/platform.js";
+      script.async = true;
+      script.onload = () => setWidgetLoaded(true);
+      document.body.appendChild(script);
+    } else {
+      setWidgetLoaded(true);
+    }
   }, []);
 
   return (
@@ -32,31 +35,35 @@ export function InstagramFeed() {
           </p>
         </div>
 
-        <div 
-          ref={containerRef}
-          className="min-h-[400px] flex items-center justify-center"
-        >
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 w-full">
-            {[...Array(6)].map((_, i) => (
-              <a
-                key={i}
-                href="https://www.instagram.com/aa_japantours/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="aspect-square bg-gradient-to-br from-pink-100 to-purple-100 dark:from-pink-900/20 dark:to-purple-900/20 rounded-xl overflow-hidden relative group cursor-pointer"
-                data-testid={`instagram-post-${i}`}
-              >
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-pink-500 group-hover:scale-110 transition-transform">
-                  <Instagram className="w-8 h-8 mb-2" />
-                  <span className="text-xs font-medium">View on Instagram</span>
+        <div className="min-h-[300px] flex items-center justify-center mb-8">
+          {!widgetLoaded ? (
+            <div className="flex flex-col items-center gap-4 text-muted-foreground">
+              <Loader2 className="w-8 h-8 animate-spin text-pink-500" />
+              <span>Loading Instagram feed...</span>
+            </div>
+          ) : (
+            <div className="w-full">
+              <div 
+                className="elfsight-app-b5c3a8e0-5e4f-4a2d-8f1c-9d3e7b6a4c2f" 
+                data-elfsight-app-lazy
+              />
+              <noscript>
+                <div className="text-center py-8">
+                  <a
+                    href="https://www.instagram.com/aa_japantours/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-pink-500 hover:underline"
+                  >
+                    View our Instagram @aa_japantours
+                  </a>
                 </div>
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
-              </a>
-            ))}
-          </div>
+              </noscript>
+            </div>
+          )}
         </div>
 
-        <div className="text-center mt-8">
+        <div className="text-center">
           <Button 
             asChild 
             size="lg" 
