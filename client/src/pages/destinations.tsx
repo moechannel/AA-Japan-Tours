@@ -199,6 +199,13 @@ export default function DestinationsPage() {
               Return to Homepage
             </Button>
           </Link>
+          <div className="text-white/50 text-xs space-y-1 mt-4">
+            <p>Website operated by MY Consulting Inc.</p>
+            <p>Travel services provided by Air Apartment Inc.</p>
+          </div>
+          <p className="text-white/40 text-xs mt-4">
+            © {new Date().getFullYear()} AA Japan Tours. All rights reserved.
+          </p>
         </div>
       </footer>
     </div>
