@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -55,6 +55,18 @@ export function Navbar() {
               {link.name}
             </a>
           ))}
+          <a
+            href="https://www.instagram.com/aa_japantours/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              "transition-colors hover:text-pink-500",
+              isScrolled ? "text-foreground" : "text-white/90 hover:text-pink-400"
+            )}
+            data-testid="link-instagram-header"
+          >
+            <Instagram className="w-5 h-5" />
+          </a>
           <Button 
             className={cn(
               "rounded-full px-6",
@@ -92,6 +104,16 @@ export function Navbar() {
               {link.name}
             </a>
           ))}
+          <a
+            href="https://www.instagram.com/aa_japantours/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-lg font-medium text-foreground py-2 border-b border-border/50"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
+            <Instagram className="w-5 h-5 text-pink-500" />
+            Instagram
+          </a>
           <Button className="w-full mt-2" asChild onClick={() => setIsMobileMenuOpen(false)}>
             <a href="#contact">Plan My Trip</a>
           </Button>
