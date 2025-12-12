@@ -174,12 +174,6 @@ const ticketBookingOptions = [
     desc: "Wild and colorful robot cabaret show in Shinjuku's entertainment district."
   },
   {
-    id: "mario-world",
-    name: "Super Nintendo World",
-    price: 80,
-    desc: "Step into the Mushroom Kingdom at Universal Studios Japan."
-  },
-  {
     id: "fuji-q",
     name: "Fuji-Q Highland",
     price: 60,
