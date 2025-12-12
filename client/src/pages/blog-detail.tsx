@@ -35,12 +35,12 @@ export default function BlogDetailPage() {
         <main className="pt-24 pb-16">
           <div className="container px-4 md:px-6 mx-auto max-w-4xl">
             <div className="animate-pulse">
-              <div className="h-8 bg-gray-200 rounded w-3/4 mb-4" />
-              <div className="h-64 bg-gray-200 rounded mb-8" />
+              <div className="h-8 bg-muted rounded w-3/4 mb-4" />
+              <div className="h-64 bg-muted rounded mb-8" />
               <div className="space-y-4">
-                <div className="h-4 bg-gray-200 rounded w-full" />
-                <div className="h-4 bg-gray-200 rounded w-5/6" />
-                <div className="h-4 bg-gray-200 rounded w-4/6" />
+                <div className="h-4 bg-muted rounded w-full" />
+                <div className="h-4 bg-muted rounded w-5/6" />
+                <div className="h-4 bg-muted rounded w-4/6" />
               </div>
             </div>
           </div>
@@ -55,7 +55,7 @@ export default function BlogDetailPage() {
         <Navbar />
         <main className="pt-24 pb-16">
           <div className="container px-4 md:px-6 mx-auto max-w-4xl text-center">
-            <h1 className="text-2xl font-bold text-gray-800 mb-4">Blog Post Not Found</h1>
+            <h1 className="text-2xl font-bold text-foreground mb-4">Blog Post Not Found</h1>
             <Link href="/blogs">
               <Button variant="outline">
                 <ArrowLeft className="w-4 h-4 mr-2" />
@@ -85,7 +85,7 @@ export default function BlogDetailPage() {
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-primary mb-4">
               {post.title}
             </h1>
-            <div className="flex items-center gap-4 text-sm text-gray-500">
+            <div className="flex items-center gap-4 text-sm text-muted-foreground">
               <span className="flex items-center gap-1">
                 <User className="w-4 h-4" />
                 {post.authorName}

@@ -126,7 +126,7 @@ Sent from AA Japan Tours website
           </p>
         </div>
 
-        <Card className="border-none shadow-xl bg-white/80 backdrop-blur-sm">
+        <Card className="border-none shadow-xl bg-card/80 backdrop-blur-sm">
           <CardContent className="p-8 md:p-12">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -138,7 +138,7 @@ Sent from AA Japan Tours website
                       <FormItem>
                         <FormLabel>Full Name</FormLabel>
                         <FormControl>
-                          <Input placeholder="Jane Doe" {...field} className="bg-white border-input/50" />
+                          <Input placeholder="Jane Doe" {...field} className="bg-card border-input/50" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -151,7 +151,7 @@ Sent from AA Japan Tours website
                       <FormItem>
                         <FormLabel>Email Address</FormLabel>
                         <FormControl>
-                          <Input placeholder="jane@example.com" {...field} className="bg-white border-input/50" />
+                          <Input placeholder="jane@example.com" {...field} className="bg-card border-input/50" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -167,7 +167,7 @@ Sent from AA Japan Tours website
                       <FormItem>
                         <FormLabel>Travel Dates (Approx)</FormLabel>
                         <FormControl>
-                          <Input placeholder="Oct 15 - Oct 25, 2024" {...field} className="bg-white border-input/50" />
+                          <Input placeholder="Oct 15 - Oct 25, 2024" {...field} className="bg-card border-input/50" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -180,7 +180,7 @@ Sent from AA Japan Tours website
                       <FormItem>
                         <FormLabel>Number of Guests</FormLabel>
                         <FormControl>
-                          <Input placeholder="4 Adults, 2 Children" {...field} className="bg-white border-input/50" />
+                          <Input placeholder="4 Adults, 2 Children" {...field} className="bg-card border-input/50" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -197,7 +197,7 @@ Sent from AA Japan Tours website
                       <FormControl>
                         <Textarea 
                           placeholder="We want to see Tokyo, Mt Fuji, and maybe Kyoto. We love food and history." 
-                          className="min-h-[120px] bg-white border-input/50 resize-none" 
+                          className="min-h-[120px] bg-card border-input/50 resize-none" 
                           {...field} 
                         />
                       </FormControl>

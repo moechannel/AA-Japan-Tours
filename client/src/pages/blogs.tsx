@@ -41,7 +41,7 @@ export default function BlogsPage() {
           {isLoading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="bg-gray-100 rounded-2xl h-80 animate-pulse" />
+                <div key={i} className="bg-muted rounded-2xl h-80 animate-pulse" />
               ))}
             </div>
           ) : posts && posts.length > 0 ? (
@@ -49,7 +49,7 @@ export default function BlogsPage() {
               {posts.map((post) => (
                 <Link key={post.id} href={`/blogs/${post.slug}`}>
                   <article 
-                    className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
+                    className="group bg-card rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
                     data-testid={`card-blog-${post.id}`}
                   >
                     {post.coverImageUrl ? (
@@ -64,13 +64,13 @@ export default function BlogsPage() {
                       </div>
                     )}
                     <div className="p-6">
-                      <h2 className="text-xl font-bold text-gray-800 mb-2 group-hover:text-primary transition-colors line-clamp-2">
+                      <h2 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-2">
                         {post.title}
                       </h2>
-                      <p className="text-gray-600 text-sm mb-4 line-clamp-3">
+                      <p className="text-muted-foreground text-sm mb-4 line-clamp-3">
                         {post.excerpt}
                       </p>
-                      <div className="flex items-center justify-between text-xs text-gray-500">
+                      <div className="flex items-center justify-between text-xs text-muted-foreground">
                         <div className="flex items-center gap-4">
                           <span className="flex items-center gap-1">
                             <User className="w-3 h-3" />
@@ -92,7 +92,7 @@ export default function BlogsPage() {
             </div>
           ) : (
             <div className="text-center py-16">
-              <p className="text-gray-500 text-lg">No blog posts yet. Check back soon!</p>
+              <p className="text-muted-foreground text-lg">No blog posts yet. Check back soon!</p>
             </div>
           )}
         </div>

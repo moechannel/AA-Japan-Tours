@@ -20,7 +20,7 @@ export function WhyUs() {
             <div className="relative rounded-2xl overflow-hidden shadow-2xl">
               <img src={busImage} alt="Tour bus service" className="w-full h-auto object-cover" />
             </div>
-            <div className="absolute -bottom-6 -right-6 bg-white p-5 rounded-xl shadow-xl max-w-xs hidden md:block z-10">
+            <div className="absolute -bottom-6 -right-6 bg-card p-5 rounded-xl shadow-xl max-w-xs hidden md:block z-10">
               <p className="font-serif text-lg font-bold text-primary italic">
                 "Your Trip, Managed by Tokyo Experts"
               </p>

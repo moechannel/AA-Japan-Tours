@@ -273,7 +273,7 @@ export default function DestinationDetailPage() {
             </h2>
             <div className="grid md:grid-cols-2 gap-4">
               {destination.highlights.map((highlight, index) => (
-                <div key={index} className="p-4 bg-white rounded-xl shadow-sm border border-border hover:shadow-md transition-shadow">
+                <div key={index} className="p-4 bg-card rounded-xl shadow-sm border border-border hover:shadow-md transition-shadow">
                   <h3 className="font-bold text-primary mb-1">{highlight.name}</h3>
                   <p className="text-sm text-muted-foreground">{highlight.description}</p>
                 </div>

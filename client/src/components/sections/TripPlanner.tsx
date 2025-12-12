@@ -266,25 +266,25 @@ export function TripPlanner() {
   }) => (
     <div 
       className={cn(
-        "flex items-center justify-between p-4 bg-white hover:bg-gray-50 transition-colors cursor-pointer border-b border-gray-100 last:border-0",
-        !onClick && !control && "cursor-default hover:bg-white"
+        "flex items-center justify-between p-4 bg-card hover:bg-muted/50 transition-colors cursor-pointer border-b border-border last:border-0",
+        !onClick && !control && "cursor-default hover:bg-card"
       )}
       onClick={onClick}
     >
       <div className="flex flex-col">
-        <span className="text-gray-800 font-medium text-sm">{label}</span>
-        {subtext && <span className="text-gray-400 text-xs mt-0.5">{subtext}</span>}
+        <span className="text-foreground font-medium text-sm">{label}</span>
+        {subtext && <span className="text-muted-foreground text-xs mt-0.5">{subtext}</span>}
       </div>
       <div className="flex items-center gap-2">
-        {value && <span className="text-gray-500 text-sm">{value}</span>}
+        {value && <span className="text-muted-foreground text-sm">{value}</span>}
         {control}
-        {hasArrow && <ChevronRight className="text-gray-400 w-4 h-4" />}
+        {hasArrow && <ChevronRight className="text-muted-foreground w-4 h-4" />}
       </div>
     </div>
   );
 
   return (
-    <section id="planner" className="py-24 bg-[#F5F5F0]">
+    <section id="planner" className="py-24 bg-secondary dark:bg-background">
       <div className="container px-4 md:px-6 mx-auto max-w-6xl">
         
         <div className="text-center mb-12">
@@ -295,8 +295,8 @@ export function TripPlanner() {
         <div className="grid lg:grid-cols-2 gap-8">
           {/* Left Column - Configure Your Trip */}
           <div>
-            <h3 className="text-xl font-bold text-gray-800 mb-4">Configure Your Trip</h3>
-            <div className="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+            <h3 className="text-xl font-bold text-foreground mb-4">Configure Your Trip</h3>
+            <div className="bg-card rounded-2xl overflow-hidden shadow-lg border border-border">
               {/* Location Selection */}
               <Dialog open={isLocationModalOpen} onOpenChange={setIsLocationModalOpen}>
                 <DialogTrigger asChild>
@@ -309,7 +309,7 @@ export function TripPlanner() {
                     />
                   </div>
                 </DialogTrigger>
-                <DialogContent className="bg-white border-gray-200 text-gray-800 max-w-md">
+                <DialogContent className="bg-card border-border text-foreground max-w-md">
                   <DialogHeader>
                     <DialogTitle>Select Location</DialogTitle>
                   </DialogHeader>
@@ -319,7 +319,7 @@ export function TripPlanner() {
                         key={loc}
                         className={cn(
                           "flex items-center justify-between p-4 rounded-lg cursor-pointer border transition-all",
-                          config.location === loc ? "bg-primary/10 border-primary" : "border-gray-200 hover:bg-gray-50"
+                          config.location === loc ? "bg-primary/10 border-primary" : "border-border hover:bg-muted/50"
                         )}
                         onClick={() => {
                           updateConfig({ location: loc });
@@ -337,24 +337,24 @@ export function TripPlanner() {
               {/* Travel Dates */}
               <Popover>
                 <PopoverTrigger asChild>
-                  <div className="flex items-center justify-between p-4 bg-white border-b border-gray-100 cursor-pointer hover:bg-gray-50 transition-colors">
+                  <div className="flex items-center justify-between p-4 bg-card border-b border-border cursor-pointer hover:bg-muted/50 transition-colors">
                     <div className="flex flex-col">
-                      <span className="text-gray-800 font-medium text-sm">Travel Dates</span>
-                      <span className="text-gray-400 text-xs mt-0.5">When are you visiting?</span>
+                      <span className="text-foreground font-medium text-sm">Travel Dates</span>
+                      <span className="text-muted-foreground text-xs mt-0.5">When are you visiting?</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-gray-500 text-sm" data-testid="text-travel-dates">
+                      <span className="text-muted-foreground text-sm" data-testid="text-travel-dates">
                         {config.startDate && config.endDate
                           ? `${format(config.startDate, "MMM d")} - ${format(config.endDate, "MMM d, yyyy")}`
                           : config.startDate
                           ? format(config.startDate, "MMM d, yyyy")
                           : "Select dates"}
                       </span>
-                      <CalendarIcon className="w-4 h-4 text-gray-400" />
+                      <CalendarIcon className="w-4 h-4 text-muted-foreground" />
                     </div>
                   </div>
                 </PopoverTrigger>
-                <PopoverContent className="w-auto p-0 bg-white" align="end">
+                <PopoverContent className="w-auto p-0 bg-card" align="end">
                   <Calendar
                     mode="range"
                     selected={{ from: config.startDate, to: config.endDate }}
@@ -371,8 +371,8 @@ export function TripPlanner() {
               </Popover>
 
               {/* Number of People */}
-              <div className="flex items-center justify-between p-4 bg-white border-b border-gray-100">
-                <span className="text-gray-800 font-medium text-sm">Number of People</span>
+              <div className="flex items-center justify-between p-4 bg-card border-b border-border">
+                <span className="text-foreground font-medium text-sm">Number of People</span>
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => {
@@ -384,12 +384,12 @@ export function TripPlanner() {
                       else newVehicle = "large-bus";
                       updateConfig({ numberOfPeople: newCount, vehicleType: newVehicle });
                     }}
-                    className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors"
+                    className="w-8 h-8 rounded-full border border-border flex items-center justify-center hover:bg-muted transition-colors"
                     data-testid="button-decrease-people"
                   >
-                    <Minus className="w-4 h-4 text-gray-600" />
+                    <Minus className="w-4 h-4 text-foreground" />
                   </button>
-                  <span className="text-gray-800 font-medium w-8 text-center" data-testid="text-number-of-people">
+                  <span className="text-foreground font-medium w-8 text-center" data-testid="text-number-of-people">
                     {config.numberOfPeople}
                   </span>
                   <button
@@ -402,20 +402,20 @@ export function TripPlanner() {
                       else newVehicle = "large-bus";
                       updateConfig({ numberOfPeople: newCount, vehicleType: newVehicle });
                     }}
-                    className="w-8 h-8 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors"
+                    className="w-8 h-8 rounded-full border border-border flex items-center justify-center hover:bg-muted transition-colors"
                     data-testid="button-increase-people"
                   >
-                    <Plus className="w-4 h-4 text-gray-600" />
+                    <Plus className="w-4 h-4 text-foreground" />
                   </button>
                 </div>
               </div>
 
               {/* Private Vehicle Toggle + Selection */}
-              <div className="border-b border-gray-100">
-                <div className="flex items-center justify-between p-4 bg-white">
+              <div className="border-b border-border">
+                <div className="flex items-center justify-between p-4 bg-card">
                   <div className="flex flex-col">
-                    <span className="text-gray-800 font-medium text-sm">Private Vehicle</span>
-                    <span className="text-gray-400 text-xs mt-0.5">From ${selectedVehicle.price}~</span>
+                    <span className="text-foreground font-medium text-sm">Private Vehicle</span>
+                    <span className="text-muted-foreground text-xs mt-0.5">From ${selectedVehicle.price}~</span>
                   </div>
                   <Switch 
                     checked={config.hasVehicle} 
@@ -428,17 +428,17 @@ export function TripPlanner() {
                   <Dialog open={isVehicleModalOpen} onOpenChange={setIsVehicleModalOpen}>
                     <DialogTrigger asChild>
                       <div 
-                        className="flex items-center justify-between p-4 pl-8 bg-gray-50 cursor-pointer hover:bg-gray-100 transition-colors"
+                        className="flex items-center justify-between p-4 pl-8 bg-muted cursor-pointer hover:bg-muted transition-colors"
                         onClick={() => setIsVehicleModalOpen(true)}
                       >
-                        <span className="text-gray-500 text-sm">Vehicle Type</span>
+                        <span className="text-muted-foreground text-sm">Vehicle Type</span>
                         <div className="flex items-center gap-2">
                           <span className="text-gray-700 text-sm">{selectedVehicle.name}</span>
-                          <ChevronRight className="text-gray-400 w-4 h-4" />
+                          <ChevronRight className="text-muted-foreground w-4 h-4" />
                         </div>
                       </div>
                     </DialogTrigger>
-                    <DialogContent className="bg-white border-gray-200 text-gray-800 max-w-md">
+                    <DialogContent className="bg-card border-border text-foreground max-w-md">
                       <DialogHeader>
                         <DialogTitle>Select Vehicle</DialogTitle>
                       </DialogHeader>
@@ -448,7 +448,7 @@ export function TripPlanner() {
                             key={v.id}
                             className={cn(
                               "flex items-center gap-4 p-3 rounded-lg cursor-pointer border transition-all",
-                              config.vehicleType === v.id ? "bg-primary/10 border-primary" : "border-gray-200 hover:bg-gray-50"
+                              config.vehicleType === v.id ? "bg-primary/10 border-primary" : "border-border hover:bg-muted/50"
                             )}
                             onClick={() => {
                               updateConfig({ vehicleType: v.id });
@@ -458,7 +458,7 @@ export function TripPlanner() {
                             <img src={v.image} alt={v.name} className="w-16 h-12 object-cover rounded-md" />
                             <div className="flex-1">
                               <div className="font-bold">{v.name}</div>
-                              <div className="text-xs text-gray-400">{v.capacity}</div>
+                              <div className="text-xs text-muted-foreground">{v.capacity}</div>
                               <div className="text-sm text-[#34C759] font-medium">${v.price}~</div>
                             </div>
                             {config.vehicleType === v.id && <Check className="text-primary w-5 h-5" />}
@@ -497,11 +497,11 @@ export function TripPlanner() {
               />
 
               {/* Cultural Experiences */}
-              <div className="p-4 border-b border-gray-100">
+              <div className="p-4 border-b border-border">
                 <div className="flex items-center justify-between">
                   <div className="flex-1">
-                    <div className="font-medium text-gray-800 text-sm">Cultural Experiences</div>
-                    <div className="text-xs text-gray-400 mt-0.5">
+                    <div className="font-medium text-foreground text-sm">Cultural Experiences</div>
+                    <div className="text-xs text-muted-foreground mt-0.5">
                       {config.ticketExperiences.length > 0 
                         ? `${config.ticketExperiences.length} selected - $${calculateTicketTotal()}~/person + 20% fee`
                         : "Select cultural experiences"}
@@ -533,18 +533,18 @@ export function TripPlanner() {
                               "flex items-center gap-4 p-3 rounded-lg cursor-pointer border transition-all",
                               config.ticketExperiences.includes(option.id) 
                                 ? "bg-primary/10 border-primary" 
-                                : "border-gray-200 hover:bg-gray-50"
+                                : "border-border hover:bg-muted/50"
                             )}
                             onClick={() => toggleTicketExperience(option.id)}
                             data-testid={`ticket-option-${option.id}`}
                           >
                             <div className="flex-1">
-                              <div className="font-bold text-gray-800">{option.name}</div>
-                              <div className="text-xs text-gray-500">{option.desc}</div>
+                              <div className="font-bold text-foreground">{option.name}</div>
+                              <div className="text-xs text-muted-foreground">{option.desc}</div>
                             </div>
                             <div className="text-right flex-shrink-0">
                               <div className="text-sm text-[#34C759] font-bold">${option.price}~</div>
-                              <div className="text-xs text-gray-400">per person</div>
+                              <div className="text-xs text-muted-foreground">per person</div>
                             </div>
                             {config.ticketExperiences.includes(option.id) && (
                               <Check className="text-primary w-5 h-5 flex-shrink-0" />
@@ -553,12 +553,12 @@ export function TripPlanner() {
                         ))}
                       </div>
                       {config.ticketExperiences.length > 0 && (
-                        <div className="mt-4 p-4 bg-gray-50 rounded-lg">
+                        <div className="mt-4 p-4 bg-muted rounded-lg">
                           <div className="flex justify-between items-center">
                             <span className="font-medium">Total (before handling fee)</span>
                             <span className="text-lg font-bold text-[#34C759]">${calculateTicketTotal()}~</span>
                           </div>
-                          <div className="text-xs text-gray-500 mt-1">
+                          <div className="text-xs text-muted-foreground mt-1">
                             + 20% handling fee = ${Math.round(calculateTicketTotal() * 1.2)}~ per person
                           </div>
                         </div>
@@ -585,7 +585,7 @@ export function TripPlanner() {
 
           {/* Right Column - Estimated Total */}
           <div>
-            <h3 className="text-xl font-bold text-gray-800 mb-4">Estimated Total</h3>
+            <h3 className="text-xl font-bold text-foreground mb-4">Estimated Total</h3>
             <div className={cn(
               "rounded-2xl p-6 shadow-lg h-fit sticky top-24",
               hasHandlingFeeOnly ? "bg-[#34C759] text-white" : "bg-primary text-primary-foreground"
@@ -670,14 +670,14 @@ export function TripPlanner() {
                           <Button 
                             size="lg"
                             variant="secondary"
-                            className="w-full rounded-full bg-white text-primary hover:bg-white/90 font-semibold"
+                            className="w-full rounded-full bg-card text-primary hover:bg-card/90 font-semibold"
                             data-testid="button-pay-deposit"
                           >
                             <CreditCard className="w-4 h-4 mr-2" />
                             Pay Deposit (${Math.round(calculateTotal() * 0.2).toLocaleString()})
                           </Button>
                         </DialogTrigger>
-                        <DialogContent className="bg-white text-gray-800 max-w-md">
+                        <DialogContent className="bg-card text-foreground max-w-md">
                           <DialogHeader>
                             <DialogTitle>Pay Deposit</DialogTitle>
                             <DialogDescription>
@@ -727,9 +727,9 @@ export function TripPlanner() {
                               />
                             </div>
                             
-                            <div className="bg-gray-50 rounded-lg p-4 mt-4">
+                            <div className="bg-muted rounded-lg p-4 mt-4">
                               <div className="flex justify-between text-sm">
-                                <span className="text-gray-600">Trip Total</span>
+                                <span className="text-foreground">Trip Total</span>
                                 <span className="font-medium">${calculateTotal().toLocaleString()}~</span>
                               </div>
                               <div className="flex justify-between text-lg font-bold mt-2">
@@ -765,8 +765,8 @@ export function TripPlanner() {
                       variant={hasHandlingFeeOnly ? "outline" : "secondary"}
                       className={cn(
                         "w-full rounded-full",
-                        hasHandlingFeeOnly ? "bg-white text-[#34C759] hover:bg-white/90 border-white" : 
-                        calculateTotal() > 0 ? "bg-transparent border-2 border-white/50 hover:bg-white/10" : ""
+                        hasHandlingFeeOnly ? "bg-card text-[#34C759] hover:bg-card/90 border-white" : 
+                        calculateTotal() > 0 ? "bg-transparent border-2 border-white/50 hover:bg-card/10" : ""
                       )}
                       onClick={scrollToContact}
                       data-testid="button-get-quote"
@@ -803,7 +803,7 @@ export function TripPlanner() {
               {calculateTotal() > 0 && (
                 <Button 
                   size="sm"
-                  className="bg-white text-primary hover:bg-white/90 rounded-full"
+                  className="bg-card text-primary hover:bg-card/90 rounded-full"
                   onClick={() => setIsPaymentModalOpen(true)}
                   data-testid="button-mobile-pay"
                 >
@@ -814,7 +814,7 @@ export function TripPlanner() {
               <Button 
                 size="sm"
                 variant="outline"
-                className="border-white text-white hover:bg-white/10 rounded-full"
+                className="border-white text-white hover:bg-card/10 rounded-full"
                 onClick={scrollToContact}
                 data-testid="button-mobile-quote"
               >

@@ -58,7 +58,7 @@ function StarRating({ rating }: { rating: number }) {
       {[...Array(5)].map((_, i) => (
         <Star
           key={i}
-          className={`w-4 h-4 ${i < rating ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}`}
+          className={`w-4 h-4 ${i < rating ? 'fill-yellow-400 text-yellow-400' : 'text-muted-foreground/50'}`}
         />
       ))}
     </div>
@@ -67,7 +67,7 @@ function StarRating({ rating }: { rating: number }) {
 
 export function Reviews() {
   return (
-    <section id="reviews" className="py-24 bg-secondary/10">
+    <section id="reviews" className="py-24 bg-secondary/10 dark:bg-background">
       <div className="container px-4 md:px-6 mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-serif font-bold mb-4 text-primary">
@@ -78,7 +78,7 @@ export function Reviews() {
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-8">
-            <div className="bg-white rounded-2xl p-6 shadow-lg border border-primary/10 flex items-center gap-4">
+            <div className="bg-card rounded-2xl p-6 shadow-lg border border-primary/10 flex items-center gap-4">
               <div className="text-center">
                 <div className="text-4xl font-bold text-primary">4.9</div>
                 <div className="flex justify-center mt-1">
@@ -86,7 +86,7 @@ export function Reviews() {
                 </div>
                 <div className="text-sm text-muted-foreground mt-1">50+ Reviews</div>
               </div>
-              <div className="h-12 w-px bg-gray-200"></div>
+              <div className="h-12 w-px bg-border"></div>
               <div className="text-left">
                 <div className="text-sm font-semibold text-primary">Badge of Excellence</div>
                 <div className="text-xs text-muted-foreground">Recommended by 98% of travelers</div>
@@ -108,7 +108,7 @@ export function Reviews() {
           {reviews.map((review) => (
             <div 
               key={review.id} 
-              className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow border border-primary/5"
+              className="bg-card rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow border border-primary/5"
               data-testid={`card-review-${review.id}`}
             >
               <div className="flex items-start justify-between mb-4">
@@ -123,7 +123,7 @@ export function Reviews() {
                 {review.content}
               </p>
               
-              <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+              <div className="flex items-center justify-between pt-4 border-t border-border">
                 <span className="font-medium text-sm text-primary">{review.name}</span>
                 <span className="text-xs text-muted-foreground">{review.date}</span>
               </div>
