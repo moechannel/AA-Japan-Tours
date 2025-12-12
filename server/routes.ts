@@ -5,6 +5,7 @@ import { insertTripInquirySchema, insertBlogPostSchema } from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
 import { stripeService } from "./stripeService";
 import { getStripePublishableKey } from "./stripeClient";
+import { sendQuoteRequestEmail } from "./gmail";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -22,6 +23,33 @@ export async function registerRoutes(
       }
 
       const inquiry = await storage.createTripInquiry(validationResult.data);
+
+      // Send email notification to rsv@air-atokyo.com
+      try {
+        await sendQuoteRequestEmail({
+          name: inquiry.name,
+          email: inquiry.email,
+          dates: inquiry.dates,
+          guests: inquiry.guests,
+          message: inquiry.message || undefined,
+          location: inquiry.location,
+          numberOfPeople: inquiry.numberOfPeople,
+          hasVehicle: inquiry.hasVehicle,
+          vehicleType: inquiry.vehicleType,
+          hasGuide: inquiry.hasGuide,
+          hasRestaurants: inquiry.hasRestaurants,
+          hasTickets: inquiry.hasTickets,
+          hasVip: inquiry.hasVip,
+          hasCulture: inquiry.hasCulture,
+          cultureExperiences: inquiry.cultureExperiences || [],
+          ticketExperiences: (inquiry as any).ticketExperiences || [],
+        });
+        console.log('Quote request email sent successfully');
+      } catch (emailError: any) {
+        console.error('Failed to send email notification:', emailError.message);
+        // Don't fail the request if email fails - inquiry is still saved
+      }
+
       res.status(201).json(inquiry);
     } catch (error: any) {
       res.status(500).json({ message: error.message || "Failed to create inquiry" });
