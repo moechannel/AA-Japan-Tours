@@ -22,10 +22,10 @@ export function InstagramFeed() {
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 text-pink-500 mb-4">
             <Instagram className="w-6 h-6" />
-            <span className="font-medium">@aa_japantours</span>
+            <span className="font-medium">Instagram</span>
           </div>
           <h2 className="text-3xl md:text-5xl font-serif font-bold mb-4 text-primary">
-            Follow Our Adventures
+            Follow AA Japan Tours
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Discover the beauty of Japan through our lens. Follow us for travel inspiration, behind-the-scenes moments, and guest experiences.
@@ -70,7 +70,7 @@ export function InstagramFeed() {
               data-testid="button-follow-instagram"
             >
               <Instagram className="w-5 h-5" />
-              Follow @aa_japantours
+              Follow AA Japan Tours
               <ExternalLink className="w-4 h-4" />
             </a>
           </Button>
