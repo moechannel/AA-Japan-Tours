@@ -12,51 +12,8 @@ import { useMutation } from "@tanstack/react-query";
 import vanImage from "@assets/generated_images/luxury_black_van_at_ryokan.png";
 import luxuryVanImage from "@assets/generated_images/luxury_black_van_japan.png";
 import busImage from "@assets/generated_images/modern_tour_bus_japan.png";
-import teaCeremonyImage from "@assets/generated_images/japanese_tea_ceremony_experience.png";
-import kimonoImage from "@assets/generated_images/kimono_dressing_and_stroll.png";
-import calligraphyImage from "@assets/generated_images/japanese_calligraphy_class.png";
-import samuraiImage from "@assets/generated_images/samurai_katana_experience.png";
-import gardenImage from "@assets/generated_images/japanese_garden_tour.png";
 
 const locations = ["Tokyo", "Osaka", "Kyoto", "Fuji", "Fukuoka"];
-
-const cultureOptions = [
-  {
-    id: "Tea Ceremony Experience",
-    name: "Tea Ceremony Experience",
-    duration: "1-1.5 hours",
-    desc: "Learn the ancient art of matcha preparation in a traditional tatami room with a tea master.",
-    image: teaCeremonyImage
-  },
-  {
-    id: "Kimono Dressing & Stroll",
-    name: "Kimono Dressing & Stroll",
-    duration: "2-3 hours",
-    desc: "Get dressed in an authentic kimono and explore historic streets like a local.",
-    image: kimonoImage
-  },
-  {
-    id: "Calligraphy Class",
-    name: "Calligraphy Class",
-    duration: "1-2 hours",
-    desc: "Master the brush strokes of Japanese calligraphy and create your own artwork to take home.",
-    image: calligraphyImage
-  },
-  {
-    id: "Samurai & Katana Experience",
-    name: "Samurai & Katana Experience",
-    duration: "1.5-2 hours",
-    desc: "Train in the way of the samurai with sword techniques taught by martial arts experts.",
-    image: samuraiImage
-  },
-  {
-    id: "Traditional Japanese Garden Tour",
-    name: "Japanese Garden Tour",
-    duration: "1-2 hours",
-    desc: "Guided walk through serene zen gardens, learning about Japanese landscape philosophy.",
-    image: gardenImage
-  }
-];
 
 const vehicles = [
   {
@@ -174,7 +131,6 @@ export function TripPlanner() {
   const { config, updateConfig } = useTripConfig();
   const [isVehicleModalOpen, setIsVehicleModalOpen] = useState(false);
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
-  const [isCultureModalOpen, setIsCultureModalOpen] = useState(false);
   const [isTicketModalOpen, setIsTicketModalOpen] = useState(false);
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
   const [paymentForm, setPaymentForm] = useState({
@@ -246,15 +202,6 @@ export function TripPlanner() {
 
     const inquiry = await createInquiryMutation.mutateAsync(inquiryData);
     await checkoutMutation.mutateAsync(inquiry.id);
-  };
-
-  const toggleCultureExperience = (experience: string) => {
-    const current = config.cultureExperiences;
-    if (current.includes(experience)) {
-      updateConfig({ cultureExperiences: current.filter(e => e !== experience) });
-    } else {
-      updateConfig({ cultureExperiences: [...current, experience] });
-    }
   };
 
   const toggleTicketExperience = (experienceId: string) => {
@@ -422,90 +369,6 @@ export function TripPlanner() {
                     <Plus className="w-4 h-4 text-gray-600" />
                   </button>
                 </div>
-              </div>
-
-              {/* Cultural Experience Toggle + Selection */}
-              <div className="border-b border-gray-100">
-                <div className="flex items-center justify-between p-4 bg-white">
-                  <div className="flex flex-col">
-                    <span className="text-gray-800 font-medium text-sm">Cultural Experience</span>
-                    <span className="text-gray-400 text-xs mt-0.5">20% handling fee · Max 2 per day</span>
-                  </div>
-                  <Switch 
-                    checked={config.hasCulture} 
-                    onCheckedChange={(checked) => {
-                      updateConfig({ hasCulture: checked });
-                      if (!checked) {
-                        updateConfig({ cultureExperiences: [] });
-                      }
-                    }} 
-                    className="data-[state=checked]:bg-[#34C759]"
-                  />
-                </div>
-                
-                {config.hasCulture && (
-                  <Dialog open={isCultureModalOpen} onOpenChange={setIsCultureModalOpen}>
-                    <DialogTrigger asChild>
-                      <div 
-                        className="flex items-center justify-between p-4 pl-8 bg-gray-50 cursor-pointer hover:bg-gray-100 transition-colors"
-                        onClick={() => setIsCultureModalOpen(true)}
-                      >
-                        <span className="text-gray-500 text-sm">Select Experiences</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-gray-700 text-sm">
-                            {config.cultureExperiences.length > 0 
-                              ? `${config.cultureExperiences.length} selected` 
-                              : "Choose"}
-                          </span>
-                          <ChevronRight className="text-gray-400 w-4 h-4" />
-                        </div>
-                      </div>
-                    </DialogTrigger>
-                    <DialogContent className="bg-white border-gray-200 text-gray-800 max-w-lg max-h-[80vh] overflow-y-auto">
-                      <DialogHeader>
-                        <DialogTitle>Select Cultural Experiences</DialogTitle>
-                      </DialogHeader>
-                      <div className="grid gap-3 mt-4">
-                        {cultureOptions.map((option) => (
-                          <div 
-                            key={option.id}
-                            className={cn(
-                              "flex gap-3 p-3 rounded-lg cursor-pointer border transition-all",
-                              config.cultureExperiences.includes(option.id) 
-                                ? "bg-primary/10 border-primary" 
-                                : "border-gray-200 hover:bg-gray-50"
-                            )}
-                            onClick={() => toggleCultureExperience(option.id)}
-                          >
-                            <img 
-                              src={option.image} 
-                              alt={option.name} 
-                              className="w-20 h-16 object-cover rounded-md flex-shrink-0" 
-                            />
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-start justify-between gap-2">
-                                <h4 className="font-bold text-sm">{option.name}</h4>
-                                {config.cultureExperiences.includes(option.id) && (
-                                  <Check className="text-primary w-5 h-5 flex-shrink-0" />
-                                )}
-                              </div>
-                              <p className="text-xs text-gray-500 mt-0.5 line-clamp-2">{option.desc}</p>
-                              <span className="text-xs text-[#34C759] font-medium mt-1 inline-block">
-                                {option.duration}
-                              </span>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                      <Button 
-                        className="mt-4 w-full"
-                        onClick={() => setIsCultureModalOpen(false)}
-                      >
-                        Done
-                      </Button>
-                    </DialogContent>
-                  </Dialog>
-                )}
               </div>
 
               {/* Private Vehicle Toggle + Selection */}
