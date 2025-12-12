@@ -70,37 +70,49 @@ export function Reviews() {
     <section id="reviews" className="py-24 bg-secondary/10 dark:bg-background">
       <div className="container px-4 md:px-6 mx-auto">
         <div className="text-center mb-16">
+          {/* Prominent 5-Star Banner */}
+          <div className="inline-flex items-center gap-3 bg-gradient-to-r from-yellow-400 to-amber-500 text-primary px-6 py-3 rounded-full mb-8 shadow-lg">
+            <div className="flex">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="w-6 h-6 fill-primary text-primary" />
+              ))}
+            </div>
+            <span className="font-bold text-lg">5-Star Rated on Viator</span>
+          </div>
+
           <h2 className="text-3xl md:text-5xl font-serif font-bold mb-4 text-primary">
             What Our Guests Say
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8">
-            Trusted by travelers from around the world. See why guests rate us 5 stars on Viator.
+            Trusted by travelers from around the world. 100% of our guests recommend us!
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-8">
-            <div className="bg-card rounded-2xl p-6 shadow-lg border border-primary/10 flex items-center gap-4">
+            <a 
+              href="https://www.viator.com/tours/Roppongi/Private-Custom-Tokyo-Tour-in-a-Luxury-Vehicle/d51051-43605P1"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-card rounded-2xl p-6 shadow-lg border-2 border-yellow-400 flex items-center gap-4 hover:shadow-xl transition-shadow cursor-pointer group"
+              data-testid="link-viator-badge"
+            >
               <div className="text-center">
-                <div className="text-4xl font-bold text-primary">4.9</div>
+                <div className="text-5xl font-bold text-primary">5.0</div>
                 <div className="flex justify-center mt-1">
-                  <StarRating rating={5} />
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                  ))}
                 </div>
-                <div className="text-sm text-muted-foreground mt-1">50+ Reviews</div>
+                <div className="text-sm text-muted-foreground mt-1 font-medium">Perfect Score</div>
               </div>
-              <div className="h-12 w-px bg-border"></div>
+              <div className="h-16 w-px bg-border"></div>
               <div className="text-left">
-                <div className="text-sm font-semibold text-primary">Badge of Excellence</div>
-                <div className="text-xs text-muted-foreground">Recommended by 98% of travelers</div>
-                <a 
-                  href="https://www.viator.com/tours/Roppongi/Private-Custom-Tokyo-Tour-in-a-Luxury-Vehicle/d51051-43605P1" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-xs text-secondary hover:underline flex items-center gap-1 mt-1"
-                  data-testid="link-viator"
-                >
-                  View on Viator <ExternalLink className="w-3 h-3" />
-                </a>
+                <div className="text-lg font-bold text-primary">Badge of Excellence</div>
+                <div className="text-sm text-muted-foreground">Recommended by 100% of travelers</div>
+                <div className="text-sm text-yellow-600 font-medium flex items-center gap-1 mt-2 group-hover:underline">
+                  View on Viator <ExternalLink className="w-4 h-4" />
+                </div>
               </div>
-            </div>
+            </a>
           </div>
         </div>
 

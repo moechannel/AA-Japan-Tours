@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { Star } from "lucide-react";
 import heroImage from "@assets/generated_images/tokyo_sunset_with_mt_fuji.png";
 
 export function Hero() {
@@ -21,6 +22,25 @@ export function Hero() {
 
       {/* Content */}
       <div className="relative z-20 container px-4 md:px-6 text-center text-white max-w-4xl mx-auto">
+        {/* 5-Star Viator Badge */}
+        <motion.a
+          href="https://www.viator.com/tours/Roppongi/Private-Custom-Tokyo-Tour-in-a-Luxury-Vehicle/d51051-43605P1"
+          target="_blank"
+          rel="noopener noreferrer"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="inline-flex items-center gap-2 py-2 px-4 rounded-full bg-yellow-400/90 backdrop-blur-sm text-primary font-bold text-sm mb-6 hover:bg-yellow-400 transition-colors shadow-lg"
+          data-testid="badge-viator-hero"
+        >
+          <div className="flex">
+            {[...Array(5)].map((_, i) => (
+              <Star key={i} className="w-4 h-4 fill-primary text-primary" />
+            ))}
+          </div>
+          <span>5-Star Rated on Viator</span>
+        </motion.a>
+
         <motion.span 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
