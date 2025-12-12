@@ -743,8 +743,11 @@ export function TripPlanner() {
 
       </div>
 
+      {/* Spacer for mobile sticky footer */}
+      <div className="h-24 lg:hidden"></div>
+
       {/* Mobile Sticky Footer */}
-      <div className="fixed bottom-0 left-0 right-0 lg:hidden z-50">
+      <div className="fixed bottom-0 left-0 right-0 lg:hidden z-[100]">
         <div className={cn(
           "p-4 shadow-lg border-t",
           hasHandlingFeeOnly ? "bg-[#34C759] text-white" : "bg-primary text-white"
