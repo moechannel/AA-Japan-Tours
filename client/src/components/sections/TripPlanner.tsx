@@ -18,6 +18,35 @@ import busImage from "@assets/generated_images/modern_tour_bus_japan.png";
 
 const locations = ["Tokyo", "Osaka", "Kyoto", "Fuji", "Fukuoka"];
 
+const destinationsByCity: Record<string, string[]> = {
+  Tokyo: [
+    "Shibuya Crossing", "Senso-ji Temple", "Tokyo Skytree", "Harajuku", 
+    "Teamlab Borderless / Planets", "Tokyo Tower", "Odaiba", "Ueno Park", 
+    "Nezu Shrine", "Hamarikyu Gardens", "Meiji Shrine", "Akihabara", 
+    "Ginza", "Imperial Palace", "Tsukiji Outer Market"
+  ],
+  Osaka: [
+    "Dotonbori", "Osaka Castle", "Kuromon Market", "Shinsekai", 
+    "Universal Studios Japan", "Umeda Sky Building", "Shitennoji Temple", 
+    "Abeno Harukas", "Namba Yasaka Shrine", "Tennoji Zoo"
+  ],
+  Kyoto: [
+    "Fushimi Inari Shrine", "Kinkaku-ji", "Arashiyama Bamboo Grove", 
+    "Gion District", "Kiyomizu-dera", "Nijo Castle", "Nishiki Market", 
+    "Ryoan-ji Temple", "Pontocho Alley", "Philosopher's Path"
+  ],
+  Fuji: [
+    "Lake Kawaguchiko", "Chureito Pagoda", "Hakone", "Oshino Hakkai", 
+    "Fuji-Q Highland", "Izu Peninsula", "Shiraito Falls", "Gotemba Outlets", 
+    "Ice Cave", "Fuji Five Lakes"
+  ],
+  Fukuoka: [
+    "Yatai Food Stalls", "Ohori Park", "Kushida Shrine", "Dazaifu Tenmangu", 
+    "Canal City", "Momochi Beach", "Nanzoin Temple", "Yanagawa Canal", 
+    "Nokonoshima Island", "Hakata Station"
+  ]
+};
+
 const vehicles = [
   {
     id: "sedan",
@@ -185,6 +214,7 @@ export function TripPlanner() {
   const { config, updateConfig } = useTripConfig();
   const [isVehicleModalOpen, setIsVehicleModalOpen] = useState(false);
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
+  const [isDestinationsModalOpen, setIsDestinationsModalOpen] = useState(false);
   const [isCultureModalOpen, setIsCultureModalOpen] = useState(false);
   const [isTicketBookingModalOpen, setIsTicketBookingModalOpen] = useState(false);
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
@@ -274,6 +304,15 @@ export function TripPlanner() {
       updateConfig({ ticketBookings: current.filter(e => e !== bookingId) });
     } else {
       updateConfig({ ticketBookings: [...current, bookingId] });
+    }
+  };
+
+  const toggleDestination = (destination: string) => {
+    const current = config.selectedDestinations || [];
+    if (current.includes(destination)) {
+      updateConfig({ selectedDestinations: current.filter(d => d !== destination) });
+    } else {
+      updateConfig({ selectedDestinations: [...current, destination] });
     }
   };
 
@@ -393,7 +432,7 @@ export function TripPlanner() {
                           config.location === loc ? "bg-primary/10 border-primary" : "border-border hover:bg-muted/50"
                         )}
                         onClick={() => {
-                          updateConfig({ location: loc });
+                          updateConfig({ location: loc, selectedDestinations: [], tourGuideRecommendation: false });
                           setIsLocationModalOpen(false);
                         }}
                       >
@@ -402,6 +441,83 @@ export function TripPlanner() {
                       </div>
                     ))}
                   </div>
+                </DialogContent>
+              </Dialog>
+
+              {/* Destinations Selection */}
+              <Dialog open={isDestinationsModalOpen} onOpenChange={setIsDestinationsModalOpen}>
+                <DialogTrigger asChild>
+                  <div>
+                    <SettingRow 
+                      label="Destinations" 
+                      value={
+                        config.tourGuideRecommendation 
+                          ? "Tour Guide's Choice" 
+                          : config.selectedDestinations.length > 0 
+                            ? `${config.selectedDestinations.length} selected` 
+                            : "Select places to visit"
+                      }
+                      subtext="Choose specific spots or let our guide decide"
+                      hasArrow 
+                      onClick={() => setIsDestinationsModalOpen(true)}
+                    />
+                  </div>
+                </DialogTrigger>
+                <DialogContent className="bg-card border-border text-foreground max-w-md max-h-[80vh] overflow-y-auto">
+                  <DialogHeader>
+                    <DialogTitle>Select Destinations in {config.location}</DialogTitle>
+                    <DialogDescription>
+                      Choose the places you'd like to visit, or let our tour guide create the perfect itinerary for you.
+                    </DialogDescription>
+                  </DialogHeader>
+                  
+                  {/* Tour Guide Recommendation Toggle */}
+                  <div 
+                    className={cn(
+                      "flex items-center justify-between p-4 rounded-lg cursor-pointer border transition-all mt-4",
+                      config.tourGuideRecommendation ? "bg-primary/10 border-primary" : "border-border hover:bg-muted/50"
+                    )}
+                    onClick={() => {
+                      updateConfig({ 
+                        tourGuideRecommendation: !config.tourGuideRecommendation,
+                        selectedDestinations: [] 
+                      });
+                    }}
+                  >
+                    <div className="flex flex-col">
+                      <span className="font-medium">Tour Guide's Recommendation</span>
+                      <span className="text-xs text-muted-foreground">Let our expert guide plan the perfect route</span>
+                    </div>
+                    {config.tourGuideRecommendation && <Check className="text-primary w-5 h-5" />}
+                  </div>
+
+                  {!config.tourGuideRecommendation && (
+                    <>
+                      <div className="text-sm text-muted-foreground mt-4 mb-2">Or select specific destinations:</div>
+                      <div className="grid gap-2">
+                        {(destinationsByCity[config.location] || []).map((dest) => (
+                          <div 
+                            key={dest}
+                            className={cn(
+                              "flex items-center justify-between p-3 rounded-lg cursor-pointer border transition-all",
+                              config.selectedDestinations.includes(dest) ? "bg-primary/10 border-primary" : "border-border hover:bg-muted/50"
+                            )}
+                            onClick={() => toggleDestination(dest)}
+                          >
+                            <span className="text-sm">{dest}</span>
+                            {config.selectedDestinations.includes(dest) && <Check className="text-primary w-4 h-4" />}
+                          </div>
+                        ))}
+                      </div>
+                    </>
+                  )}
+
+                  <Button 
+                    className="w-full mt-4"
+                    onClick={() => setIsDestinationsModalOpen(false)}
+                  >
+                    Done
+                  </Button>
                 </DialogContent>
               </Dialog>
 

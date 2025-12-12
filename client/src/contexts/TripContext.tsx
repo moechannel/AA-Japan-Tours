@@ -2,6 +2,8 @@ import React, { createContext, useContext, useState, ReactNode } from "react";
 
 interface TripConfig {
   location: string;
+  selectedDestinations: string[];
+  tourGuideRecommendation: boolean;
   numberOfPeople: number;
   startDate: Date | undefined;
   endDate: Date | undefined;
@@ -27,6 +29,8 @@ const TripContext = createContext<TripContextType | undefined>(undefined);
 export function TripProvider({ children }: { children: ReactNode }) {
   const [config, setConfig] = useState<TripConfig>({
     location: "Tokyo",
+    selectedDestinations: [],
+    tourGuideRecommendation: false,
     numberOfPeople: 2,
     startDate: undefined,
     endDate: undefined,
