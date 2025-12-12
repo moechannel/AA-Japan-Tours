@@ -55,18 +55,30 @@ const vehicles = [
 
 const GUIDE_PRICE = 600;
 
-const ticketOptions = [
-  {
-    id: "sumo-wrestling",
-    name: "Sumo Wrestling Tournament",
-    price: 80,
-    desc: "Watch Japan's national sport at a grand tournament with premium seating."
-  },
+const culturalExperiences = [
   {
     id: "tea-ceremony",
-    name: "Tea Ceremony",
+    name: "Tea Ceremony (Sado)",
     price: 50,
     desc: "Learn matcha preparation in a traditional tatami room with a tea master."
+  },
+  {
+    id: "japanese-garden",
+    name: "Japanese Garden Tour",
+    price: 40,
+    desc: "Explore serene traditional gardens with a knowledgeable guide."
+  },
+  {
+    id: "calligraphy",
+    name: "Calligraphy Workshop",
+    price: 40,
+    desc: "Master Japanese brush writing and create artwork to take home."
+  },
+  {
+    id: "ikebana",
+    name: "Ikebana Flower Arrangement",
+    price: 50,
+    desc: "Discover the meditative art of Japanese floral design with a master."
   },
   {
     id: "kimono-rental",
@@ -79,12 +91,6 @@ const ticketOptions = [
     name: "Sushi Making Class",
     price: 85,
     desc: "Learn to prepare sushi from professional chefs and enjoy your creations."
-  },
-  {
-    id: "calligraphy",
-    name: "Calligraphy Workshop",
-    price: 40,
-    desc: "Master Japanese brush writing and create artwork to take home."
   },
   {
     id: "taiko-drumming",
@@ -105,10 +111,43 @@ const ticketOptions = [
     desc: "Relax in traditional Japanese thermal baths with scenic views."
   },
   {
-    id: "ikebana",
-    name: "Ikebana Flower Arrangement",
-    price: 50,
-    desc: "Discover the meditative art of Japanese floral design with a master."
+    id: "samurai",
+    name: "Samurai Sword Experience",
+    price: 70,
+    desc: "Train in sword techniques and learn samurai traditions."
+  },
+  {
+    id: "zen-meditation",
+    name: "Zen Meditation Session",
+    price: 35,
+    desc: "Experience zazen meditation at a traditional temple with a monk."
+  }
+];
+
+const ticketBookingOptions = [
+  {
+    id: "sumo-wrestling",
+    name: "Sumo Wrestling Tournament",
+    price: 80,
+    desc: "Watch Japan's national sport at a grand tournament with premium seating."
+  },
+  {
+    id: "baseball",
+    name: "Japanese Baseball Game",
+    price: 65,
+    desc: "Experience the electric atmosphere of NPB games with local fans."
+  },
+  {
+    id: "disneyland",
+    name: "Tokyo Disneyland / DisneySea",
+    price: 75,
+    desc: "Magical day at Japan's most popular theme parks with skip-the-line options."
+  },
+  {
+    id: "teamlab",
+    name: "TeamLab Borderless / Planets",
+    price: 35,
+    desc: "Immersive digital art museum with stunning interactive installations."
   },
   {
     id: "kabuki",
@@ -117,16 +156,34 @@ const ticketOptions = [
     desc: "Watch classical Japanese dance-drama at a historic theater."
   },
   {
-    id: "samurai",
-    name: "Samurai Sword Experience",
-    price: 70,
-    desc: "Train in sword techniques and learn samurai traditions."
+    id: "universal-studios",
+    name: "Universal Studios Japan",
+    price: 80,
+    desc: "World-class theme park in Osaka with exclusive attractions and shows."
   },
   {
-    id: "baseball",
-    name: "Japanese Baseball Game",
-    price: 65,
-    desc: "Experience the electric atmosphere of NPB games with local fans."
+    id: "ghibli-museum",
+    name: "Ghibli Museum",
+    price: 25,
+    desc: "Explore the magical world of Studio Ghibli animations in Mitaka."
+  },
+  {
+    id: "robot-restaurant",
+    name: "Robot Restaurant Show",
+    price: 85,
+    desc: "Wild and colorful robot cabaret show in Shinjuku's entertainment district."
+  },
+  {
+    id: "mario-world",
+    name: "Super Nintendo World",
+    price: 80,
+    desc: "Step into the Mushroom Kingdom at Universal Studios Japan."
+  },
+  {
+    id: "fuji-q",
+    name: "Fuji-Q Highland",
+    price: 60,
+    desc: "Thrilling amusement park with world-record roller coasters and Fuji views."
   }
 ];
 
@@ -134,7 +191,8 @@ export function TripPlanner() {
   const { config, updateConfig } = useTripConfig();
   const [isVehicleModalOpen, setIsVehicleModalOpen] = useState(false);
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
-  const [isTicketModalOpen, setIsTicketModalOpen] = useState(false);
+  const [isCultureModalOpen, setIsCultureModalOpen] = useState(false);
+  const [isTicketBookingModalOpen, setIsTicketBookingModalOpen] = useState(false);
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
   const [paymentForm, setPaymentForm] = useState({
     name: "",
@@ -207,7 +265,7 @@ export function TripPlanner() {
     await checkoutMutation.mutateAsync(inquiry.id);
   };
 
-  const toggleTicketExperience = (experienceId: string) => {
+  const toggleCultureExperience = (experienceId: string) => {
     const current = config.ticketExperiences;
     if (current.includes(experienceId)) {
       updateConfig({ ticketExperiences: current.filter(e => e !== experienceId) });
@@ -216,10 +274,26 @@ export function TripPlanner() {
     }
   };
 
-  const calculateTicketTotal = () => {
+  const toggleTicketBooking = (bookingId: string) => {
+    const current = config.ticketBookings || [];
+    if (current.includes(bookingId)) {
+      updateConfig({ ticketBookings: current.filter(e => e !== bookingId) });
+    } else {
+      updateConfig({ ticketBookings: [...current, bookingId] });
+    }
+  };
+
+  const calculateCultureTotal = () => {
     return config.ticketExperiences.reduce((total, id) => {
-      const exp = ticketOptions.find(t => t.id === id);
+      const exp = culturalExperiences.find(t => t.id === id);
       return total + (exp?.price || 0);
+    }, 0);
+  };
+
+  const calculateTicketBookingTotal = () => {
+    return (config.ticketBookings || []).reduce((total, id) => {
+      const booking = ticketBookingOptions.find(t => t.id === id);
+      return total + (booking?.price || 0);
     }, 0);
   };
 
@@ -234,7 +308,10 @@ export function TripPlanner() {
       total += GUIDE_PRICE;
     }
     if (config.ticketExperiences.length > 0) {
-      total += Math.round(calculateTicketTotal() * 1.2 * config.numberOfPeople);
+      total += Math.round(calculateCultureTotal() * 1.2 * config.numberOfPeople);
+    }
+    if ((config.ticketBookings || []).length > 0) {
+      total += Math.round(calculateTicketBookingTotal() * 1.2 * config.numberOfPeople);
     }
     return total;
   };
@@ -246,7 +323,7 @@ export function TripPlanner() {
     }
   };
 
-  const hasHandlingFeeOnly = (config.hasRestaurants || config.ticketExperiences.length > 0 || config.hasVip || config.hasCulture) && 
+  const hasHandlingFeeOnly = (config.hasRestaurants || config.ticketExperiences.length > 0 || (config.ticketBookings || []).length > 0 || config.hasVip || config.hasCulture) && 
                               !config.hasVehicle && !config.hasGuide;
 
   const SettingRow = ({ 
@@ -503,17 +580,17 @@ export function TripPlanner() {
                     <div className="font-medium text-foreground text-sm">Cultural Experiences</div>
                     <div className="text-xs text-muted-foreground mt-0.5">
                       {config.ticketExperiences.length > 0 
-                        ? `${config.ticketExperiences.length} selected - $${calculateTicketTotal()}~/person + 20% fee`
-                        : "Select cultural experiences"}
+                        ? `${config.ticketExperiences.length} selected - $${calculateCultureTotal()}~/person + 20% fee`
+                        : "Tea ceremony, calligraphy, gardens & more"}
                     </div>
                   </div>
-                  <Dialog open={isTicketModalOpen} onOpenChange={setIsTicketModalOpen}>
+                  <Dialog open={isCultureModalOpen} onOpenChange={setIsCultureModalOpen}>
                     <DialogTrigger asChild>
                       <Button 
                         variant="outline" 
                         size="sm"
                         className="text-primary border-primary hover:bg-primary/10"
-                        data-testid="button-select-tickets"
+                        data-testid="button-select-culture"
                       >
                         {config.ticketExperiences.length > 0 ? "Edit" : "Select"}
                       </Button>
@@ -522,11 +599,11 @@ export function TripPlanner() {
                       <DialogHeader>
                         <DialogTitle>Select Cultural Experiences</DialogTitle>
                         <DialogDescription>
-                          Choose the experiences you'd like to book. Prices shown are per person, 20% handling fee applies.
+                          Traditional Japanese arts and cultural activities. Prices shown are per person, 20% handling fee applies.
                         </DialogDescription>
                       </DialogHeader>
                       <div className="grid gap-3 mt-4">
-                        {ticketOptions.map((option) => (
+                        {culturalExperiences.map((option) => (
                           <div 
                             key={option.id}
                             className={cn(
@@ -535,8 +612,8 @@ export function TripPlanner() {
                                 ? "bg-primary/10 border-primary" 
                                 : "border-border hover:bg-muted/50"
                             )}
-                            onClick={() => toggleTicketExperience(option.id)}
-                            data-testid={`ticket-option-${option.id}`}
+                            onClick={() => toggleCultureExperience(option.id)}
+                            data-testid={`culture-option-${option.id}`}
                           >
                             <div className="flex-1">
                               <div className="font-bold text-foreground">{option.name}</div>
@@ -556,10 +633,82 @@ export function TripPlanner() {
                         <div className="mt-4 p-4 bg-muted rounded-lg">
                           <div className="flex justify-between items-center">
                             <span className="font-medium">Total (before handling fee)</span>
-                            <span className="text-lg font-bold text-[#34C759]">${calculateTicketTotal()}~</span>
+                            <span className="text-lg font-bold text-[#34C759]">${calculateCultureTotal()}~</span>
                           </div>
                           <div className="text-xs text-muted-foreground mt-1">
-                            + 20% handling fee = ${Math.round(calculateTicketTotal() * 1.2)}~ per person
+                            + 20% handling fee = ${Math.round(calculateCultureTotal() * 1.2)}~ per person
+                          </div>
+                        </div>
+                      )}
+                    </DialogContent>
+                  </Dialog>
+                </div>
+              </div>
+
+              {/* Ticket Booking */}
+              <div className="p-4 border-b border-border">
+                <div className="flex items-center justify-between">
+                  <div className="flex-1">
+                    <div className="font-medium text-foreground text-sm">Ticket Booking</div>
+                    <div className="text-xs text-muted-foreground mt-0.5">
+                      {(config.ticketBookings || []).length > 0 
+                        ? `${config.ticketBookings.length} selected - $${calculateTicketBookingTotal()}~/person + 20% fee`
+                        : "Sumo, baseball, theme parks & more"}
+                    </div>
+                  </div>
+                  <Dialog open={isTicketBookingModalOpen} onOpenChange={setIsTicketBookingModalOpen}>
+                    <DialogTrigger asChild>
+                      <Button 
+                        variant="outline" 
+                        size="sm"
+                        className="text-primary border-primary hover:bg-primary/10"
+                        data-testid="button-select-tickets"
+                      >
+                        {(config.ticketBookings || []).length > 0 ? "Edit" : "Select"}
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+                      <DialogHeader>
+                        <DialogTitle>Select Ticket Bookings</DialogTitle>
+                        <DialogDescription>
+                          Events, shows, and theme parks. Prices shown are per person, 20% handling fee applies.
+                        </DialogDescription>
+                      </DialogHeader>
+                      <div className="grid gap-3 mt-4">
+                        {ticketBookingOptions.map((option) => (
+                          <div 
+                            key={option.id}
+                            className={cn(
+                              "flex items-center gap-4 p-3 rounded-lg cursor-pointer border transition-all",
+                              (config.ticketBookings || []).includes(option.id) 
+                                ? "bg-primary/10 border-primary" 
+                                : "border-border hover:bg-muted/50"
+                            )}
+                            onClick={() => toggleTicketBooking(option.id)}
+                            data-testid={`ticket-option-${option.id}`}
+                          >
+                            <div className="flex-1">
+                              <div className="font-bold text-foreground">{option.name}</div>
+                              <div className="text-xs text-muted-foreground">{option.desc}</div>
+                            </div>
+                            <div className="text-right flex-shrink-0">
+                              <div className="text-sm text-[#34C759] font-bold">${option.price}~</div>
+                              <div className="text-xs text-muted-foreground">per person</div>
+                            </div>
+                            {(config.ticketBookings || []).includes(option.id) && (
+                              <Check className="text-primary w-5 h-5 flex-shrink-0" />
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                      {(config.ticketBookings || []).length > 0 && (
+                        <div className="mt-4 p-4 bg-muted rounded-lg">
+                          <div className="flex justify-between items-center">
+                            <span className="font-medium">Total (before handling fee)</span>
+                            <span className="text-lg font-bold text-[#34C759]">${calculateTicketBookingTotal()}~</span>
+                          </div>
+                          <div className="text-xs text-muted-foreground mt-1">
+                            + 20% handling fee = ${Math.round(calculateTicketBookingTotal() * 1.2)}~ per person
                           </div>
                         </div>
                       )}
@@ -618,15 +767,9 @@ export function TripPlanner() {
                 )}
 
                 {/* Handling Fee Services */}
-                {(config.hasRestaurants || config.ticketExperiences.length > 0 || config.hasVip || config.hasCulture) && (
+                {(config.hasRestaurants || config.ticketExperiences.length > 0 || (config.ticketBookings || []).length > 0 || config.hasVip || config.hasCulture) && (
                   <div className="pt-4 border-t border-white/20 text-sm space-y-2">
                     <span className="text-xs opacity-60 block mb-2">Additional Services (20% handling fee)</span>
-                    {config.hasCulture && config.cultureExperiences.length > 0 && (
-                      <div className="flex justify-between">
-                        <span className="opacity-80">Cultural Experiences ({config.cultureExperiences.length})</span>
-                        <span>Quote</span>
-                      </div>
-                    )}
                     {config.hasRestaurants && (
                       <div className="flex justify-between">
                         <span className="opacity-80">Restaurant Reservations</span>
@@ -636,7 +779,13 @@ export function TripPlanner() {
                     {config.ticketExperiences.length > 0 && (
                       <div className="flex justify-between">
                         <span className="opacity-80">Cultural Experiences ({config.ticketExperiences.length} x {config.numberOfPeople})</span>
-                        <span>${Math.round(calculateTicketTotal() * 1.2 * config.numberOfPeople)}~</span>
+                        <span>${Math.round(calculateCultureTotal() * 1.2 * config.numberOfPeople)}~</span>
+                      </div>
+                    )}
+                    {(config.ticketBookings || []).length > 0 && (
+                      <div className="flex justify-between">
+                        <span className="opacity-80">Ticket Booking ({config.ticketBookings.length} x {config.numberOfPeople})</span>
+                        <span>${Math.round(calculateTicketBookingTotal() * 1.2 * config.numberOfPeople)}~</span>
                       </div>
                     )}
                     {config.hasVip && (
