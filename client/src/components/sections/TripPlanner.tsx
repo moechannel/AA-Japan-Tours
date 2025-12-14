@@ -1025,7 +1025,7 @@ export function TripPlanner() {
                       className={cn(
                         "w-full rounded-full",
                         hasHandlingFeeOnly ? "bg-card text-[#34C759] hover:bg-card/90 border-white" : 
-                        calculateTotal() > 0 ? "bg-transparent border-2 border-white/50 hover:bg-card/10" : ""
+                        calculateTotal() > 0 ? "bg-transparent border-2 border-white/50 hover:bg-card/10 text-white" : ""
                       )}
                       onClick={scrollToContact}
                       data-testid="button-get-quote"
