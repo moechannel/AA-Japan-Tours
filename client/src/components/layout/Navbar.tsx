@@ -88,7 +88,7 @@ export function Navbar() {
             )}
             asChild
           >
-            <a href="#contact">Plan My Trip</a>
+            <a href="#planner">Plan My Trip</a>
           </Button>
         </div>
 
@@ -141,7 +141,7 @@ export function Navbar() {
             X (Twitter)
           </a>
           <Button className="w-full mt-2" asChild onClick={() => setIsMobileMenuOpen(false)}>
-            <a href="#contact">Plan My Trip</a>
+            <a href="#planner">Plan My Trip</a>
           </Button>
         </div>
       )}
