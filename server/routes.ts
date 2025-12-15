@@ -15,7 +15,23 @@ export async function registerRoutes(
   // Create trip inquiry
   app.post("/api/trip-inquiries", async (req, res) => {
     try {
-      const validationResult = insertTripInquirySchema.safeParse(req.body);
+      const { recaptchaToken, ...bodyData } = req.body;
+      
+      // Verify reCAPTCHA token if provided
+      if (recaptchaToken && process.env.RECAPTCHA_SECRET_KEY) {
+        const verifyUrl = 'https://www.google.com/recaptcha/api/siteverify';
+        const verifyResponse = await fetch(verifyUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: `secret=${process.env.RECAPTCHA_SECRET_KEY}&response=${recaptchaToken}`
+        });
+        const verifyData = await verifyResponse.json() as { success: boolean; score?: number };
+        if (!verifyData.success || (verifyData.score !== undefined && verifyData.score < 0.5)) {
+          return res.status(400).json({ message: "Security verification failed. Please try again." });
+        }
+      }
+      
+      const validationResult = insertTripInquirySchema.safeParse(bodyData);
       
       if (!validationResult.success) {
         const error = fromZodError(validationResult.error);

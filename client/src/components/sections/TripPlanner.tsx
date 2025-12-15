@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { ChevronRight, Check, Minus, Plus, CreditCard, Loader2, CalendarIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { useTripConfig } from "@/contexts/TripContext";
 import { useMutation } from "@tanstack/react-query";
+import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
 import vanImage from "@assets/generated_images/luxury_black_van_at_ryokan.png";
 import luxuryVanImage from "@assets/generated_images/luxury_black_van_japan.png";
@@ -212,6 +213,7 @@ const ticketBookingOptions = [
 
 export function TripPlanner() {
   const { config, updateConfig } = useTripConfig();
+  const { executeRecaptcha } = useGoogleReCaptcha();
   const [isVehicleModalOpen, setIsVehicleModalOpen] = useState(false);
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
   const [isDestinationsModalOpen, setIsDestinationsModalOpen] = useState(false);
@@ -262,6 +264,13 @@ export function TripPlanner() {
   const handlePayDeposit = async () => {
     if (!paymentForm.name || !paymentForm.email || !paymentForm.dates) return;
     
+    if (!executeRecaptcha) {
+      alert('Security check not ready. Please try again.');
+      return;
+    }
+    
+    const recaptchaToken = await executeRecaptcha('payment');
+    
     const total = calculateTotal();
     const deposit = Math.round(total * 0.2);
     
@@ -282,7 +291,8 @@ export function TripPlanner() {
       cultureExperiences: config.cultureExperiences,
       estimatedTotal: total,
       depositAmount: deposit,
-      numberOfPeople: config.numberOfPeople
+      numberOfPeople: config.numberOfPeople,
+      recaptchaToken: recaptchaToken
     };
 
     const inquiry = await createInquiryMutation.mutateAsync(inquiryData);
