@@ -14,7 +14,6 @@ import { useMutation } from "@tanstack/react-query";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
 import vanImage from "@assets/generated_images/luxury_black_van_at_ryokan.png";
-import luxuryVanImage from "@assets/generated_images/luxury_black_van_japan.png";
 import busImage from "@assets/generated_images/modern_tour_bus_japan.png";
 
 const locations = ["Tokyo", "Osaka", "Kyoto", "Fuji", "Fukuoka"];
@@ -50,19 +49,11 @@ const destinationsByCity: Record<string, string[]> = {
 
 const vehicles = [
   {
-    id: "sedan",
-    name: "Sedan",
-    capacity: "1-3 People",
-    price: 450,
-    desc: "Perfect for couples or solo travelers.",
-    image: luxuryVanImage
-  },
-  {
     id: "luxury-van",
     name: "Luxury Van",
-    capacity: "4-8 People",
+    capacity: "1-8 People",
     price: 550,
-    desc: "Spacious comfort for families and small groups.",
+    desc: "Spacious comfort for couples, families, and small groups.",
     image: vanImage
   },
   {
@@ -76,7 +67,7 @@ const vehicles = [
   {
     id: "large-bus",
     name: "Large Bus",
-    capacity: "20-45 People",
+    capacity: "19-45 People",
     price: 2000,
     desc: "Complete solution for large tour groups.",
     image: busImage
@@ -575,8 +566,7 @@ export function TripPlanner() {
                     onClick={() => {
                       const newCount = Math.max(1, config.numberOfPeople - 1);
                       let newVehicle = config.vehicleType;
-                      if (newCount <= 3) newVehicle = "sedan";
-                      else if (newCount <= 8) newVehicle = "luxury-van";
+                      if (newCount <= 8) newVehicle = "luxury-van";
                       else if (newCount <= 18) newVehicle = "mini-bus";
                       else newVehicle = "large-bus";
                       updateConfig({ numberOfPeople: newCount, vehicleType: newVehicle });
@@ -593,8 +583,7 @@ export function TripPlanner() {
                     onClick={() => {
                       const newCount = Math.min(45, config.numberOfPeople + 1);
                       let newVehicle = config.vehicleType;
-                      if (newCount <= 3) newVehicle = "sedan";
-                      else if (newCount <= 8) newVehicle = "luxury-van";
+                      if (newCount <= 8) newVehicle = "luxury-van";
                       else if (newCount <= 18) newVehicle = "mini-bus";
                       else newVehicle = "large-bus";
                       updateConfig({ numberOfPeople: newCount, vehicleType: newVehicle });

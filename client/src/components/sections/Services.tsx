@@ -7,7 +7,7 @@ const services = [
   {
     icon: Car,
     title: "Private Vehicles",
-    description: "From sedans for couples to large buses for groups, we provide safe, licensed, door-to-door transport tailored to your group size.",
+    description: "From luxury vans for families to large buses for groups, we provide safe, licensed, door-to-door transport tailored to your group size.",
   },
   {
     icon: UserCheck,
@@ -27,10 +27,9 @@ const services = [
 ];
 
 const vehicles = [
-  { name: "Sedan", capacity: "1–3 People", desc: "Perfect for couples or solo travelers." },
-  { name: "Luxury Van", capacity: "4–8 People", desc: "Spacious comfort for families and small groups." },
+  { name: "Luxury Van", capacity: "1–8 People", desc: "Spacious comfort for couples, families, and small groups." },
   { name: "Mini Bus", capacity: "9–18 People", desc: "Ideal for extended families or corporate teams." },
-  { name: "Large Bus", capacity: "20–45 People", desc: "Complete solution for large tour groups." },
+  { name: "Large Bus", capacity: "19–45 People", desc: "Complete solution for large tour groups." },
 ];
 
 export function Services() {
