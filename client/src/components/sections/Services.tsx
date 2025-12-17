@@ -1,7 +1,7 @@
 import { Car, Map, UserCheck, ShieldCheck, Calendar, Clock } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import guideImage from "@assets/generated_images/tour_guide_with_tourists_in_kyoto.png";
-import vanImage from "@assets/generated_images/luxury_black_van_at_ryokan.png";
+import vanImage from "@assets/スクリーンショット_2025-12-17_141945_1765948887864.png";
 
 const services = [
   {

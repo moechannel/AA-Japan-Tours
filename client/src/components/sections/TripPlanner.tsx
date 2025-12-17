@@ -13,7 +13,7 @@ import { useTripConfig } from "@/contexts/TripContext";
 import { useMutation } from "@tanstack/react-query";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
-import vanImage from "@assets/generated_images/luxury_black_van_at_ryokan.png";
+import vanImage from "@assets/スクリーンショット_2025-12-17_141945_1765948887864.png";
 import busImage from "@assets/generated_images/modern_tour_bus_japan.png";
 
 const locations = ["Tokyo", "Osaka", "Kyoto", "Fuji", "Fukuoka"];
