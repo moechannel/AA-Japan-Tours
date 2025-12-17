@@ -13,7 +13,7 @@ interface Message {
 export function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    { role: "assistant", content: "Hello! I'm your Japan travel assistant. How can I help you plan your trip today?" }
+    { role: "assistant", content: "Welcome to AA Japan Tours. I am here to assist you with your luxury travel plans in Japan. How may I help you today?" }
   ]);
   const [input, setInput] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
