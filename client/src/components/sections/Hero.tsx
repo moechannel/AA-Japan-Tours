@@ -1,7 +1,69 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Star } from "lucide-react";
+import { useState, useEffect } from "react";
 import heroImage from "@assets/generated_images/tokyo_sunset_with_mt_fuji.png";
+
+function CountdownTimer() {
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  
+  useEffect(() => {
+    const launchDate = new Date("2026-01-01T00:00:00+09:00").getTime();
+    
+    const updateCountdown = () => {
+      const now = Date.now();
+      const difference = launchDate - now;
+      
+      if (difference > 0) {
+        setTimeLeft({
+          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+          hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+          minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
+          seconds: Math.floor((difference % (1000 * 60)) / 1000)
+        });
+      }
+    };
+    
+    updateCountdown();
+    const interval = setInterval(updateCountdown, 1000);
+    return () => clearInterval(interval);
+  }, []);
+  
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: -20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.05 }}
+      className="mb-6"
+    >
+      <div className="inline-block bg-primary/90 backdrop-blur-sm rounded-2xl px-6 py-4 shadow-xl border border-white/10">
+        <div className="text-white/80 text-sm font-medium mb-2 tracking-wide">Official Launch</div>
+        <div className="flex items-center gap-3 md:gap-4">
+          <div className="text-center">
+            <div className="text-3xl md:text-4xl font-bold text-white" data-testid="countdown-days">{String(timeLeft.days).padStart(2, '0')}</div>
+            <div className="text-xs text-white/70 uppercase tracking-wider">Days</div>
+          </div>
+          <span className="text-2xl text-white/50">:</span>
+          <div className="text-center">
+            <div className="text-3xl md:text-4xl font-bold text-white" data-testid="countdown-hours">{String(timeLeft.hours).padStart(2, '0')}</div>
+            <div className="text-xs text-white/70 uppercase tracking-wider">Hours</div>
+          </div>
+          <span className="text-2xl text-white/50">:</span>
+          <div className="text-center">
+            <div className="text-3xl md:text-4xl font-bold text-white" data-testid="countdown-minutes">{String(timeLeft.minutes).padStart(2, '0')}</div>
+            <div className="text-xs text-white/70 uppercase tracking-wider">Min</div>
+          </div>
+          <span className="text-2xl text-white/50">:</span>
+          <div className="text-center">
+            <div className="text-3xl md:text-4xl font-bold text-white" data-testid="countdown-seconds">{String(timeLeft.seconds).padStart(2, '0')}</div>
+            <div className="text-xs text-white/70 uppercase tracking-wider">Sec</div>
+          </div>
+        </div>
+        <div className="text-white/60 text-xs mt-2 text-center">January 1, 2026 • Japan Time</div>
+      </div>
+    </motion.div>
+  );
+}
 
 export function Hero() {
   return (
@@ -22,6 +84,9 @@ export function Hero() {
 
       {/* Content */}
       <div className="relative z-20 container px-4 md:px-6 text-center text-white max-w-4xl mx-auto">
+        {/* Countdown Timer */}
+        <CountdownTimer />
+        
         {/* Viator-style Badge */}
         <motion.a
           href="https://www.viator.com/tours/Roppongi/Private-Custom-Tokyo-Tour-in-a-Luxury-Vehicle/d51051-43605P1"
