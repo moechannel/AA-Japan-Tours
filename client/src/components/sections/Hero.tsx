@@ -83,7 +83,7 @@ export function Hero() {
       </div>
 
       {/* Content */}
-      <div className="relative z-20 container px-4 md:px-6 text-center text-white max-w-4xl mx-auto pt-24 md:pt-28">
+      <div className="relative z-20 container px-4 md:px-6 text-center text-white max-w-4xl mx-auto pt-20 md:pt-24">
         {/* Countdown Timer */}
         <CountdownTimer />
         
@@ -120,7 +120,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
-          className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold leading-tight md:leading-tight mb-6"
+          className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold leading-tight md:leading-tight mb-4"
         >
           Your Journey, <br/>
           <span className="italic font-light text-white/90">Curated by Experts.</span>
@@ -130,7 +130,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
-          className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto mb-10 leading-relaxed"
+          className="text-base md:text-lg text-white/80 max-w-2xl mx-auto mb-6 leading-relaxed"
         >
           Experience Japan with the convenience of a private driver and the expertise of a local guide. Fully customizable itineraries for families, groups, and VIPs.
         </motion.p>
