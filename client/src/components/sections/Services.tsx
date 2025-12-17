@@ -1,9 +1,16 @@
+import { useEffect, useRef, useState } from "react";
 import { Car, Map, UserCheck, ShieldCheck, Calendar, Clock } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import guideImage from "@assets/generated_images/tour_guide_with_tourists_in_kyoto.png";
 import vanImage1 from "@assets/generated_images/black_mercedes_v-class_at_ryokan.png";
 import vanImage2 from "@assets/generated_images/mercedes_v-class_tokyo_night_drive.png";
 import vanImage3 from "@assets/generated_images/mercedes_v-class_luxury_interior.png";
+
+const vanImages = [
+  { src: vanImage1, alt: "Mercedes V-Class at Japanese Ryokan" },
+  { src: vanImage2, alt: "Mercedes V-Class Tokyo Night" },
+  { src: vanImage3, alt: "Mercedes V-Class Interior" },
+];
 
 const services = [
   {
@@ -35,6 +42,26 @@ const vehicles = [
 ];
 
 export function Services() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % vanImages.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      const slideWidth = scrollRef.current.scrollWidth / vanImages.length;
+      scrollRef.current.scrollTo({
+        left: slideWidth * currentSlide,
+        behavior: 'smooth'
+      });
+    }
+  }, [currentSlide]);
+
   return (
     <section id="services" className="py-24 bg-background">
       <div className="container px-4 md:px-6 mx-auto">
@@ -69,25 +96,27 @@ export function Services() {
         {/* Feature: Vehicles */}
         <div id="vehicles" className="grid md:grid-cols-2 gap-12 items-center mb-32">
           <div className="order-2 md:order-1">
-            <div className="flex gap-4 overflow-x-scroll pb-4 snap-x snap-mandatory touch-pan-x" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', WebkitOverflowScrolling: 'touch' }}>
-              <div className="flex-shrink-0 w-[85%] md:w-[80%] snap-center">
-                <div className="relative rounded-3xl overflow-hidden shadow-2xl">
-                  <img src={vanImage1} alt="Mercedes V-Class at Japanese Ryokan" className="w-full h-auto object-cover aspect-[4/3]" />
+            <div 
+              ref={scrollRef}
+              className="flex gap-4 overflow-x-scroll pb-4 snap-x snap-mandatory touch-pan-x" 
+              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', WebkitOverflowScrolling: 'touch' }}
+            >
+              {vanImages.map((img, index) => (
+                <div key={index} className="flex-shrink-0 w-[85%] md:w-[80%] snap-center">
+                  <div className="relative rounded-3xl overflow-hidden shadow-2xl">
+                    <img src={img.src} alt={img.alt} className="w-full h-auto object-cover aspect-[4/3]" />
+                  </div>
                 </div>
-              </div>
-              <div className="flex-shrink-0 w-[85%] md:w-[80%] snap-center">
-                <div className="relative rounded-3xl overflow-hidden shadow-2xl">
-                  <img src={vanImage2} alt="Mercedes V-Class Tokyo Night" className="w-full h-auto object-cover aspect-[4/3]" />
-                </div>
-              </div>
-              <div className="flex-shrink-0 w-[85%] md:w-[80%] snap-center">
-                <div className="relative rounded-3xl overflow-hidden shadow-2xl">
-                  <img src={vanImage3} alt="Mercedes V-Class Interior" className="w-full h-auto object-cover aspect-[4/3]" />
-                </div>
-              </div>
+              ))}
             </div>
             <div className="flex justify-center gap-2 mt-3">
-              <span className="text-xs text-muted-foreground">← Swipe to see more →</span>
+              {vanImages.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentSlide(index)}
+                  className={`w-2 h-2 rounded-full transition-all ${currentSlide === index ? 'bg-primary w-6' : 'bg-primary/30'}`}
+                />
+              ))}
             </div>
           </div>
           <div className="order-1 md:order-2 space-y-8">
