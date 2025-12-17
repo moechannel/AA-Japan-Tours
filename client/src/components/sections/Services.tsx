@@ -1,7 +1,9 @@
 import { Car, Map, UserCheck, ShieldCheck, Calendar, Clock } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import guideImage from "@assets/generated_images/tour_guide_with_tourists_in_kyoto.png";
-import vanImage from "@assets/スクリーンショット_2025-12-17_141945_1765948887864.png";
+import vanImage1 from "@assets/generated_images/black_mercedes_v-class_at_ryokan.png";
+import vanImage2 from "@assets/generated_images/mercedes_v-class_tokyo_night_drive.png";
+import vanImage3 from "@assets/generated_images/mercedes_v-class_luxury_interior.png";
 
 const services = [
   {
@@ -67,8 +69,16 @@ export function Services() {
         {/* Feature: Vehicles */}
         <div id="vehicles" className="grid md:grid-cols-2 gap-12 items-center mb-32">
           <div className="order-2 md:order-1">
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl">
-              <img src={vanImage} alt="Luxury Van" className="w-full h-auto object-cover aspect-[4/3]" />
+            <div className="grid grid-cols-2 gap-4">
+              <div className="col-span-2 relative rounded-3xl overflow-hidden shadow-2xl">
+                <img src={vanImage1} alt="Mercedes V-Class at Japanese Ryokan" className="w-full h-auto object-cover aspect-[4/3]" />
+              </div>
+              <div className="relative rounded-2xl overflow-hidden shadow-xl">
+                <img src={vanImage2} alt="Mercedes V-Class Tokyo Night" className="w-full h-auto object-cover aspect-[4/3]" />
+              </div>
+              <div className="relative rounded-2xl overflow-hidden shadow-xl">
+                <img src={vanImage3} alt="Mercedes V-Class Interior" className="w-full h-auto object-cover aspect-[4/3]" />
+              </div>
             </div>
           </div>
           <div className="order-1 md:order-2 space-y-8">
