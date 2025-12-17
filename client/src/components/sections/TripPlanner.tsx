@@ -96,10 +96,10 @@ const culturalExperiences = [
     desc: "Master Japanese brush writing and create artwork to take home."
   },
   {
-    id: "sushi-class",
-    name: "Sushi Making Class",
+    id: "ramen-class",
+    name: "Ramen Making Class",
     price: 85,
-    desc: "Learn to prepare sushi from professional chefs and enjoy your creations."
+    desc: "Learn to make authentic ramen from professional chefs and enjoy your creations."
   },
   {
     id: "sake-tasting",
