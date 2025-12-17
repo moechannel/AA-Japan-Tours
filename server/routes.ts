@@ -6,6 +6,7 @@ import { fromZodError } from "zod-validation-error";
 import { stripeService } from "./stripeService";
 import { getStripePublishableKey } from "./stripeClient";
 import { sendQuoteRequestEmail } from "./gmail";
+import OpenAI from "openai";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -276,6 +277,50 @@ export async function registerRoutes(
       res.json({ message: "Blog posts seeded successfully", count: blogPosts.length });
     } catch (error: any) {
       res.status(500).json({ message: error.message || "Failed to seed blogs" });
+    }
+  });
+
+  // Chat API endpoint
+  app.post("/api/chat", async (req, res) => {
+    try {
+      const { messages } = req.body;
+      
+      if (!messages || !Array.isArray(messages)) {
+        return res.status(400).json({ message: "Messages array is required" });
+      }
+
+      const openai = new OpenAI({
+        apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
+        baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
+      });
+
+      const systemMessage = {
+        role: "system" as const,
+        content: `You are a helpful travel assistant for AA Japan Tours, a Tokyo-based private driver service and custom travel planning company for English-speaking travelers visiting Japan.
+
+Key information about our services:
+- We provide private vehicles: Luxury Vans (1-8 people), Mini Buses (9-18 people), and Large Buses (19-45 people)
+- English-speaking tour guides available
+- We serve Tokyo, Osaka, Kyoto, Mt. Fuji area, and Fukuoka
+- We handle everything: vehicle scheduling, guide reservations, tickets, and restaurant bookings
+- Cultural experiences available: tea ceremony, calligraphy, kimono rental, sushi making, sake tasting, onsen, and more
+- Ticket booking for attractions like Disneyland, Universal Studios, TeamLab, sumo wrestling, etc.
+
+Be friendly, helpful, and knowledgeable about Japan travel. Keep responses concise but informative. If users want to book, direct them to use the trip planner on the website or contact us at rsv@air-atokyo.com.`
+      };
+
+      const response = await openai.chat.completions.create({
+        model: "gpt-4o-mini",
+        messages: [systemMessage, ...messages],
+        max_tokens: 500,
+      });
+
+      const reply = response.choices[0]?.message?.content || "I apologize, I couldn't generate a response. Please try again.";
+      
+      res.json({ reply });
+    } catch (error: any) {
+      console.error("Chat error:", error);
+      res.status(500).json({ message: error.message || "Failed to process chat request" });
     }
   });
 
