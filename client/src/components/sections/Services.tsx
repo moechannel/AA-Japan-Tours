@@ -69,7 +69,7 @@ export function Services() {
         {/* Feature: Vehicles */}
         <div id="vehicles" className="grid md:grid-cols-2 gap-12 items-center mb-32">
           <div className="order-2 md:order-1">
-            <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+            <div className="flex gap-4 overflow-x-scroll pb-4 snap-x snap-mandatory touch-pan-x" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', WebkitOverflowScrolling: 'touch' }}>
               <div className="flex-shrink-0 w-[85%] md:w-[80%] snap-center">
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl">
                   <img src={vanImage1} alt="Mercedes V-Class at Japanese Ryokan" className="w-full h-auto object-cover aspect-[4/3]" />
