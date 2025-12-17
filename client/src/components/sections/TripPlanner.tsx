@@ -79,9 +79,9 @@ const GUIDE_PRICE = 600;
 const culturalExperiences = [
   {
     id: "tea-ceremony",
-    name: "Tea Ceremony (Sado)",
-    price: 50,
-    desc: "Learn matcha preparation in a traditional tatami room with a tea master."
+    name: "Tea Ceremony and Kimono Experience",
+    price: 55,
+    desc: "Enjoy tea ceremony in kimono - includes professional dressing and matcha preparation with a tea master."
   },
   {
     id: "japanese-garden",
