@@ -86,7 +86,7 @@ const culturalExperiences = [
   {
     id: "japanese-garden",
     name: "Japanese Garden Tour",
-    price: 40,
+    price: 10,
     desc: "Explore serene traditional gardens with a knowledgeable guide."
   },
   {
