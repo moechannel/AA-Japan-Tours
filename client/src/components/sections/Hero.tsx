@@ -83,7 +83,7 @@ export function Hero() {
       </div>
 
       {/* Content */}
-      <div className="relative z-20 container px-4 md:px-6 text-center text-white max-w-4xl mx-auto">
+      <div className="relative z-20 container px-4 md:px-6 text-center text-white max-w-4xl mx-auto pt-16 md:pt-20">
         {/* Countdown Timer */}
         <CountdownTimer />
         
