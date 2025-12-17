@@ -425,22 +425,33 @@ export function TripPlanner() {
                     <DialogTitle>Select Location</DialogTitle>
                   </DialogHeader>
                   <div className="grid gap-2 mt-4">
-                    {locations.map((loc) => (
-                      <div 
-                        key={loc}
-                        className={cn(
-                          "flex items-center justify-between p-4 rounded-lg cursor-pointer border transition-all",
-                          config.location === loc ? "bg-primary/10 border-primary" : "border-border hover:bg-muted/50"
-                        )}
-                        onClick={() => {
-                          updateConfig({ location: loc, selectedDestinations: [], tourGuideRecommendation: false });
-                          setIsLocationModalOpen(false);
-                        }}
-                      >
-                        <span className="font-medium">{loc}</span>
-                        {config.location === loc && <Check className="text-primary w-5 h-5" />}
-                      </div>
-                    ))}
+                    {locations.map((loc) => {
+                      const isComingSoon = loc === "Fukuoka";
+                      return (
+                        <div 
+                          key={loc}
+                          className={cn(
+                            "flex items-center justify-between p-4 rounded-lg border transition-all",
+                            isComingSoon 
+                              ? "opacity-50 cursor-not-allowed border-border" 
+                              : "cursor-pointer",
+                            !isComingSoon && config.location === loc ? "bg-primary/10 border-primary" : !isComingSoon ? "border-border hover:bg-muted/50" : ""
+                          )}
+                          onClick={() => {
+                            if (!isComingSoon) {
+                              updateConfig({ location: loc, selectedDestinations: [], tourGuideRecommendation: false });
+                              setIsLocationModalOpen(false);
+                            }
+                          }}
+                        >
+                          <span className="font-medium">
+                            {loc}
+                            {isComingSoon && <span className="text-muted-foreground text-sm ml-2">(Coming Soon)</span>}
+                          </span>
+                          {!isComingSoon && config.location === loc && <Check className="text-primary w-5 h-5" />}
+                        </div>
+                      );
+                    })}
                   </div>
                 </DialogContent>
               </Dialog>
