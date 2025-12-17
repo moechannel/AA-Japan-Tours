@@ -36,30 +36,30 @@ function CountdownTimer() {
       transition={{ delay: 0.05 }}
       className="mb-4"
     >
-      <div className="inline-block bg-primary/90 backdrop-blur-sm rounded-xl px-4 py-3 shadow-xl border border-white/10">
-        <div className="text-white/80 text-xs font-medium mb-1 tracking-wide">Official Launch</div>
-        <div className="flex items-center gap-2 md:gap-3">
+      <div className="inline-block bg-primary/90 backdrop-blur-sm rounded-lg px-3 py-2 shadow-xl border border-white/10">
+        <div className="text-white/80 text-[10px] font-medium mb-1 tracking-wide">Official Launch</div>
+        <div className="flex items-center gap-1.5 md:gap-2">
           <div className="text-center">
-            <div className="text-2xl md:text-3xl font-bold text-white" data-testid="countdown-days">{String(timeLeft.days).padStart(2, '0')}</div>
-            <div className="text-[10px] text-white/70 uppercase tracking-wider">Days</div>
+            <div className="text-lg md:text-xl font-bold text-white" data-testid="countdown-days">{String(timeLeft.days).padStart(2, '0')}</div>
+            <div className="text-[8px] text-white/70 uppercase tracking-wider">Days</div>
           </div>
-          <span className="text-xl text-white/50">:</span>
+          <span className="text-sm text-white/50">:</span>
           <div className="text-center">
-            <div className="text-2xl md:text-3xl font-bold text-white" data-testid="countdown-hours">{String(timeLeft.hours).padStart(2, '0')}</div>
-            <div className="text-[10px] text-white/70 uppercase tracking-wider">Hours</div>
+            <div className="text-lg md:text-xl font-bold text-white" data-testid="countdown-hours">{String(timeLeft.hours).padStart(2, '0')}</div>
+            <div className="text-[8px] text-white/70 uppercase tracking-wider">Hours</div>
           </div>
-          <span className="text-xl text-white/50">:</span>
+          <span className="text-sm text-white/50">:</span>
           <div className="text-center">
-            <div className="text-2xl md:text-3xl font-bold text-white" data-testid="countdown-minutes">{String(timeLeft.minutes).padStart(2, '0')}</div>
-            <div className="text-[10px] text-white/70 uppercase tracking-wider">Min</div>
+            <div className="text-lg md:text-xl font-bold text-white" data-testid="countdown-minutes">{String(timeLeft.minutes).padStart(2, '0')}</div>
+            <div className="text-[8px] text-white/70 uppercase tracking-wider">Min</div>
           </div>
-          <span className="text-xl text-white/50">:</span>
+          <span className="text-sm text-white/50">:</span>
           <div className="text-center">
-            <div className="text-2xl md:text-3xl font-bold text-white" data-testid="countdown-seconds">{String(timeLeft.seconds).padStart(2, '0')}</div>
-            <div className="text-[10px] text-white/70 uppercase tracking-wider">Sec</div>
+            <div className="text-lg md:text-xl font-bold text-white" data-testid="countdown-seconds">{String(timeLeft.seconds).padStart(2, '0')}</div>
+            <div className="text-[8px] text-white/70 uppercase tracking-wider">Sec</div>
           </div>
         </div>
-        <div className="text-white/60 text-[10px] mt-1 text-center">January 1, 2026 • Japan Time</div>
+        <div className="text-white/60 text-[8px] mt-1 text-center">January 1, 2026 • Japan Time</div>
       </div>
     </motion.div>
   );
