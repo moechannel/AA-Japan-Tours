@@ -52,7 +52,7 @@ const vehicles = [
     id: "luxury-van",
     name: "Luxury Van",
     capacity: "1-8 People",
-    price: 550,
+    price: 600,
     desc: "Spacious comfort for couples, families, and small groups.",
     image: vanImage
   },
