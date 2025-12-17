@@ -669,19 +669,6 @@ export function TripPlanner() {
                 } 
               />
 
-              {/* Restaurant Reservations */}
-              <SettingRow 
-                label="Restaurant Reservations" 
-                subtext="20% handling fee"
-                control={
-                  <Switch 
-                    checked={config.hasRestaurants} 
-                    onCheckedChange={(checked) => updateConfig({ hasRestaurants: checked })} 
-                    className="data-[state=checked]:bg-[#34C759]"
-                  />
-                } 
-              />
-
               {/* Cultural Experiences */}
               <div className="p-4 border-b border-border">
                 <div className="flex items-center justify-between">
@@ -826,17 +813,16 @@ export function TripPlanner() {
                 </div>
               </div>
 
-              {/* Special Access / VIP */}
+              {/* Restaurant Reservations - Coming Soon */}
+              <SettingRow 
+                label="Restaurant Reservations" 
+                subtext="Coming Soon"
+              />
+
+              {/* Special Access / VIP - Coming Soon */}
               <SettingRow 
                 label="Special Access / VIP" 
-                subtext="20% handling fee"
-                control={
-                  <Switch 
-                    checked={config.hasVip} 
-                    onCheckedChange={(checked) => updateConfig({ hasVip: checked })} 
-                    className="data-[state=checked]:bg-[#34C759]"
-                  />
-                } 
+                subtext="Coming Soon"
               />
             </div>
           </div>
