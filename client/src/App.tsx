@@ -6,6 +6,7 @@ import { GoogleReCaptchaProvider } from "react-google-recaptcha-v3";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { TripProvider } from "@/contexts/TripContext";
+import { Chatbot } from "@/components/Chatbot";
 import Home from "@/pages/home";
 import DestinationsPage from "@/pages/destinations";
 import DestinationDetailPage from "@/pages/destination-detail";
@@ -43,6 +44,7 @@ function App() {
             <TripProvider>
               <Toaster />
               <Router />
+              <Chatbot />
             </TripProvider>
           </TooltipProvider>
         </GoogleReCaptchaProvider>

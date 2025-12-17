@@ -280,14 +280,52 @@ export async function registerRoutes(
     }
   });
 
+  // Simple in-memory rate limiting for chat
+  const chatRateLimits = new Map<string, { count: number; resetTime: number }>();
+  const CHAT_RATE_LIMIT = 10; // messages per minute
+  const CHAT_RATE_WINDOW = 60000; // 1 minute
+
   // Chat API endpoint
   app.post("/api/chat", async (req, res) => {
     try {
+      // Rate limiting by IP
+      const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+      const now = Date.now();
+      const rateData = chatRateLimits.get(clientIp);
+      
+      if (rateData) {
+        if (now > rateData.resetTime) {
+          chatRateLimits.set(clientIp, { count: 1, resetTime: now + CHAT_RATE_WINDOW });
+        } else if (rateData.count >= CHAT_RATE_LIMIT) {
+          return res.status(429).json({ message: "Too many messages. Please wait a moment before sending more." });
+        } else {
+          rateData.count++;
+        }
+      } else {
+        chatRateLimits.set(clientIp, { count: 1, resetTime: now + CHAT_RATE_WINDOW });
+      }
+
       const { messages } = req.body;
       
       if (!messages || !Array.isArray(messages)) {
         return res.status(400).json({ message: "Messages array is required" });
       }
+
+      // Validate message structure
+      for (const msg of messages) {
+        if (!msg.role || !msg.content || typeof msg.content !== 'string') {
+          return res.status(400).json({ message: "Invalid message format" });
+        }
+        if (!['user', 'assistant'].includes(msg.role)) {
+          return res.status(400).json({ message: "Invalid message role" });
+        }
+        if (msg.content.length > 1000) {
+          return res.status(400).json({ message: "Message too long" });
+        }
+      }
+
+      // Limit conversation history
+      const limitedMessages = messages.slice(-10);
 
       const openai = new OpenAI({
         apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
@@ -311,7 +349,7 @@ Be friendly, helpful, and knowledgeable about Japan travel. Keep responses conci
 
       const response = await openai.chat.completions.create({
         model: "gpt-4o-mini",
-        messages: [systemMessage, ...messages],
+        messages: [systemMessage, ...limitedMessages],
         max_tokens: 500,
       });
 
