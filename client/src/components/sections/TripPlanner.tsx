@@ -96,28 +96,10 @@ const culturalExperiences = [
     desc: "Master Japanese brush writing and create artwork to take home."
   },
   {
-    id: "ikebana",
-    name: "Ikebana Flower Arrangement",
-    price: 50,
-    desc: "Discover the meditative art of Japanese floral design with a master."
-  },
-  {
-    id: "kimono-rental",
-    name: "Kimono Rental & Experience",
-    price: 45,
-    desc: "Full-day kimono rental with professional dressing and photo opportunities."
-  },
-  {
     id: "sushi-class",
     name: "Sushi Making Class",
     price: 85,
     desc: "Learn to prepare sushi from professional chefs and enjoy your creations."
-  },
-  {
-    id: "taiko-drumming",
-    name: "Taiko Drumming",
-    price: 55,
-    desc: "Experience the powerful rhythms of traditional Japanese drums."
   },
   {
     id: "sake-tasting",
@@ -141,7 +123,22 @@ const culturalExperiences = [
     id: "zen-meditation",
     name: "Zen Meditation Session",
     price: 35,
-    desc: "Experience zazen meditation at a traditional temple with a monk."
+    desc: "Experience zazen meditation at a traditional temple with a monk.",
+    comingSoon: true
+  },
+  {
+    id: "taiko-drumming",
+    name: "Taiko Drumming",
+    price: 55,
+    desc: "Experience the powerful rhythms of traditional Japanese drums.",
+    comingSoon: true
+  },
+  {
+    id: "ikebana",
+    name: "Ikebana Flower Arrangement",
+    price: 50,
+    desc: "Discover the meditative art of Japanese floral design with a master.",
+    comingSoon: true
   }
 ];
 
@@ -714,23 +711,29 @@ export function TripPlanner() {
                           <div 
                             key={option.id}
                             className={cn(
-                              "flex items-center gap-4 p-3 rounded-lg cursor-pointer border transition-all",
-                              config.ticketExperiences.includes(option.id) 
+                              "flex items-center gap-4 p-3 rounded-lg border transition-all",
+                              option.comingSoon 
+                                ? "opacity-50 cursor-not-allowed border-border"
+                                : "cursor-pointer",
+                              !option.comingSoon && config.ticketExperiences.includes(option.id) 
                                 ? "bg-primary/10 border-primary" 
-                                : "border-border hover:bg-muted/50"
+                                : !option.comingSoon ? "border-border hover:bg-muted/50" : ""
                             )}
-                            onClick={() => toggleCultureExperience(option.id)}
+                            onClick={() => !option.comingSoon && toggleCultureExperience(option.id)}
                             data-testid={`culture-option-${option.id}`}
                           >
                             <div className="flex-1">
-                              <div className="font-bold text-foreground">{option.name}</div>
+                              <div className="font-bold text-foreground">
+                                {option.name}
+                                {option.comingSoon && <span className="text-muted-foreground text-sm ml-2">(Coming Soon)</span>}
+                              </div>
                               <div className="text-xs text-muted-foreground">{option.desc}</div>
                             </div>
                             <div className="text-right flex-shrink-0">
                               <div className="text-sm text-[#34C759] font-bold">${option.price}~</div>
                               <div className="text-xs text-muted-foreground">per person</div>
                             </div>
-                            {config.ticketExperiences.includes(option.id) && (
+                            {!option.comingSoon && config.ticketExperiences.includes(option.id) && (
                               <Check className="text-primary w-5 h-5 flex-shrink-0" />
                             )}
                           </div>
