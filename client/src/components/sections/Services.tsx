@@ -69,16 +69,25 @@ export function Services() {
         {/* Feature: Vehicles */}
         <div id="vehicles" className="grid md:grid-cols-2 gap-12 items-center mb-32">
           <div className="order-2 md:order-1">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="col-span-2 relative rounded-3xl overflow-hidden shadow-2xl">
-                <img src={vanImage1} alt="Mercedes V-Class at Japanese Ryokan" className="w-full h-auto object-cover aspect-[4/3]" />
+            <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+              <div className="flex-shrink-0 w-[85%] md:w-[80%] snap-center">
+                <div className="relative rounded-3xl overflow-hidden shadow-2xl">
+                  <img src={vanImage1} alt="Mercedes V-Class at Japanese Ryokan" className="w-full h-auto object-cover aspect-[4/3]" />
+                </div>
               </div>
-              <div className="relative rounded-2xl overflow-hidden shadow-xl">
-                <img src={vanImage2} alt="Mercedes V-Class Tokyo Night" className="w-full h-auto object-cover aspect-[4/3]" />
+              <div className="flex-shrink-0 w-[85%] md:w-[80%] snap-center">
+                <div className="relative rounded-3xl overflow-hidden shadow-2xl">
+                  <img src={vanImage2} alt="Mercedes V-Class Tokyo Night" className="w-full h-auto object-cover aspect-[4/3]" />
+                </div>
               </div>
-              <div className="relative rounded-2xl overflow-hidden shadow-xl">
-                <img src={vanImage3} alt="Mercedes V-Class Interior" className="w-full h-auto object-cover aspect-[4/3]" />
+              <div className="flex-shrink-0 w-[85%] md:w-[80%] snap-center">
+                <div className="relative rounded-3xl overflow-hidden shadow-2xl">
+                  <img src={vanImage3} alt="Mercedes V-Class Interior" className="w-full h-auto object-cover aspect-[4/3]" />
+                </div>
               </div>
+            </div>
+            <div className="flex justify-center gap-2 mt-3">
+              <span className="text-xs text-muted-foreground">← Swipe to see more →</span>
             </div>
           </div>
           <div className="order-1 md:order-2 space-y-8">
