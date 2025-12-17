@@ -3,9 +3,9 @@ import fs from "fs";
 import path from "path";
 
 export function serveStatic(app: Express) {
-  // In production, __dirname is dist/server, but client build is in dist/public
-  // So we need to go up one level and then into public
-  const distPath = path.resolve(__dirname, "..", "public");
+  // In production, server runs from dist/index.cjs, so __dirname is 'dist'
+  // Client files are in dist/public, so we just need 'public' from __dirname
+  const distPath = path.resolve(__dirname, "public");
   
   if (!fs.existsSync(distPath)) {
     throw new Error(
