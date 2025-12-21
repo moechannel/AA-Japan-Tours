@@ -22,6 +22,7 @@ export function Navbar() {
     { name: "Process", href: "#process" },
     { name: "Why Us", href: "#why-us" },
     { name: "About", href: "/about" },
+    { name: "For Agents", href: "/travel-agents" },
     { name: "Blog", href: "/blogs" },
   ];
 
