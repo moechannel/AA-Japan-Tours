@@ -21,7 +21,6 @@ export function Navbar() {
     { name: "Vehicles", href: "#vehicles" },
     { name: "Process", href: "#process" },
     { name: "Why Us", href: "#why-us" },
-    { name: "About", href: "/about" },
     { name: "For Agents", href: "/travel-agents" },
     { name: "Blog", href: "/blogs" },
   ];

@@ -1,4 +1,6 @@
-import { CheckCircle2 } from "lucide-react";
+import { useState } from "react";
+import { CheckCircle2, ChevronDown, ChevronUp } from "lucide-react";
+import { Link } from "wouter";
 import busImage from "@assets/website用写真_1764474805895.png";
 
 const reasons = [
@@ -10,6 +12,8 @@ const reasons = [
 ];
 
 export function WhyUs() {
+  const [showAbout, setShowAbout] = useState(false);
+
   return (
     <section id="why-us" className="py-24 bg-background">
       <div className="container px-4 md:px-6 mx-auto">
@@ -52,6 +56,30 @@ export function WhyUs() {
                 <li>• Handling fee (20%)</li>
               </ul>
             </div>
+
+            <button
+              onClick={() => setShowAbout(!showAbout)}
+              className="mt-6 flex items-center gap-2 text-primary font-medium hover:text-primary/80 transition-colors"
+              data-testid="button-toggle-about"
+            >
+              {showAbout ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+              {showAbout ? "Hide About Us" : "Learn More About Us"}
+            </button>
+
+            {showAbout && (
+              <div className="mt-4 p-6 bg-card rounded-xl border border-border animate-in slide-in-from-top-2">
+                <h4 className="font-serif text-xl font-bold text-primary mb-3">About AA Japan Tours</h4>
+                <p className="text-muted-foreground mb-4 leading-relaxed">
+                  We are a Tokyo-based travel company combining the convenience of a hire-car service with the expertise of a boutique travel agency. Our team of local experts crafts personalized journeys for discerning travelers seeking authentic Japanese experiences.
+                </p>
+                <Link 
+                  href="/about"
+                  className="inline-flex items-center text-primary font-medium hover:underline"
+                >
+                  Read Our Full Story →
+                </Link>
+              </div>
+            )}
           </div>
 
         </div>
