@@ -138,7 +138,7 @@ Sent from AA Japan Tours website
                       <FormItem>
                         <FormLabel>Full Name</FormLabel>
                         <FormControl>
-                          <Input placeholder="Jane Doe" {...field} className="bg-card border-input/50" />
+                          <Input placeholder="Taro Tanaka" {...field} className="bg-card border-input/50" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -151,7 +151,7 @@ Sent from AA Japan Tours website
                       <FormItem>
                         <FormLabel>Email Address</FormLabel>
                         <FormControl>
-                          <Input placeholder="jane@example.com" {...field} className="bg-card border-input/50" />
+                          <Input placeholder="taro@example.com" {...field} className="bg-card border-input/50" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
