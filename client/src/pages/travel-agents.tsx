@@ -173,8 +173,8 @@ export default function TravelAgentsPage() {
             </div>
             <div className="relative">
               <img 
-                src="https://images.unsplash.com/photo-1549924231-f129b911e442?w=800"
-                alt="Luxury vehicle service"
+                src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=800"
+                alt="Traditional Japanese temple"
                 className="rounded-2xl shadow-xl"
               />
               <div className="absolute -bottom-6 -left-6 bg-primary text-white p-6 rounded-2xl shadow-xl">
