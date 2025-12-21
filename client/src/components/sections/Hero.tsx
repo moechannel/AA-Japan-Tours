@@ -141,7 +141,7 @@ export function Hero() {
           transition={{ delay: 0.8 }}
           className="flex flex-col sm:flex-row gap-4 justify-center items-center"
         >
-          <Button size="lg" className="rounded-full px-8 h-14 text-base bg-white text-primary hover:bg-white/90 w-full sm:w-auto" asChild>
+          <Button size="lg" className="rounded-full px-8 h-14 text-base bg-white text-[#1a2e4a] hover:bg-white/90 w-full sm:w-auto font-semibold" asChild>
             <a href="#contact">Start Planning</a>
           </Button>
           <Button size="lg" variant="outline" className="rounded-full px-8 h-14 text-base border-white text-white hover:bg-white/10 w-full sm:w-auto bg-transparent backdrop-blur-sm" asChild>

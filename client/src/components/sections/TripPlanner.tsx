@@ -1022,9 +1022,9 @@ export function TripPlanner() {
                       size="lg"
                       variant={hasHandlingFeeOnly ? "outline" : "secondary"}
                       className={cn(
-                        "w-full rounded-full",
-                        hasHandlingFeeOnly ? "bg-card text-[#34C759] hover:bg-card/90 border-white" : 
-                        calculateTotal() > 0 ? "bg-transparent border-2 border-white/50 hover:bg-card/10 text-white" : ""
+                        "w-full rounded-full font-semibold",
+                        hasHandlingFeeOnly ? "bg-white text-[#34C759] hover:bg-white/90 border-white" : 
+                        calculateTotal() > 0 ? "bg-white/20 border-2 border-white hover:bg-white/30 text-white" : "bg-white text-[#1a2e4a]"
                       )}
                       onClick={scrollToContact}
                       data-testid="button-get-quote"
@@ -1072,7 +1072,7 @@ export function TripPlanner() {
               <Button 
                 size="sm"
                 variant="outline"
-                className="border-white text-white hover:bg-card/10 rounded-full"
+                className="bg-white text-[#1a2e4a] hover:bg-white/90 rounded-full font-semibold border-white"
                 onClick={scrollToContact}
                 data-testid="button-mobile-quote"
               >
