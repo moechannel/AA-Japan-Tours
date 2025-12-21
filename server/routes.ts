@@ -210,8 +210,17 @@ export async function registerRoutes(
     }
   });
 
-  // Generate a new blog post (admin/trigger)
-  app.post("/api/admin/blogs/generate", async (_req, res) => {
+  // Generate a new blog post (admin/trigger - internal only via cron)
+  // This endpoint is protected by checking for internal cron header
+  app.post("/api/admin/blogs/generate", async (req, res) => {
+    const adminSecret = req.headers["x-admin-secret"];
+    const cronSecret = process.env.CRON_SECRET || "internal-cron-only";
+    
+    // Only allow internal cron calls or requests with correct admin secret
+    if (adminSecret !== cronSecret) {
+      return res.status(403).json({ message: "Forbidden" });
+    }
+    
     try {
       await triggerBlogGeneration();
       res.json({ message: "Blog post generated successfully" });
