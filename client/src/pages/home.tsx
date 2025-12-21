@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/layout/Navbar";
+import { SEOHead, defaultStructuredData } from "@/components/SEOHead";
 import { Hero } from "@/components/sections/Hero";
 import { Services } from "@/components/sections/Services";
 import { Destinations } from "@/components/sections/Destinations";
@@ -11,6 +12,7 @@ import { Contact } from "@/components/sections/Contact";
 export default function Home() {
   return (
     <div className="min-h-screen bg-background font-sans text-foreground selection:bg-primary/20">
+      <SEOHead structuredData={defaultStructuredData} />
       <Navbar />
       <main>
         <Hero />

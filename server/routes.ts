@@ -6,12 +6,17 @@ import { fromZodError } from "zod-validation-error";
 import { stripeService } from "./stripeService";
 import { getStripePublishableKey } from "./stripeClient";
 import { sendQuoteRequestEmail } from "./gmail";
+import { triggerBlogGeneration } from "./cron";
+import { registerSEORoutes } from "./seo";
 import OpenAI from "openai";
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
+  
+  // Register SEO routes (robots.txt, sitemap.xml)
+  registerSEORoutes(app);
   
   // Create trip inquiry
   app.post("/api/trip-inquiries", async (req, res) => {
@@ -202,6 +207,16 @@ export async function registerRoutes(
       res.json({ success: true });
     } catch (error: any) {
       res.status(500).json({ message: error.message || "Failed to delete blog" });
+    }
+  });
+
+  // Generate a new blog post (admin/trigger)
+  app.post("/api/admin/blogs/generate", async (_req, res) => {
+    try {
+      await triggerBlogGeneration();
+      res.json({ message: "Blog post generated successfully" });
+    } catch (error: any) {
+      res.status(500).json({ message: error.message || "Failed to generate blog" });
     }
   });
 

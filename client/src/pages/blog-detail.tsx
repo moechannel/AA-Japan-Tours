@@ -1,15 +1,62 @@
 import { useParams, Link } from "wouter";
+import { useQuery } from "@tanstack/react-query";
 import { Navbar } from "@/components/layout/Navbar";
-import { Calendar, User, ArrowLeft } from "lucide-react";
+import { Calendar, User, ArrowLeft, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { blogPosts } from "./blogs";
+import { useEffect } from "react";
+
+interface BlogPost {
+  id: number;
+  slug: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  coverImageUrl: string | null;
+  category: string;
+  authorName: string;
+  publishedAt: string | null;
+}
 
 export default function BlogDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   
-  const post = blogPosts.find(p => p.slug === slug);
+  const { data: post, isLoading, error } = useQuery<BlogPost>({
+    queryKey: ["blog", slug],
+    queryFn: async () => {
+      const res = await fetch(`/api/blogs/${slug}`);
+      if (!res.ok) throw new Error("Blog post not found");
+      return res.json();
+    },
+    enabled: !!slug,
+  });
 
-  if (!post) {
+  useEffect(() => {
+    if (post) {
+      document.title = `${post.title} | AA Japan Tours Blog`;
+      const metaDescription = document.querySelector('meta[name="description"]');
+      if (metaDescription) {
+        metaDescription.setAttribute("content", post.excerpt);
+      }
+    }
+    return () => {
+      document.title = "AA Japan Tours";
+    };
+  }, [post]);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <main className="pt-32 pb-16">
+          <div className="container px-4 md:px-6 mx-auto max-w-4xl flex justify-center">
+            <Loader2 className="w-8 h-8 animate-spin text-primary" />
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  if (error || !post) {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
@@ -43,7 +90,7 @@ export default function BlogDetailPage() {
 
           <header className="mb-8">
             <span className="bg-primary/90 text-white text-sm font-medium px-4 py-1.5 rounded-full">
-              {post.category}
+              {post.category || "Travel"}
             </span>
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-primary mt-4 mb-4">
               {post.title}
@@ -51,24 +98,28 @@ export default function BlogDetailPage() {
             <div className="flex items-center gap-4 text-sm text-muted-foreground">
               <span className="flex items-center gap-1">
                 <User className="w-4 h-4" />
-                {post.author}
+                {post.authorName}
               </span>
-              <span className="flex items-center gap-1">
-                <Calendar className="w-4 h-4" />
-                {new Date(post.publishedAt).toLocaleDateString("en-US", {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                })}
-              </span>
+              {post.publishedAt && (
+                <span className="flex items-center gap-1">
+                  <Calendar className="w-4 h-4" />
+                  {new Date(post.publishedAt).toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                  })}
+                </span>
+              )}
             </div>
           </header>
 
-          <img 
-            src={post.coverImage} 
-            alt={post.title}
-            className="w-full h-64 md:h-96 object-cover rounded-2xl mb-8 shadow-lg"
-          />
+          {post.coverImageUrl && (
+            <img 
+              src={post.coverImageUrl} 
+              alt={post.title}
+              className="w-full h-64 md:h-96 object-cover rounded-2xl mb-8 shadow-lg"
+            />
+          )}
 
           <div className="prose prose-lg max-w-none text-foreground">
             {post.content.split('\n\n').map((paragraph, index) => (
