@@ -458,7 +458,12 @@ If the user asks something outside your knowledge, say:
   app.put("/api/admin/partners/:id", async (req, res) => {
     try {
       const id = parseInt(req.params.id);
-      const shop = await storage.updatePartnerShop(id, req.body);
+      const validationResult = insertPartnerShopSchema.partial().safeParse(req.body);
+      if (!validationResult.success) {
+        const error = fromZodError(validationResult.error);
+        return res.status(400).json({ message: error.message });
+      }
+      const shop = await storage.updatePartnerShop(id, validationResult.data);
       if (!shop) {
         return res.status(404).json({ message: "Partner shop not found" });
       }
@@ -521,7 +526,12 @@ If the user asks something outside your knowledge, say:
   app.put("/api/admin/cultural-experiences/:id", async (req, res) => {
     try {
       const id = parseInt(req.params.id);
-      const experience = await storage.updateCulturalExperience(id, req.body);
+      const validationResult = insertCulturalExperienceAdminSchema.partial().safeParse(req.body);
+      if (!validationResult.success) {
+        const error = fromZodError(validationResult.error);
+        return res.status(400).json({ message: error.message });
+      }
+      const experience = await storage.updateCulturalExperience(id, validationResult.data);
       if (!experience) {
         return res.status(404).json({ message: "Cultural experience not found" });
       }
