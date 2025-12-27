@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertTripInquirySchema, insertBlogPostSchema } from "@shared/schema";
+import { insertTripInquirySchema, insertBlogPostSchema, insertPartnerShopSchema, insertCulturalExperienceAdminSchema } from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
 import { stripeService } from "./stripeService";
 import { getStripePublishableKey } from "./stripeClient";
@@ -415,6 +415,132 @@ If the user asks something outside your knowledge, say:
     } catch (error: any) {
       console.error("Chat error:", error);
       res.status(500).json({ message: error.message || "Failed to process chat request" });
+    }
+  });
+
+  // ============ ADMIN: Partner Shops ============
+  app.get("/api/admin/partners", async (_req, res) => {
+    try {
+      const shops = await storage.getAllPartnerShops();
+      res.json(shops);
+    } catch (error: any) {
+      res.status(500).json({ message: error.message || "Failed to fetch partner shops" });
+    }
+  });
+
+  app.get("/api/admin/partners/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const shop = await storage.getPartnerShop(id);
+      if (!shop) {
+        return res.status(404).json({ message: "Partner shop not found" });
+      }
+      res.json(shop);
+    } catch (error: any) {
+      res.status(500).json({ message: error.message || "Failed to fetch partner shop" });
+    }
+  });
+
+  app.post("/api/admin/partners", async (req, res) => {
+    try {
+      const validationResult = insertPartnerShopSchema.safeParse(req.body);
+      if (!validationResult.success) {
+        const error = fromZodError(validationResult.error);
+        return res.status(400).json({ message: error.message });
+      }
+      const shop = await storage.createPartnerShop(validationResult.data);
+      res.status(201).json(shop);
+    } catch (error: any) {
+      res.status(500).json({ message: error.message || "Failed to create partner shop" });
+    }
+  });
+
+  app.put("/api/admin/partners/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const shop = await storage.updatePartnerShop(id, req.body);
+      if (!shop) {
+        return res.status(404).json({ message: "Partner shop not found" });
+      }
+      res.json(shop);
+    } catch (error: any) {
+      res.status(500).json({ message: error.message || "Failed to update partner shop" });
+    }
+  });
+
+  app.delete("/api/admin/partners/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const deleted = await storage.deletePartnerShop(id);
+      if (!deleted) {
+        return res.status(404).json({ message: "Partner shop not found" });
+      }
+      res.json({ message: "Partner shop deleted" });
+    } catch (error: any) {
+      res.status(500).json({ message: error.message || "Failed to delete partner shop" });
+    }
+  });
+
+  // ============ ADMIN: Cultural Experiences ============
+  app.get("/api/admin/cultural-experiences", async (_req, res) => {
+    try {
+      const experiences = await storage.getAllCulturalExperiences();
+      res.json(experiences);
+    } catch (error: any) {
+      res.status(500).json({ message: error.message || "Failed to fetch cultural experiences" });
+    }
+  });
+
+  app.get("/api/admin/cultural-experiences/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const experience = await storage.getCulturalExperience(id);
+      if (!experience) {
+        return res.status(404).json({ message: "Cultural experience not found" });
+      }
+      res.json(experience);
+    } catch (error: any) {
+      res.status(500).json({ message: error.message || "Failed to fetch cultural experience" });
+    }
+  });
+
+  app.post("/api/admin/cultural-experiences", async (req, res) => {
+    try {
+      const validationResult = insertCulturalExperienceAdminSchema.safeParse(req.body);
+      if (!validationResult.success) {
+        const error = fromZodError(validationResult.error);
+        return res.status(400).json({ message: error.message });
+      }
+      const experience = await storage.createCulturalExperience(validationResult.data);
+      res.status(201).json(experience);
+    } catch (error: any) {
+      res.status(500).json({ message: error.message || "Failed to create cultural experience" });
+    }
+  });
+
+  app.put("/api/admin/cultural-experiences/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const experience = await storage.updateCulturalExperience(id, req.body);
+      if (!experience) {
+        return res.status(404).json({ message: "Cultural experience not found" });
+      }
+      res.json(experience);
+    } catch (error: any) {
+      res.status(500).json({ message: error.message || "Failed to update cultural experience" });
+    }
+  });
+
+  app.delete("/api/admin/cultural-experiences/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const deleted = await storage.deleteCulturalExperience(id);
+      if (!deleted) {
+        return res.status(404).json({ message: "Cultural experience not found" });
+      }
+      res.json({ message: "Cultural experience deleted" });
+    } catch (error: any) {
+      res.status(500).json({ message: error.message || "Failed to delete cultural experience" });
     }
   });
 

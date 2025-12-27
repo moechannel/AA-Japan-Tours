@@ -72,3 +72,58 @@ export const insertBlogPostSchema = createInsertSchema(blogPosts).omit({
 
 export type InsertBlogPost = z.infer<typeof insertBlogPostSchema>;
 export type BlogPost = typeof blogPosts.$inferSelect;
+
+export const partnerShops = pgTable("partner_shops", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  category: text("category").notNull(),
+  city: text("city").notNull(),
+  address: text("address"),
+  phone: text("phone"),
+  email: text("email"),
+  website: text("website"),
+  contactPerson: text("contact_person"),
+  pricingNotes: text("pricing_notes"),
+  commissionRate: integer("commission_rate"),
+  notes: text("notes"),
+  isActive: boolean("is_active").notNull().default(true),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+export const insertPartnerShopSchema = createInsertSchema(partnerShops).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertPartnerShop = z.infer<typeof insertPartnerShopSchema>;
+export type PartnerShop = typeof partnerShops.$inferSelect;
+
+export const culturalExperiencesAdmin = pgTable("cultural_experiences_admin", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  description: text("description"),
+  category: text("category").notNull(),
+  city: text("city").notNull(),
+  durationMinutes: integer("duration_minutes"),
+  basePrice: integer("base_price"),
+  maxCapacity: integer("max_capacity"),
+  languages: text("languages").array().default([]),
+  seasonAvailability: text("season_availability"),
+  partnerShopId: integer("partner_shop_id"),
+  bookingNotes: text("booking_notes"),
+  internalNotes: text("internal_notes"),
+  isActive: boolean("is_active").notNull().default(true),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+export const insertCulturalExperienceAdminSchema = createInsertSchema(culturalExperiencesAdmin).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertCulturalExperienceAdmin = z.infer<typeof insertCulturalExperienceAdminSchema>;
+export type CulturalExperienceAdmin = typeof culturalExperiencesAdmin.$inferSelect;

@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type TripInquiry, type InsertTripInquiry, type BlogPost, type InsertBlogPost, tripInquiries, users, blogPosts } from "@shared/schema";
+import { type User, type InsertUser, type TripInquiry, type InsertTripInquiry, type BlogPost, type InsertBlogPost, type PartnerShop, type InsertPartnerShop, type CulturalExperienceAdmin, type InsertCulturalExperienceAdmin, tripInquiries, users, blogPosts, partnerShops, culturalExperiencesAdmin } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and } from "drizzle-orm";
 
@@ -18,6 +18,18 @@ export interface IStorage {
   getBlogPostBySlug(slug: string): Promise<BlogPost | undefined>;
   getPublishedBlogPosts(): Promise<BlogPost[]>;
   getAllBlogPosts(): Promise<BlogPost[]>;
+  // Partner shop methods
+  createPartnerShop(shop: InsertPartnerShop): Promise<PartnerShop>;
+  updatePartnerShop(id: number, shop: Partial<InsertPartnerShop>): Promise<PartnerShop | undefined>;
+  deletePartnerShop(id: number): Promise<boolean>;
+  getPartnerShop(id: number): Promise<PartnerShop | undefined>;
+  getAllPartnerShops(): Promise<PartnerShop[]>;
+  // Cultural experience methods
+  createCulturalExperience(exp: InsertCulturalExperienceAdmin): Promise<CulturalExperienceAdmin>;
+  updateCulturalExperience(id: number, exp: Partial<InsertCulturalExperienceAdmin>): Promise<CulturalExperienceAdmin | undefined>;
+  deleteCulturalExperience(id: number): Promise<boolean>;
+  getCulturalExperience(id: number): Promise<CulturalExperienceAdmin | undefined>;
+  getAllCulturalExperiences(): Promise<CulturalExperienceAdmin[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -95,6 +107,62 @@ export class DatabaseStorage implements IStorage {
 
   async getAllBlogPosts(): Promise<BlogPost[]> {
     return await db.select().from(blogPosts).orderBy(desc(blogPosts.createdAt));
+  }
+
+  // Partner shop methods
+  async createPartnerShop(shop: InsertPartnerShop): Promise<PartnerShop> {
+    const result = await db.insert(partnerShops).values(shop).returning();
+    return result[0];
+  }
+
+  async updatePartnerShop(id: number, shop: Partial<InsertPartnerShop>): Promise<PartnerShop | undefined> {
+    const result = await db.update(partnerShops)
+      .set({ ...shop, updatedAt: new Date() })
+      .where(eq(partnerShops.id, id))
+      .returning();
+    return result[0];
+  }
+
+  async deletePartnerShop(id: number): Promise<boolean> {
+    const result = await db.delete(partnerShops).where(eq(partnerShops.id, id)).returning();
+    return result.length > 0;
+  }
+
+  async getPartnerShop(id: number): Promise<PartnerShop | undefined> {
+    const result = await db.select().from(partnerShops).where(eq(partnerShops.id, id));
+    return result[0];
+  }
+
+  async getAllPartnerShops(): Promise<PartnerShop[]> {
+    return await db.select().from(partnerShops).orderBy(desc(partnerShops.createdAt));
+  }
+
+  // Cultural experience methods
+  async createCulturalExperience(exp: InsertCulturalExperienceAdmin): Promise<CulturalExperienceAdmin> {
+    const result = await db.insert(culturalExperiencesAdmin).values(exp).returning();
+    return result[0];
+  }
+
+  async updateCulturalExperience(id: number, exp: Partial<InsertCulturalExperienceAdmin>): Promise<CulturalExperienceAdmin | undefined> {
+    const result = await db.update(culturalExperiencesAdmin)
+      .set({ ...exp, updatedAt: new Date() })
+      .where(eq(culturalExperiencesAdmin.id, id))
+      .returning();
+    return result[0];
+  }
+
+  async deleteCulturalExperience(id: number): Promise<boolean> {
+    const result = await db.delete(culturalExperiencesAdmin).where(eq(culturalExperiencesAdmin.id, id)).returning();
+    return result.length > 0;
+  }
+
+  async getCulturalExperience(id: number): Promise<CulturalExperienceAdmin | undefined> {
+    const result = await db.select().from(culturalExperiencesAdmin).where(eq(culturalExperiencesAdmin.id, id));
+    return result[0];
+  }
+
+  async getAllCulturalExperiences(): Promise<CulturalExperienceAdmin[]> {
+    return await db.select().from(culturalExperiencesAdmin).orderBy(desc(culturalExperiencesAdmin.createdAt));
   }
 }
 
