@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
-import { Star, Search } from "lucide-react";
+import { Star, Search, CreditCard } from "lucide-react";
 import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
 import heroImage from "@assets/generated_images/tokyo_sunset_with_mt_fuji.png";
 
 function CompactSearchBar() {
@@ -9,7 +10,7 @@ function CompactSearchBar() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.8 }}
-      className="mt-8 w-full max-w-4xl mx-auto px-4"
+      className="w-full max-w-4xl mx-auto px-4"
     >
       {/* Desktop version */}
       <div className="hidden md:flex bg-white rounded-full shadow-2xl p-2 items-center">
@@ -56,6 +57,102 @@ function CompactSearchBar() {
           <span className="text-[#1a2e4a] font-semibold">Start Planning Your Trip</span>
         </div>
       </a>
+    </motion.div>
+  );
+}
+
+function EstimatedTotalBar() {
+  const scrollToContact = () => {
+    const contactSection = document.getElementById("contact");
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.9 }}
+      className="w-full max-w-5xl mx-auto px-4 mt-6"
+    >
+      {/* Desktop version */}
+      <div className="hidden md:block bg-white rounded-full shadow-2xl p-4 md:p-5">
+        <div className="flex items-center justify-between gap-8">
+          {/* Price Info */}
+          <div className="flex items-center gap-8">
+            <div className="pl-4">
+              <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Per Day From</span>
+              <p className="text-2xl font-bold text-gray-800">$600~</p>
+            </div>
+            <div className="h-10 w-px bg-gray-200"></div>
+            <div>
+              <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Luxury Van</span>
+              <p className="text-lg font-semibold text-gray-800">$600~</p>
+            </div>
+            <div className="h-10 w-px bg-gray-200"></div>
+            <div>
+              <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Deposit (20%)</span>
+              <p className="text-xl font-bold text-gray-800">$120~</p>
+            </div>
+          </div>
+          
+          {/* Buttons */}
+          <div className="flex gap-3 pr-2">
+            <a 
+              href="#planner"
+              className="rounded-full bg-[#1a2e4a] text-white hover:bg-[#152438] font-semibold px-6 py-3 flex items-center gap-2 transition-colors"
+              data-testid="button-pay-deposit-hero"
+            >
+              <CreditCard className="w-4 h-4" />
+              Pay Deposit ($120)
+            </a>
+            <Button 
+              size="lg"
+              variant="outline"
+              className="rounded-full font-semibold border-2 border-[#1a2e4a] text-[#1a2e4a] hover:bg-[#1a2e4a]/10 px-6"
+              onClick={scrollToContact}
+              data-testid="button-get-quote-total"
+            >
+              Or Get Quote First
+            </Button>
+          </div>
+        </div>
+      </div>
+      
+      {/* Mobile version */}
+      <div className="md:hidden bg-white rounded-2xl shadow-2xl p-4">
+        <div className="flex items-center justify-between mb-3">
+          <div>
+            <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Per Day From</span>
+            <p className="text-2xl font-bold text-gray-800">$600~</p>
+          </div>
+          <div>
+            <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Deposit</span>
+            <p className="text-xl font-bold text-gray-800">$120~</p>
+          </div>
+        </div>
+        <div className="flex gap-2">
+          <a 
+            href="#planner"
+            className="flex-1 rounded-full bg-[#1a2e4a] text-white hover:bg-[#152438] font-semibold px-4 py-3 flex items-center justify-center gap-2 text-sm transition-colors"
+          >
+            <CreditCard className="w-4 h-4" />
+            Pay Deposit
+          </a>
+          <Button 
+            variant="outline"
+            className="flex-1 rounded-full font-semibold border-2 border-[#1a2e4a] text-[#1a2e4a] hover:bg-[#1a2e4a]/10 text-sm"
+            onClick={scrollToContact}
+          >
+            Get Quote
+          </Button>
+        </div>
+      </div>
+      
+      <p className="text-center text-xs text-white/60 mt-3">
+        *Starting price per day. Final quote provided after inquiry.
+      </p>
     </motion.div>
   );
 }
@@ -123,7 +220,7 @@ function CountdownTimer() {
 
 export function Hero() {
   return (
-    <section className="relative w-full h-[90vh] min-h-[600px] overflow-hidden flex items-center justify-center">
+    <section className="relative w-full min-h-[100vh] overflow-hidden flex items-center justify-center pb-8">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-black/30 z-10" /> {/* Overlay */}
@@ -193,6 +290,9 @@ export function Hero() {
 
         {/* Compact Search Bar - Configure Your Trip */}
         <CompactSearchBar />
+        
+        {/* Estimated Total Bar */}
+        <EstimatedTotalBar />
       </div>
     </section>
   );
