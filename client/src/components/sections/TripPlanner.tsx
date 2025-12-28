@@ -395,29 +395,26 @@ export function TripPlanner() {
     <section id="planner" className="py-8 bg-secondary dark:bg-background">
       <div className="container px-4 md:px-6 mx-auto max-w-5xl">
         
-        {/* Horizontal Estimated Total Bar */}
-        <div className={cn(
-          "rounded-2xl p-4 md:p-6 shadow-lg",
-          hasHandlingFeeOnly ? "bg-[#34C759] text-white" : "bg-primary text-primary-foreground"
-        )}>
+        {/* Horizontal Estimated Total Bar - matching hero search bar style */}
+        <div className="bg-white rounded-full shadow-2xl p-4 md:p-5">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-8">
             {/* Price Info */}
             <div className="flex items-center gap-6 md:gap-8">
               <div>
-                <span className="text-xs opacity-80">Per Day Starting From</span>
-                <p className="text-3xl md:text-4xl font-bold">
+                <span className="text-xs text-gray-500 font-medium uppercase tracking-wide">Per Day Starting From</span>
+                <p className="text-2xl md:text-3xl font-bold text-gray-800">
                   {calculateTotal() > 0 ? `$${calculateTotal().toLocaleString()}~` : "$600~"}
                 </p>
               </div>
-              <div className="hidden md:block h-12 w-px bg-white/20"></div>
+              <div className="hidden md:block h-10 w-px bg-gray-200"></div>
               <div className="hidden md:block">
-                <span className="text-xs opacity-80">Luxury Van</span>
-                <p className="text-lg font-semibold">$600~</p>
+                <span className="text-xs text-gray-500 font-medium uppercase tracking-wide">Luxury Van</span>
+                <p className="text-lg font-semibold text-gray-800">$600~</p>
               </div>
-              <div className="hidden md:block h-12 w-px bg-white/20"></div>
+              <div className="hidden md:block h-10 w-px bg-gray-200"></div>
               <div>
-                <span className="text-xs opacity-80">Deposit (20%)</span>
-                <p className="text-xl md:text-2xl font-bold">$120~</p>
+                <span className="text-xs text-gray-500 font-medium uppercase tracking-wide">Deposit (20%)</span>
+                <p className="text-xl md:text-2xl font-bold text-gray-800">$120~</p>
               </div>
             </div>
             
@@ -427,8 +424,7 @@ export function TripPlanner() {
                 <DialogTrigger asChild>
                   <Button 
                     size="lg"
-                    variant="secondary"
-                    className="rounded-full bg-card text-primary hover:bg-card/90 font-semibold px-6"
+                    className="rounded-full bg-[#1a2e4a] text-white hover:bg-[#152438] font-semibold px-6"
                     data-testid="button-pay-deposit"
                   >
                     <CreditCard className="w-4 h-4 mr-2" />
@@ -519,8 +515,8 @@ export function TripPlanner() {
                 </Dialog>
               <Button 
                 size="lg"
-                variant="secondary"
-                className="rounded-full font-semibold bg-white/20 border-2 border-white hover:bg-white/30 text-white px-6"
+                variant="outline"
+                className="rounded-full font-semibold border-2 border-[#1a2e4a] text-[#1a2e4a] hover:bg-[#1a2e4a]/10 px-6"
                 onClick={scrollToContact}
                 data-testid="button-get-quote"
               >
