@@ -1,8 +1,55 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Star } from "lucide-react";
+import { Star, Search, MapPin, Calendar, Users, Compass } from "lucide-react";
 import { useState, useEffect } from "react";
 import heroImage from "@assets/generated_images/tokyo_sunset_with_mt_fuji.png";
+
+function CompactSearchBar() {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.9 }}
+      className="mt-8 w-full max-w-3xl mx-auto"
+    >
+      <div className="bg-white rounded-full shadow-2xl p-2 flex items-center gap-1">
+        <div className="flex-1 flex items-center gap-1 divide-x divide-gray-200">
+          <div className="flex-1 px-4 py-2 cursor-pointer hover:bg-gray-50 rounded-full transition-colors">
+            <div className="text-xs text-gray-500 font-medium">Where</div>
+            <div className="text-sm text-gray-800 font-medium flex items-center gap-1">
+              <MapPin className="w-3 h-3 text-gray-400" />
+              Anywhere
+            </div>
+          </div>
+          <div className="flex-1 px-4 py-2 cursor-pointer hover:bg-gray-50 rounded-full transition-colors">
+            <div className="text-xs text-gray-500 font-medium">What</div>
+            <div className="text-sm text-gray-800 font-medium flex items-center gap-1">
+              <Compass className="w-3 h-3 text-gray-400" />
+              Anything
+            </div>
+          </div>
+          <div className="flex-1 px-4 py-2 cursor-pointer hover:bg-gray-50 rounded-full transition-colors">
+            <div className="text-xs text-gray-500 font-medium">When</div>
+            <div className="text-sm text-gray-800 font-medium flex items-center gap-1">
+              <Calendar className="w-3 h-3 text-gray-400" />
+              Add dates
+            </div>
+          </div>
+          <div className="flex-1 px-4 py-2 cursor-pointer hover:bg-gray-50 rounded-full transition-colors">
+            <div className="text-xs text-gray-500 font-medium">How many</div>
+            <div className="text-sm text-gray-800 font-medium flex items-center gap-1">
+              <Users className="w-3 h-3 text-gray-400" />
+              Add guests
+            </div>
+          </div>
+        </div>
+        <button className="bg-[#e53e3e] hover:bg-[#c53030] text-white rounded-full p-3 transition-colors">
+          <Search className="w-5 h-5" />
+        </button>
+      </div>
+    </motion.div>
+  );
+}
 
 function CountdownTimer() {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
@@ -148,6 +195,9 @@ export function Hero() {
             <a href="#services">Explore Services</a>
           </Button>
         </motion.div>
+
+        {/* MOCKUP: Compact Search Bar */}
+        <CompactSearchBar />
       </div>
     </section>
   );
