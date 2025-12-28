@@ -1,7 +1,12 @@
 import { motion } from "framer-motion";
-import { Star, Search, CreditCard } from "lucide-react";
+import { Star, Search, CreditCard, Loader2 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useMutation } from "@tanstack/react-query";
+import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import heroImage from "@assets/generated_images/tokyo_sunset_with_mt_fuji.png";
 
 function CompactSearchBar() {
@@ -62,12 +67,174 @@ function CompactSearchBar() {
 }
 
 function EstimatedTotalBar() {
+  const { executeRecaptcha } = useGoogleReCaptcha();
+  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
+  const [paymentForm, setPaymentForm] = useState({
+    name: "",
+    email: "",
+    dates: "",
+    message: ""
+  });
+
   const scrollToContact = () => {
     const contactSection = document.getElementById("contact");
     if (contactSection) {
       contactSection.scrollIntoView({ behavior: "smooth" });
     }
   };
+
+  const createInquiryMutation = useMutation({
+    mutationFn: async (data: any) => {
+      const response = await fetch("/api/trip-inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (!response.ok) throw new Error("Failed to create inquiry");
+      return response.json();
+    }
+  });
+
+  const checkoutMutation = useMutation({
+    mutationFn: async (inquiryId: number) => {
+      const response = await fetch(`/api/trip-inquiries/${inquiryId}/checkout`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" }
+      });
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || "Failed to create checkout");
+      }
+      return response.json();
+    },
+    onSuccess: (data) => {
+      if (data.url) {
+        window.location.href = data.url;
+      }
+    },
+    onError: (error: Error) => {
+      alert(`Payment error: ${error.message}. Please try again.`);
+    }
+  });
+
+  const handlePayDeposit = async () => {
+    if (!paymentForm.name || !paymentForm.email || !paymentForm.dates) return;
+    
+    if (!executeRecaptcha) {
+      alert('Security check not ready. Please try again.');
+      return;
+    }
+    
+    const recaptchaToken = await executeRecaptcha('payment');
+    
+    const inquiryData = {
+      name: paymentForm.name,
+      email: paymentForm.email,
+      dates: paymentForm.dates,
+      guests: "2",
+      message: paymentForm.message || null,
+      location: "Tokyo",
+      hasVehicle: true,
+      vehicleType: "luxury-van",
+      hasGuide: false,
+      hasRestaurants: false,
+      hasTickets: false,
+      hasVip: false,
+      hasCulture: false,
+      cultureExperiences: [],
+      estimatedTotal: 600,
+      depositAmount: 120,
+      numberOfPeople: 2,
+      recaptchaToken: recaptchaToken
+    };
+
+    const inquiry = await createInquiryMutation.mutateAsync(inquiryData);
+    await checkoutMutation.mutateAsync(inquiry.id);
+  };
+
+  const PaymentModal = () => (
+    <DialogContent className="bg-white text-gray-900 max-w-md">
+      <DialogHeader>
+        <DialogTitle>Pay Deposit</DialogTitle>
+        <DialogDescription>
+          Secure your booking with a 20% deposit. You'll be redirected to our secure payment page.
+        </DialogDescription>
+      </DialogHeader>
+      <div className="space-y-4 mt-4">
+        <div className="space-y-2">
+          <Label htmlFor="pay-name">Full Name *</Label>
+          <Input 
+            id="pay-name"
+            value={paymentForm.name}
+            onChange={(e) => setPaymentForm(prev => ({ ...prev, name: e.target.value }))}
+            placeholder="Taro Tanaka"
+            data-testid="input-pay-name"
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="pay-email">Email *</Label>
+          <Input 
+            id="pay-email"
+            type="email"
+            value={paymentForm.email}
+            onChange={(e) => setPaymentForm(prev => ({ ...prev, email: e.target.value }))}
+            placeholder="your@email.com"
+            data-testid="input-pay-email"
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="pay-dates">Travel Dates *</Label>
+          <Input 
+            id="pay-dates"
+            value={paymentForm.dates}
+            onChange={(e) => setPaymentForm(prev => ({ ...prev, dates: e.target.value }))}
+            placeholder="e.g., March 15-20, 2025"
+            data-testid="input-pay-dates"
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="pay-message">Special Requests (Optional)</Label>
+          <Input 
+            id="pay-message"
+            value={paymentForm.message}
+            onChange={(e) => setPaymentForm(prev => ({ ...prev, message: e.target.value }))}
+            placeholder="Any special requirements"
+            data-testid="input-pay-message"
+          />
+        </div>
+        
+        <div className="bg-gray-100 rounded-lg p-4 mt-4">
+          <div className="flex justify-between text-sm">
+            <span className="text-gray-600">Trip Total (Luxury Van)</span>
+            <span className="font-medium">$600~</span>
+          </div>
+          <div className="flex justify-between text-lg font-bold mt-2">
+            <span>Deposit (20%)</span>
+            <span className="text-[#1a2e4a]">$120</span>
+          </div>
+        </div>
+        
+        <Button 
+          className="w-full bg-[#1a2e4a] hover:bg-[#152438]"
+          onClick={handlePayDeposit}
+          disabled={!paymentForm.name || !paymentForm.email || !paymentForm.dates || createInquiryMutation.isPending || checkoutMutation.isPending}
+          data-testid="button-proceed-payment"
+        >
+          {(createInquiryMutation.isPending || checkoutMutation.isPending) ? (
+            <>
+              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+              Processing...
+            </>
+          ) : (
+            <>
+              <CreditCard className="w-4 h-4 mr-2" />
+              Proceed to Payment
+            </>
+          )}
+        </Button>
+      </div>
+    </DialogContent>
+  );
 
   return (
     <motion.div
@@ -99,14 +266,18 @@ function EstimatedTotalBar() {
           
           {/* Buttons */}
           <div className="flex gap-3 pr-2">
-            <a 
-              href="#planner"
-              className="rounded-full bg-[#1a2e4a] text-white hover:bg-[#152438] font-semibold px-6 py-3 flex items-center gap-2 transition-colors"
-              data-testid="button-pay-deposit-hero"
-            >
-              <CreditCard className="w-4 h-4" />
-              Pay Deposit ($120)
-            </a>
+            <Dialog open={isPaymentModalOpen} onOpenChange={setIsPaymentModalOpen}>
+              <DialogTrigger asChild>
+                <button 
+                  className="rounded-full bg-[#1a2e4a] text-white hover:bg-[#152438] font-semibold px-6 py-3 flex items-center gap-2 transition-colors"
+                  data-testid="button-pay-deposit-hero"
+                >
+                  <CreditCard className="w-4 h-4" />
+                  Pay Deposit ($120)
+                </button>
+              </DialogTrigger>
+              <PaymentModal />
+            </Dialog>
             <Button 
               size="lg"
               variant="outline"
@@ -133,13 +304,17 @@ function EstimatedTotalBar() {
           </div>
         </div>
         <div className="flex gap-2">
-          <a 
-            href="#planner"
-            className="flex-1 rounded-full bg-[#1a2e4a] text-white hover:bg-[#152438] font-semibold px-4 py-3 flex items-center justify-center gap-2 text-sm transition-colors"
-          >
-            <CreditCard className="w-4 h-4" />
-            Pay Deposit
-          </a>
+          <Dialog open={isPaymentModalOpen} onOpenChange={setIsPaymentModalOpen}>
+            <DialogTrigger asChild>
+              <button 
+                className="flex-1 rounded-full bg-[#1a2e4a] text-white hover:bg-[#152438] font-semibold px-4 py-3 flex items-center justify-center gap-2 text-sm transition-colors"
+              >
+                <CreditCard className="w-4 h-4" />
+                Pay Deposit
+              </button>
+            </DialogTrigger>
+            <PaymentModal />
+          </Dialog>
           <Button 
             variant="outline"
             className="flex-1 rounded-full font-semibold border-2 border-[#1a2e4a] text-[#1a2e4a] hover:bg-[#1a2e4a]/10 text-sm"
