@@ -392,57 +392,49 @@ export function TripPlanner() {
   );
 
   return (
-    <section id="planner" className="py-12 bg-secondary dark:bg-background">
-      <div className="container px-4 md:px-6 mx-auto max-w-xl">
+    <section id="planner" className="py-8 bg-secondary dark:bg-background">
+      <div className="container px-4 md:px-6 mx-auto max-w-5xl">
         
-        {/* Estimated Total Only */}
-        <h3 className="text-xl font-bold text-foreground mb-4 text-center">Estimated Total</h3>
+        {/* Horizontal Estimated Total Bar */}
         <div className={cn(
-          "rounded-2xl p-6 shadow-lg",
+          "rounded-2xl p-4 md:p-6 shadow-lg",
           hasHandlingFeeOnly ? "bg-[#34C759] text-white" : "bg-primary text-primary-foreground"
         )}>
-          <div className="space-y-4">
-            <div>
-              <span className="text-sm opacity-80">Per Day Starting From</span>
-              <p className="text-4xl font-bold mt-1">
-                {calculateTotal() > 0 ? `$${calculateTotal().toLocaleString()}~` : 
-                 hasHandlingFeeOnly ? "Contact for Quote" : "$600~"}
-              </p>
-            </div>
-            
-            {/* Default summary for Luxury Van */}
-            <div className="pt-4 border-t border-white/20 text-sm space-y-2">
-              <div className="flex justify-between">
-                <span className="opacity-80">Luxury Van</span>
-                <span>$600~</span>
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-8">
+            {/* Price Info */}
+            <div className="flex items-center gap-6 md:gap-8">
+              <div>
+                <span className="text-xs opacity-80">Per Day Starting From</span>
+                <p className="text-3xl md:text-4xl font-bold">
+                  {calculateTotal() > 0 ? `$${calculateTotal().toLocaleString()}~` : "$600~"}
+                </p>
+              </div>
+              <div className="hidden md:block h-12 w-px bg-white/20"></div>
+              <div className="hidden md:block">
+                <span className="text-xs opacity-80">Luxury Van</span>
+                <p className="text-lg font-semibold">$600~</p>
+              </div>
+              <div className="hidden md:block h-12 w-px bg-white/20"></div>
+              <div>
+                <span className="text-xs opacity-80">Deposit (20%)</span>
+                <p className="text-xl md:text-2xl font-bold">$120~</p>
               </div>
             </div>
             
-            {/* Deposit Fee */}
-            <div className="pt-4 border-t border-white/20">
-              <div className="flex justify-between items-center">
-                <span className="text-sm opacity-80">Deposit (20%)</span>
-                <span className="text-xl font-bold">$120~</span>
-              </div>
-            </div>
-
-            <div className="pt-4">
-              <span className="text-xs opacity-60 block mb-4">
-                *Starting price per day. Final quote provided after inquiry.
-              </span>
-              <div className="space-y-3">
-                <Dialog open={isPaymentModalOpen} onOpenChange={setIsPaymentModalOpen}>
-                  <DialogTrigger asChild>
-                    <Button 
-                      size="lg"
-                      variant="secondary"
-                      className="w-full rounded-full bg-card text-primary hover:bg-card/90 font-semibold"
-                      data-testid="button-pay-deposit"
-                    >
-                      <CreditCard className="w-4 h-4 mr-2" />
-                      Pay Deposit ($120)
-                    </Button>
-                  </DialogTrigger>
+            {/* Buttons */}
+            <div className="flex flex-col sm:flex-row gap-2 md:gap-3">
+              <Dialog open={isPaymentModalOpen} onOpenChange={setIsPaymentModalOpen}>
+                <DialogTrigger asChild>
+                  <Button 
+                    size="lg"
+                    variant="secondary"
+                    className="rounded-full bg-card text-primary hover:bg-card/90 font-semibold px-6"
+                    data-testid="button-pay-deposit"
+                  >
+                    <CreditCard className="w-4 h-4 mr-2" />
+                    Pay Deposit ($120)
+                  </Button>
+                </DialogTrigger>
                   <DialogContent className="bg-card text-foreground max-w-md">
                     <DialogHeader>
                       <DialogTitle>Pay Deposit</DialogTitle>
@@ -525,19 +517,22 @@ export function TripPlanner() {
                     </div>
                   </DialogContent>
                 </Dialog>
-                <Button 
-                  size="lg"
-                  variant="secondary"
-                  className="w-full rounded-full font-semibold bg-white/20 border-2 border-white hover:bg-white/30 text-white"
-                  onClick={scrollToContact}
-                  data-testid="button-get-quote"
-                >
-                  Or Get Quote First
-                </Button>
-              </div>
+              <Button 
+                size="lg"
+                variant="secondary"
+                className="rounded-full font-semibold bg-white/20 border-2 border-white hover:bg-white/30 text-white px-6"
+                onClick={scrollToContact}
+                data-testid="button-get-quote"
+              >
+                Or Get Quote First
+              </Button>
             </div>
           </div>
         </div>
+        
+        <p className="text-center text-xs text-muted-foreground mt-3">
+          *Starting price per day. Final quote provided after inquiry.
+        </p>
       </div>
     </section>
   );
