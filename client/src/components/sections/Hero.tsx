@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Star, Search, MapPin, Calendar, Users, Compass } from "lucide-react";
+import { Star, Search } from "lucide-react";
 import { useState, useEffect } from "react";
 import heroImage from "@assets/generated_images/tokyo_sunset_with_mt_fuji.png";
 
@@ -9,36 +8,54 @@ function CompactSearchBar() {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.9 }}
+      transition={{ delay: 0.8 }}
       className="mt-8 w-full max-w-4xl mx-auto px-4"
     >
-      <div className="bg-white rounded-full shadow-2xl p-2 flex items-center">
+      {/* Desktop version */}
+      <div className="hidden md:flex bg-white rounded-full shadow-2xl p-2 items-center">
         <div className="flex-1 grid grid-cols-5 divide-x divide-gray-200">
-          <div className="px-3 py-2 cursor-pointer hover:bg-gray-50 rounded-l-full transition-colors">
+          <div className="px-4 py-2 cursor-pointer hover:bg-gray-50 rounded-l-full transition-colors">
             <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Destination</div>
             <div className="text-sm text-gray-800 font-medium truncate">Tokyo & Beyond</div>
           </div>
-          <div className="px-3 py-2 cursor-pointer hover:bg-gray-50 transition-colors">
+          <div className="px-4 py-2 cursor-pointer hover:bg-gray-50 transition-colors">
             <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Travel Dates</div>
             <div className="text-sm text-gray-800 font-medium truncate">Select dates</div>
           </div>
-          <div className="px-3 py-2 cursor-pointer hover:bg-gray-50 transition-colors">
+          <div className="px-4 py-2 cursor-pointer hover:bg-gray-50 transition-colors">
             <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Guests</div>
             <div className="text-sm text-gray-800 font-medium truncate">2 travelers</div>
           </div>
-          <div className="px-3 py-2 cursor-pointer hover:bg-gray-50 transition-colors">
+          <div className="px-4 py-2 cursor-pointer hover:bg-gray-50 transition-colors">
             <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Vehicle</div>
             <div className="text-sm text-gray-800 font-medium truncate">Luxury Van</div>
           </div>
-          <div className="px-3 py-2 cursor-pointer hover:bg-gray-50 transition-colors">
+          <div className="px-4 py-2 cursor-pointer hover:bg-gray-50 transition-colors">
             <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Guide</div>
             <div className="text-sm text-gray-800 font-medium truncate">English Guide</div>
           </div>
         </div>
-        <a href="#contact" className="bg-[#1a2e4a] hover:bg-[#152438] text-white rounded-full p-3 ml-2 transition-colors flex-shrink-0">
-          <Search className="w-5 h-5" />
+        <a 
+          href="#contact" 
+          className="bg-[#1a2e4a] hover:bg-[#152438] text-white rounded-full px-6 py-3 ml-2 transition-colors flex-shrink-0 flex items-center gap-2 font-medium"
+          data-testid="button-get-quote-hero"
+        >
+          <Search className="w-4 h-4" />
+          Get Quote
         </a>
       </div>
+      
+      {/* Mobile version - simplified */}
+      <a 
+        href="#contact"
+        className="md:hidden block bg-white rounded-full shadow-2xl p-4 text-center"
+        data-testid="button-start-planning-mobile"
+      >
+        <div className="flex items-center justify-center gap-3">
+          <Search className="w-5 h-5 text-[#1a2e4a]" />
+          <span className="text-[#1a2e4a] font-semibold">Start Planning Your Trip</span>
+        </div>
+      </a>
     </motion.div>
   );
 }
@@ -174,21 +191,7 @@ export function Hero() {
           Experience Japan with the convenience of a private driver and the expertise of a local guide. Fully customizable itineraries for families, groups, and VIPs.
         </motion.p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-        >
-          <Button size="lg" className="rounded-full px-8 h-14 text-base bg-white text-[#1a2e4a] hover:bg-white/90 w-full sm:w-auto font-semibold" asChild>
-            <a href="#contact">Start Planning</a>
-          </Button>
-          <Button size="lg" variant="outline" className="rounded-full px-8 h-14 text-base border-white text-white hover:bg-white/10 w-full sm:w-auto bg-transparent backdrop-blur-sm" asChild>
-            <a href="#services">Explore Services</a>
-          </Button>
-        </motion.div>
-
-        {/* MOCKUP: Compact Search Bar */}
+        {/* Compact Search Bar - Configure Your Trip */}
         <CompactSearchBar />
       </div>
     </section>
