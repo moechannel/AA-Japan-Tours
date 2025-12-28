@@ -18,6 +18,7 @@ import BlogDetailPage from "@/pages/blog-detail";
 import AdminBlogsPage from "@/pages/admin-blogs";
 import AboutPage from "@/pages/about";
 import TravelAgentsPage from "@/pages/travel-agents";
+import HowToBookPage from "@/pages/how-to-book";
 import NotFound from "@/pages/not-found";
 
 function ScrollToTop() {
@@ -47,6 +48,7 @@ function Router() {
         <Route path="/admin/blogs" component={AdminBlogsPage} />
         <Route path="/about" component={AboutPage} />
         <Route path="/travel-agents" component={TravelAgentsPage} />
+        <Route path="/how-to-book" component={HowToBookPage} />
         <Route component={NotFound} />
       </Switch>
     </>
