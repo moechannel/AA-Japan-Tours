@@ -1,67 +1,343 @@
 import { motion } from "framer-motion";
-import { Star, Search, CreditCard, Loader2 } from "lucide-react";
-import { useState, useEffect } from "react";
+import { Star, Search, CreditCard, Loader2, ChevronDown, MapPin, Calendar, Users, Car, UserCheck, Check, Minus, Plus } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useMutation } from "@tanstack/react-query";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
+import { useTripConfig } from "@/contexts/TripContext";
 import heroImage from "@assets/generated_images/tokyo_sunset_with_mt_fuji.png";
 
+const destinations = [
+  { id: "tokyo", name: "Tokyo & Beyond", desc: "Explore the vibrant capital" },
+  { id: "kyoto", name: "Kyoto & Osaka", desc: "Traditional temples and modern cuisine" },
+  { id: "hakone", name: "Hakone & Mt. Fuji", desc: "Hot springs and iconic views" },
+  { id: "nikko", name: "Nikko", desc: "UNESCO World Heritage shrines" },
+  { id: "kamakura", name: "Kamakura", desc: "Historic seaside temples" },
+  { id: "custom", name: "Custom Itinerary", desc: "Design your own adventure" },
+];
+
+const vehicles = [
+  { id: "luxury-van", name: "Luxury Van", capacity: "Up to 6 guests", price: 600 },
+  { id: "mini-bus", name: "Mini Bus", capacity: "Up to 13 guests", price: 900 },
+  { id: "large-bus", name: "Large Bus", capacity: "Up to 45 guests", price: 1500 },
+];
+
+const guideOptions = [
+  { id: "english", name: "English Guide", desc: "Fluent English-speaking local guide" },
+  { id: "no-guide", name: "No Guide", desc: "Driver only (basic English)" },
+];
+
 function CompactSearchBar() {
+  const { config, updateConfig } = useTripConfig();
+  const [activePopover, setActivePopover] = useState<string | null>(null);
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
+
+  const selectedDestination = destinations.find(d => d.id === config.location) || destinations[0];
+  const selectedVehicle = vehicles.find(v => v.id === config.vehicleType) || vehicles[0];
+  const selectedGuide = config.hasGuide ? guideOptions[0] : guideOptions[1];
+
+  const formatDateDisplay = () => {
+    if (startDate && endDate) {
+      return `${startDate} - ${endDate}`;
+    }
+    if (startDate) {
+      return startDate;
+    }
+    return "Select dates";
+  };
+
+  const handleGetQuote = () => {
+    const contactSection = document.getElementById("contact");
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.8 }}
-      className="w-full max-w-4xl mx-auto px-4"
+      className="w-full max-w-5xl mx-auto px-4"
     >
       {/* Desktop version */}
       <div className="hidden md:flex bg-white rounded-full shadow-2xl p-2 items-center">
         <div className="flex-1 grid grid-cols-5 divide-x divide-gray-200">
-          <div className="px-4 py-2 cursor-pointer hover:bg-gray-50 rounded-l-full transition-colors">
-            <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Destination</div>
-            <div className="text-sm text-gray-800 font-medium truncate">Tokyo & Beyond</div>
-          </div>
-          <div className="px-4 py-2 cursor-pointer hover:bg-gray-50 transition-colors">
-            <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Travel Dates</div>
-            <div className="text-sm text-gray-800 font-medium truncate">Select dates</div>
-          </div>
-          <div className="px-4 py-2 cursor-pointer hover:bg-gray-50 transition-colors">
-            <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Guests</div>
-            <div className="text-sm text-gray-800 font-medium truncate">2 travelers</div>
-          </div>
-          <div className="px-4 py-2 cursor-pointer hover:bg-gray-50 transition-colors">
-            <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Vehicle</div>
-            <div className="text-sm text-gray-800 font-medium truncate">Luxury Van</div>
-          </div>
-          <div className="px-4 py-2 cursor-pointer hover:bg-gray-50 transition-colors">
-            <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Guide</div>
-            <div className="text-sm text-gray-800 font-medium truncate">English Guide</div>
-          </div>
+          {/* Destination */}
+          <Popover open={activePopover === "destination"} onOpenChange={(open) => setActivePopover(open ? "destination" : null)}>
+            <PopoverTrigger asChild>
+              <button className="px-4 py-2 cursor-pointer hover:bg-gray-50 rounded-l-full transition-colors text-left" data-testid="select-destination">
+                <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Destination</div>
+                <div className="text-sm text-gray-800 font-medium truncate flex items-center gap-1">
+                  {selectedDestination.name}
+                  <ChevronDown className="w-3 h-3 text-gray-400" />
+                </div>
+              </button>
+            </PopoverTrigger>
+            <PopoverContent className="w-72 p-2" align="start">
+              <div className="space-y-1">
+                {destinations.map((dest) => (
+                  <button
+                    key={dest.id}
+                    onClick={() => {
+                      updateConfig({ location: dest.id });
+                      setActivePopover(null);
+                    }}
+                    className={`w-full text-left px-3 py-2 rounded-lg transition-colors flex items-center gap-3 ${
+                      config.location === dest.id ? "bg-[#1a2e4a] text-white" : "hover:bg-gray-100"
+                    }`}
+                    data-testid={`destination-${dest.id}`}
+                  >
+                    <MapPin className={`w-4 h-4 ${config.location === dest.id ? "text-white" : "text-gray-400"}`} />
+                    <div>
+                      <div className="font-medium text-sm">{dest.name}</div>
+                      <div className={`text-xs ${config.location === dest.id ? "text-white/70" : "text-gray-500"}`}>{dest.desc}</div>
+                    </div>
+                    {config.location === dest.id && <Check className="w-4 h-4 ml-auto" />}
+                  </button>
+                ))}
+              </div>
+            </PopoverContent>
+          </Popover>
+
+          {/* Travel Dates */}
+          <Popover open={activePopover === "dates"} onOpenChange={(open) => setActivePopover(open ? "dates" : null)}>
+            <PopoverTrigger asChild>
+              <button className="px-4 py-2 cursor-pointer hover:bg-gray-50 transition-colors text-left" data-testid="select-dates">
+                <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Travel Dates</div>
+                <div className="text-sm text-gray-800 font-medium truncate flex items-center gap-1">
+                  {formatDateDisplay()}
+                  <ChevronDown className="w-3 h-3 text-gray-400" />
+                </div>
+              </button>
+            </PopoverTrigger>
+            <PopoverContent className="w-72 p-4" align="start">
+              <div className="space-y-4">
+                <div>
+                  <label className="text-xs text-gray-500 font-medium uppercase">Start Date</label>
+                  <input 
+                    type="date" 
+                    value={startDate}
+                    onChange={(e) => setStartDate(e.target.value)}
+                    className="w-full mt-1 px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#1a2e4a] focus:outline-none"
+                    data-testid="input-start-date"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs text-gray-500 font-medium uppercase">End Date</label>
+                  <input 
+                    type="date" 
+                    value={endDate}
+                    onChange={(e) => setEndDate(e.target.value)}
+                    min={startDate}
+                    className="w-full mt-1 px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#1a2e4a] focus:outline-none"
+                    data-testid="input-end-date"
+                  />
+                </div>
+                <Button 
+                  className="w-full bg-[#1a2e4a]" 
+                  onClick={() => setActivePopover(null)}
+                  data-testid="button-apply-dates"
+                >
+                  Apply
+                </Button>
+              </div>
+            </PopoverContent>
+          </Popover>
+
+          {/* Guests */}
+          <Popover open={activePopover === "guests"} onOpenChange={(open) => setActivePopover(open ? "guests" : null)}>
+            <PopoverTrigger asChild>
+              <button className="px-4 py-2 cursor-pointer hover:bg-gray-50 transition-colors text-left" data-testid="select-guests">
+                <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Guests</div>
+                <div className="text-sm text-gray-800 font-medium truncate flex items-center gap-1">
+                  {config.numberOfPeople} traveler{config.numberOfPeople !== 1 ? "s" : ""}
+                  <ChevronDown className="w-3 h-3 text-gray-400" />
+                </div>
+              </button>
+            </PopoverTrigger>
+            <PopoverContent className="w-64 p-4" align="start">
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="font-medium text-sm">Travelers</div>
+                  <div className="text-xs text-gray-500">Number of guests</div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <button 
+                    onClick={() => updateConfig({ numberOfPeople: Math.max(1, config.numberOfPeople - 1) })}
+                    className="w-8 h-8 rounded-full border flex items-center justify-center hover:bg-gray-100 transition-colors"
+                    disabled={config.numberOfPeople <= 1}
+                    data-testid="button-guests-minus"
+                  >
+                    <Minus className="w-4 h-4" />
+                  </button>
+                  <span className="text-lg font-semibold w-8 text-center">{config.numberOfPeople}</span>
+                  <button 
+                    onClick={() => updateConfig({ numberOfPeople: Math.min(45, config.numberOfPeople + 1) })}
+                    className="w-8 h-8 rounded-full border flex items-center justify-center hover:bg-gray-100 transition-colors"
+                    disabled={config.numberOfPeople >= 45}
+                    data-testid="button-guests-plus"
+                  >
+                    <Plus className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+              <p className="text-xs text-gray-400 mt-3">Max: 6 for Van, 13 for Mini Bus, 45 for Large Bus</p>
+            </PopoverContent>
+          </Popover>
+
+          {/* Vehicle */}
+          <Popover open={activePopover === "vehicle"} onOpenChange={(open) => setActivePopover(open ? "vehicle" : null)}>
+            <PopoverTrigger asChild>
+              <button className="px-4 py-2 cursor-pointer hover:bg-gray-50 transition-colors text-left" data-testid="select-vehicle">
+                <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Vehicle</div>
+                <div className="text-sm text-gray-800 font-medium truncate flex items-center gap-1">
+                  {selectedVehicle.name}
+                  <ChevronDown className="w-3 h-3 text-gray-400" />
+                </div>
+              </button>
+            </PopoverTrigger>
+            <PopoverContent className="w-72 p-2" align="start">
+              <div className="space-y-1">
+                {vehicles.map((vehicle) => (
+                  <button
+                    key={vehicle.id}
+                    onClick={() => {
+                      updateConfig({ vehicleType: vehicle.id, hasVehicle: true });
+                      setActivePopover(null);
+                    }}
+                    className={`w-full text-left px-3 py-2 rounded-lg transition-colors flex items-center gap-3 ${
+                      config.vehicleType === vehicle.id ? "bg-[#1a2e4a] text-white" : "hover:bg-gray-100"
+                    }`}
+                    data-testid={`vehicle-${vehicle.id}`}
+                  >
+                    <Car className={`w-4 h-4 ${config.vehicleType === vehicle.id ? "text-white" : "text-gray-400"}`} />
+                    <div className="flex-1">
+                      <div className="font-medium text-sm">{vehicle.name}</div>
+                      <div className={`text-xs ${config.vehicleType === vehicle.id ? "text-white/70" : "text-gray-500"}`}>{vehicle.capacity}</div>
+                    </div>
+                    <div className={`text-sm font-semibold ${config.vehicleType === vehicle.id ? "text-white" : "text-[#1a2e4a]"}`}>
+                      ${vehicle.price}/day
+                    </div>
+                    {config.vehicleType === vehicle.id && <Check className="w-4 h-4" />}
+                  </button>
+                ))}
+              </div>
+            </PopoverContent>
+          </Popover>
+
+          {/* Guide */}
+          <Popover open={activePopover === "guide"} onOpenChange={(open) => setActivePopover(open ? "guide" : null)}>
+            <PopoverTrigger asChild>
+              <button className="px-4 py-2 cursor-pointer hover:bg-gray-50 transition-colors text-left" data-testid="select-guide">
+                <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Guide</div>
+                <div className="text-sm text-gray-800 font-medium truncate flex items-center gap-1">
+                  {selectedGuide.name}
+                  <ChevronDown className="w-3 h-3 text-gray-400" />
+                </div>
+              </button>
+            </PopoverTrigger>
+            <PopoverContent className="w-72 p-2" align="start">
+              <div className="space-y-1">
+                {guideOptions.map((guide) => {
+                  const isSelected = (guide.id === "english" && config.hasGuide) || (guide.id === "no-guide" && !config.hasGuide);
+                  return (
+                    <button
+                      key={guide.id}
+                      onClick={() => {
+                        updateConfig({ hasGuide: guide.id === "english" });
+                        setActivePopover(null);
+                      }}
+                      className={`w-full text-left px-3 py-2 rounded-lg transition-colors flex items-center gap-3 ${
+                        isSelected ? "bg-[#1a2e4a] text-white" : "hover:bg-gray-100"
+                      }`}
+                      data-testid={`guide-${guide.id}`}
+                    >
+                      <UserCheck className={`w-4 h-4 ${isSelected ? "text-white" : "text-gray-400"}`} />
+                      <div>
+                        <div className="font-medium text-sm">{guide.name}</div>
+                        <div className={`text-xs ${isSelected ? "text-white/70" : "text-gray-500"}`}>{guide.desc}</div>
+                      </div>
+                      {isSelected && <Check className="w-4 h-4 ml-auto" />}
+                    </button>
+                  );
+                })}
+              </div>
+            </PopoverContent>
+          </Popover>
         </div>
-        <a 
-          href="#contact" 
+        <button 
+          onClick={handleGetQuote}
           className="bg-[#1a2e4a] hover:bg-[#152438] text-white rounded-full px-6 py-3 ml-2 transition-colors flex-shrink-0 flex items-center gap-2 font-medium"
           data-testid="button-get-quote-hero"
         >
           <Search className="w-4 h-4" />
           Get Quote
-        </a>
+        </button>
       </div>
       
-      {/* Mobile version - simplified */}
-      <a 
-        href="#contact"
-        className="md:hidden block bg-white rounded-full shadow-2xl p-4 text-center"
-        data-testid="button-start-planning-mobile"
-      >
-        <div className="flex items-center justify-center gap-3">
-          <Search className="w-5 h-5 text-[#1a2e4a]" />
-          <span className="text-[#1a2e4a] font-semibold">Start Planning Your Trip</span>
+      {/* Mobile version */}
+      <div className="md:hidden bg-white rounded-2xl shadow-2xl p-4">
+        <div className="grid grid-cols-2 gap-3 mb-3">
+          <Popover>
+            <PopoverTrigger asChild>
+              <button className="bg-gray-50 rounded-lg p-3 text-left" data-testid="mobile-select-destination">
+                <div className="text-[10px] text-gray-500 font-medium uppercase">Destination</div>
+                <div className="text-sm text-gray-800 font-medium truncate">{selectedDestination.name}</div>
+              </button>
+            </PopoverTrigger>
+            <PopoverContent className="w-64 p-2">
+              {destinations.map((dest) => (
+                <button
+                  key={dest.id}
+                  onClick={() => updateConfig({ location: dest.id })}
+                  className={`w-full text-left px-3 py-2 rounded-lg text-sm ${config.location === dest.id ? "bg-[#1a2e4a] text-white" : "hover:bg-gray-100"}`}
+                >
+                  {dest.name}
+                </button>
+              ))}
+            </PopoverContent>
+          </Popover>
+          <Popover>
+            <PopoverTrigger asChild>
+              <button className="bg-gray-50 rounded-lg p-3 text-left" data-testid="mobile-select-guests">
+                <div className="text-[10px] text-gray-500 font-medium uppercase">Guests</div>
+                <div className="text-sm text-gray-800 font-medium">{config.numberOfPeople} travelers</div>
+              </button>
+            </PopoverTrigger>
+            <PopoverContent className="w-48 p-4">
+              <div className="flex items-center justify-between">
+                <button 
+                  onClick={() => updateConfig({ numberOfPeople: Math.max(1, config.numberOfPeople - 1) })}
+                  className="w-10 h-10 rounded-full border flex items-center justify-center"
+                >
+                  <Minus className="w-4 h-4" />
+                </button>
+                <span className="text-xl font-semibold">{config.numberOfPeople}</span>
+                <button 
+                  onClick={() => updateConfig({ numberOfPeople: Math.min(45, config.numberOfPeople + 1) })}
+                  className="w-10 h-10 rounded-full border flex items-center justify-center"
+                >
+                  <Plus className="w-4 h-4" />
+                </button>
+              </div>
+            </PopoverContent>
+          </Popover>
         </div>
-      </a>
+        <button 
+          onClick={handleGetQuote}
+          className="w-full bg-[#1a2e4a] text-white rounded-full py-3 font-medium flex items-center justify-center gap-2"
+          data-testid="mobile-button-get-quote"
+        >
+          <Search className="w-4 h-4" />
+          Get Quote
+        </button>
+      </div>
     </motion.div>
   );
 }
