@@ -6,7 +6,7 @@ import tokyoImage from "@assets/generated_images/tokyo_cityscape_at_dusk.png";
 import osakaImage from "@assets/generated_images/osaka_castle_cherry_blossoms.png";
 import kyotoImage from "@assets/generated_images/kyoto_fushimi_inari_gates.png";
 import fujiImage from "@assets/generated_images/mount_fuji_lake_reflection.png";
-import fukuokaImage from "@assets/generated_images/fukuoka_yatai_food_stalls.png";
+import kamakuraImage from "@assets/generated_images/great_buddha_of_kamakura.png";
 import sumoImage from "@assets/generated_images/sumo_wrestlers_in_ring.png";
 
 const destinations = [
@@ -39,11 +39,11 @@ const destinations = [
     desc: "Witness Japan's most iconic landmark with stunning lake views and mountain adventures."
   },
   {
-    id: "fukuoka",
-    title: "Fukuoka",
-    image: fukuokaImage,
-    tags: ["Food", "Beaches", "Gateway"],
-    desc: "Discover famous yatai food stalls, beautiful beaches, and gateway to Kyushu's wonders."
+    id: "kamakura",
+    title: "Kamakura",
+    image: kamakuraImage,
+    tags: ["Temples", "Beach", "History"],
+    desc: "Explore the Great Buddha, ancient temples, and beautiful coastal scenery just south of Tokyo."
   },
   {
     id: "cultural",
