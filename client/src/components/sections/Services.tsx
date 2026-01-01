@@ -191,16 +191,16 @@ export function Services() {
           <div className="space-y-8">
             <div>
               <span className="text-primary font-medium tracking-wider text-sm uppercase mb-2 block">Expert Guidance</span>
-              <h3 className="text-3xl md:text-4xl font-serif font-bold mb-4">More Than Just a Driver</h3>
+              <h3 className="text-3xl md:text-4xl font-serif font-bold mb-4">Your Personal Travel Experts</h3>
               <p className="text-muted-foreground text-lg mb-6">
-                Add an experienced, Tokyo-based guide to your journey. They bridge the language gap and unlock the deeper stories behind every destination.
+                Our experienced, Tokyo-based guides bring your journey to life. They bridge the language gap, share insider knowledge, and ensure every moment of your trip is memorable.
               </p>
               <ul className="space-y-4">
                 {[
-                  "Deep knowledge of culture, history, and etiquette",
-                  "Seamless communication with locals",
-                  "Assistance with tickets and schedules",
-                  "Support for seniors and children"
+                  "Personalized itinerary planning and recommendations",
+                  "Deep knowledge of culture, history, and hidden gems",
+                  "Seamless communication and local connections",
+                  "Full support throughout your entire journey"
                 ].map((item, i) => (
                   <li key={i} className="flex items-center gap-3 text-primary/80">
                     <div className="w-1.5 h-1.5 rounded-full bg-primary" />
