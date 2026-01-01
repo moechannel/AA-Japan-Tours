@@ -117,7 +117,7 @@ function CompactSearchBar() {
               </button>
             </PopoverTrigger>
             <PopoverContent className="w-72 p-4" align="start">
-              <div className="space-y-4">
+              <div className="space-y-4" lang="en">
                 <div>
                   <label className="text-xs text-gray-500 font-medium uppercase">Start Date</label>
                   <input 
@@ -125,6 +125,8 @@ function CompactSearchBar() {
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
                     className="w-full mt-1 px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#1a2e4a] focus:outline-none"
+                    lang="en-US"
+                    placeholder="mm/dd/yyyy"
                     data-testid="input-start-date"
                   />
                 </div>
@@ -136,6 +138,8 @@ function CompactSearchBar() {
                     onChange={(e) => setEndDate(e.target.value)}
                     min={startDate}
                     className="w-full mt-1 px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#1a2e4a] focus:outline-none"
+                    lang="en-US"
+                    placeholder="mm/dd/yyyy"
                     data-testid="input-end-date"
                   />
                 </div>
