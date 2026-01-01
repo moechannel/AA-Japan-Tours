@@ -688,7 +688,7 @@ function EstimatedTotalBar() {
         <div className="bg-gray-100 rounded-lg p-4 mt-4">
           <div className="flex justify-between text-sm">
             <span className="text-gray-600">Trip Total (Luxury Van)</span>
-            <span className="font-medium">$600~</span>
+            <span className="font-medium">$600</span>
           </div>
           <div className="flex justify-between text-lg font-bold mt-2">
             <span>Deposit (20%)</span>
@@ -732,17 +732,17 @@ function EstimatedTotalBar() {
           <div className="flex items-center gap-8">
             <div className="pl-4">
               <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Per Day From</span>
-              <p className="text-2xl font-bold text-gray-800">$600~</p>
+              <p className="text-2xl font-bold text-gray-800">$600</p>
             </div>
             <div className="h-10 w-px bg-gray-200"></div>
             <div>
               <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Luxury Van</span>
-              <p className="text-lg font-semibold text-gray-800">$600~</p>
+              <p className="text-lg font-semibold text-gray-800">$600</p>
             </div>
             <div className="h-10 w-px bg-gray-200"></div>
             <div>
               <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Deposit (20%)</span>
-              <p className="text-xl font-bold text-gray-800">$120~</p>
+              <p className="text-xl font-bold text-gray-800">$120</p>
             </div>
           </div>
           
@@ -778,11 +778,11 @@ function EstimatedTotalBar() {
         <div className="flex items-center justify-between mb-3">
           <div>
             <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Per Day From</span>
-            <p className="text-2xl font-bold text-gray-800">$600~</p>
+            <p className="text-2xl font-bold text-gray-800">$600</p>
           </div>
           <div>
             <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Deposit</span>
-            <p className="text-xl font-bold text-gray-800">$120~</p>
+            <p className="text-xl font-bold text-gray-800">$120</p>
           </div>
         </div>
         <div className="flex gap-2">
