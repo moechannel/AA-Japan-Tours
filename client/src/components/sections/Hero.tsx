@@ -12,12 +12,11 @@ import { useTripConfig } from "@/contexts/TripContext";
 import heroImage from "@assets/generated_images/tokyo_sunset_with_mt_fuji.png";
 
 const destinations = [
-  { id: "tokyo", name: "Tokyo & Beyond", desc: "Explore the vibrant capital" },
-  { id: "kyoto", name: "Kyoto & Osaka", desc: "Traditional temples and modern cuisine" },
-  { id: "hakone", name: "Hakone & Mt. Fuji", desc: "Hot springs and iconic views" },
-  { id: "nikko", name: "Nikko", desc: "UNESCO World Heritage shrines" },
+  { id: "tokyo", name: "Tokyo", desc: "Explore the vibrant capital" },
+  { id: "osaka", name: "Osaka", desc: "Street food and nightlife" },
+  { id: "kyoto", name: "Kyoto", desc: "Traditional temples and geisha" },
+  { id: "fuji-hakone", name: "Mt. Fuji & Hakone", desc: "Hot springs and iconic views" },
   { id: "kamakura", name: "Kamakura", desc: "Historic seaside temples" },
-  { id: "custom", name: "Custom Itinerary", desc: "Design your own adventure" },
 ];
 
 const vehicles = [
@@ -47,10 +46,26 @@ function CompactSearchBar() {
   const [endDate, setEndDate] = useState("");
 
   const [selectedExperiences, setSelectedExperiences] = useState<string[]>([]);
+  const [selectedDestinations, setSelectedDestinations] = useState<string[]>(["tokyo"]);
   
-  const selectedDestination = destinations.find(d => d.id === config.location) || destinations[0];
   const selectedVehicle = vehicles.find(v => v.id === config.vehicleType) || vehicles[0];
   const selectedGuide = config.hasGuide ? guideOptions[0] : guideOptions[1];
+
+  const toggleDestination = (destId: string) => {
+    setSelectedDestinations(prev => {
+      if (prev.includes(destId)) {
+        return prev.length > 1 ? prev.filter(id => id !== destId) : prev;
+      }
+      return [...prev, destId];
+    });
+  };
+
+  const getDestinationsDisplay = () => {
+    if (selectedDestinations.length === 1) {
+      return destinations.find(d => d.id === selectedDestinations[0])?.name || "Select";
+    }
+    return `${selectedDestinations.length} Destinations`;
+  };
 
   const toggleExperience = (expId: string) => {
     if (expId === "none") {
@@ -117,33 +132,33 @@ function CompactSearchBar() {
               <button className="px-4 py-2 cursor-pointer hover:bg-gray-50 rounded-l-full transition-colors text-left" data-testid="select-destination">
                 <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Destination</div>
                 <div className="text-sm text-gray-800 font-medium truncate flex items-center gap-1">
-                  {selectedDestination.name}
+                  {getDestinationsDisplay()}
                   <ChevronDown className="w-3 h-3 text-gray-400" />
                 </div>
               </button>
             </PopoverTrigger>
             <PopoverContent className="w-72 p-2" align="start">
               <div className="space-y-1">
-                {destinations.map((dest) => (
-                  <button
-                    key={dest.id}
-                    onClick={() => {
-                      updateConfig({ location: dest.id });
-                      setActivePopover(null);
-                    }}
-                    className={`w-full text-left px-3 py-2 rounded-lg transition-colors flex items-center gap-3 ${
-                      config.location === dest.id ? "bg-[#1a2e4a] text-white" : "hover:bg-gray-100"
-                    }`}
-                    data-testid={`destination-${dest.id}`}
-                  >
-                    <MapPin className={`w-4 h-4 ${config.location === dest.id ? "text-white" : "text-gray-400"}`} />
-                    <div>
-                      <div className="font-medium text-sm">{dest.name}</div>
-                      <div className={`text-xs ${config.location === dest.id ? "text-white/70" : "text-gray-500"}`}>{dest.desc}</div>
-                    </div>
-                    {config.location === dest.id && <Check className="w-4 h-4 ml-auto" />}
-                  </button>
-                ))}
+                {destinations.map((dest) => {
+                  const isSelected = selectedDestinations.includes(dest.id);
+                  return (
+                    <button
+                      key={dest.id}
+                      onClick={() => toggleDestination(dest.id)}
+                      className={`w-full text-left px-3 py-2 rounded-lg transition-colors flex items-center gap-3 ${
+                        isSelected ? "bg-[#1a2e4a] text-white" : "hover:bg-gray-100"
+                      }`}
+                      data-testid={`destination-${dest.id}`}
+                    >
+                      <MapPin className={`w-4 h-4 ${isSelected ? "text-white" : "text-gray-400"}`} />
+                      <div>
+                        <div className="font-medium text-sm">{dest.name}</div>
+                        <div className={`text-xs ${isSelected ? "text-white/70" : "text-gray-500"}`}>{dest.desc}</div>
+                      </div>
+                      {isSelected && <Check className="w-4 h-4 ml-auto" />}
+                    </button>
+                  );
+                })}
               </div>
             </PopoverContent>
           </Popover>
@@ -475,19 +490,23 @@ function CompactSearchBar() {
             <PopoverTrigger asChild>
               <button className="bg-gray-50 rounded-lg p-3 text-left" data-testid="mobile-select-destination">
                 <div className="text-[10px] text-gray-500 font-medium uppercase">Destination</div>
-                <div className="text-sm text-gray-800 font-medium truncate">{selectedDestination.name}</div>
+                <div className="text-sm text-gray-800 font-medium truncate">{getDestinationsDisplay()}</div>
               </button>
             </PopoverTrigger>
             <PopoverContent className="w-64 p-2">
-              {destinations.map((dest) => (
-                <button
-                  key={dest.id}
-                  onClick={() => updateConfig({ location: dest.id })}
-                  className={`w-full text-left px-3 py-2 rounded-lg text-sm ${config.location === dest.id ? "bg-[#1a2e4a] text-white" : "hover:bg-gray-100"}`}
-                >
-                  {dest.name}
-                </button>
-              ))}
+              {destinations.map((dest) => {
+                const isSelected = selectedDestinations.includes(dest.id);
+                return (
+                  <button
+                    key={dest.id}
+                    onClick={() => toggleDestination(dest.id)}
+                    className={`w-full text-left px-3 py-2 rounded-lg text-sm flex items-center justify-between ${isSelected ? "bg-[#1a2e4a] text-white" : "hover:bg-gray-100"}`}
+                  >
+                    {dest.name}
+                    {isSelected && <Check className="w-4 h-4" />}
+                  </button>
+                );
+              })}
             </PopoverContent>
           </Popover>
           <Popover>
