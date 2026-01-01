@@ -727,22 +727,17 @@ function EstimatedTotalBar() {
     >
       {/* Desktop version */}
       <div className="hidden md:block bg-white rounded-full shadow-2xl p-4 md:p-5">
-        <div className="flex items-center justify-between gap-8">
+        <div className="flex items-center justify-between gap-6">
           {/* Price Info */}
-          <div className="flex items-center gap-8">
+          <div className="flex items-center gap-6">
             <div className="pl-4">
-              <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Per Day From</span>
-              <p className="text-2xl font-bold text-gray-800">$600</p>
-            </div>
-            <div className="h-10 w-px bg-gray-200"></div>
-            <div>
-              <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Luxury Van</span>
-              <p className="text-lg font-semibold text-gray-800">$600</p>
+              <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Starting From</span>
+              <p className="text-2xl font-bold text-gray-800">$600<span className="text-sm font-normal text-gray-500">/day</span></p>
             </div>
             <div className="h-10 w-px bg-gray-200"></div>
             <div>
               <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Deposit (20%)</span>
-              <p className="text-xl font-bold text-gray-800">$120</p>
+              <p className="text-2xl font-bold text-[#1a2e4a]">$120</p>
             </div>
           </div>
           
