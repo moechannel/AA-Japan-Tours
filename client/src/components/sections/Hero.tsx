@@ -42,11 +42,23 @@ function CompactSearchBar() {
   const selectedGuide = config.hasGuide ? guideOptions[0] : guideOptions[1];
 
   const formatDateDisplay = () => {
-    if (startDate && endDate) {
-      return `${startDate} - ${endDate}`;
+    const formatDate = (dateStr: string) => {
+      if (!dateStr || dateStr.includes("undefined")) return "";
+      const parts = dateStr.split("-");
+      if (parts.length !== 3 || !parts[0] || !parts[1] || !parts[2]) return "";
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const month = months[parseInt(parts[1]) - 1] || "";
+      return `${month} ${parseInt(parts[2])}, ${parts[0]}`;
+    };
+    
+    const formattedStart = formatDate(startDate);
+    const formattedEnd = formatDate(endDate);
+    
+    if (formattedStart && formattedEnd) {
+      return `${formattedStart} - ${formattedEnd}`;
     }
-    if (startDate) {
-      return startDate;
+    if (formattedStart) {
+      return formattedStart;
     }
     return "Select dates";
   };
@@ -116,32 +128,133 @@ function CompactSearchBar() {
                 </div>
               </button>
             </PopoverTrigger>
-            <PopoverContent className="w-72 p-4" align="start">
-              <div className="space-y-4" lang="en">
+            <PopoverContent className="w-80 p-4" align="start">
+              <div className="space-y-4">
                 <div>
-                  <label className="text-xs text-gray-500 font-medium uppercase">Start Date</label>
-                  <input 
-                    type="date" 
-                    value={startDate}
-                    onChange={(e) => setStartDate(e.target.value)}
-                    className="w-full mt-1 px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#1a2e4a] focus:outline-none"
-                    lang="en-US"
-                    placeholder="mm/dd/yyyy"
-                    data-testid="input-start-date"
-                  />
+                  <label className="text-xs text-gray-500 font-medium uppercase mb-2 block">Start Date</label>
+                  <div className="flex gap-2">
+                    <select
+                      value={startDate.split("-")[1] || ""}
+                      onChange={(e) => {
+                        const parts = startDate.split("-");
+                        const year = parts[0] || new Date().getFullYear().toString();
+                        const day = parts[2] || "01";
+                        setStartDate(`${year}-${e.target.value}-${day}`);
+                      }}
+                      className="flex-1 px-2 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#1a2e4a] focus:outline-none"
+                      data-testid="select-start-month"
+                    >
+                      <option value="">Month</option>
+                      <option value="01">January</option>
+                      <option value="02">February</option>
+                      <option value="03">March</option>
+                      <option value="04">April</option>
+                      <option value="05">May</option>
+                      <option value="06">June</option>
+                      <option value="07">July</option>
+                      <option value="08">August</option>
+                      <option value="09">September</option>
+                      <option value="10">October</option>
+                      <option value="11">November</option>
+                      <option value="12">December</option>
+                    </select>
+                    <select
+                      value={startDate.split("-")[2] || ""}
+                      onChange={(e) => {
+                        const parts = startDate.split("-");
+                        const year = parts[0] || new Date().getFullYear().toString();
+                        const month = parts[1] || "01";
+                        setStartDate(`${year}-${month}-${e.target.value}`);
+                      }}
+                      className="w-20 px-2 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#1a2e4a] focus:outline-none"
+                      data-testid="select-start-day"
+                    >
+                      <option value="">Day</option>
+                      {Array.from({ length: 31 }, (_, i) => (
+                        <option key={i + 1} value={String(i + 1).padStart(2, "0")}>{i + 1}</option>
+                      ))}
+                    </select>
+                    <select
+                      value={startDate.split("-")[0] || ""}
+                      onChange={(e) => {
+                        const parts = startDate.split("-");
+                        const month = parts[1] || "01";
+                        const day = parts[2] || "01";
+                        setStartDate(`${e.target.value}-${month}-${day}`);
+                      }}
+                      className="w-24 px-2 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#1a2e4a] focus:outline-none"
+                      data-testid="select-start-year"
+                    >
+                      <option value="">Year</option>
+                      {Array.from({ length: 3 }, (_, i) => {
+                        const year = new Date().getFullYear() + i;
+                        return <option key={year} value={year}>{year}</option>;
+                      })}
+                    </select>
+                  </div>
                 </div>
                 <div>
-                  <label className="text-xs text-gray-500 font-medium uppercase">End Date</label>
-                  <input 
-                    type="date" 
-                    value={endDate}
-                    onChange={(e) => setEndDate(e.target.value)}
-                    min={startDate}
-                    className="w-full mt-1 px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#1a2e4a] focus:outline-none"
-                    lang="en-US"
-                    placeholder="mm/dd/yyyy"
-                    data-testid="input-end-date"
-                  />
+                  <label className="text-xs text-gray-500 font-medium uppercase mb-2 block">End Date</label>
+                  <div className="flex gap-2">
+                    <select
+                      value={endDate.split("-")[1] || ""}
+                      onChange={(e) => {
+                        const parts = endDate.split("-");
+                        const year = parts[0] || new Date().getFullYear().toString();
+                        const day = parts[2] || "01";
+                        setEndDate(`${year}-${e.target.value}-${day}`);
+                      }}
+                      className="flex-1 px-2 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#1a2e4a] focus:outline-none"
+                      data-testid="select-end-month"
+                    >
+                      <option value="">Month</option>
+                      <option value="01">January</option>
+                      <option value="02">February</option>
+                      <option value="03">March</option>
+                      <option value="04">April</option>
+                      <option value="05">May</option>
+                      <option value="06">June</option>
+                      <option value="07">July</option>
+                      <option value="08">August</option>
+                      <option value="09">September</option>
+                      <option value="10">October</option>
+                      <option value="11">November</option>
+                      <option value="12">December</option>
+                    </select>
+                    <select
+                      value={endDate.split("-")[2] || ""}
+                      onChange={(e) => {
+                        const parts = endDate.split("-");
+                        const year = parts[0] || new Date().getFullYear().toString();
+                        const month = parts[1] || "01";
+                        setEndDate(`${year}-${month}-${e.target.value}`);
+                      }}
+                      className="w-20 px-2 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#1a2e4a] focus:outline-none"
+                      data-testid="select-end-day"
+                    >
+                      <option value="">Day</option>
+                      {Array.from({ length: 31 }, (_, i) => (
+                        <option key={i + 1} value={String(i + 1).padStart(2, "0")}>{i + 1}</option>
+                      ))}
+                    </select>
+                    <select
+                      value={endDate.split("-")[0] || ""}
+                      onChange={(e) => {
+                        const parts = endDate.split("-");
+                        const month = parts[1] || "01";
+                        const day = parts[2] || "01";
+                        setEndDate(`${e.target.value}-${month}-${day}`);
+                      }}
+                      className="w-24 px-2 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#1a2e4a] focus:outline-none"
+                      data-testid="select-end-year"
+                    >
+                      <option value="">Year</option>
+                      {Array.from({ length: 3 }, (_, i) => {
+                        const year = new Date().getFullYear() + i;
+                        return <option key={year} value={year}>{year}</option>;
+                      })}
+                    </select>
+                  </div>
                 </div>
                 <Button 
                   className="w-full bg-[#1a2e4a]" 
