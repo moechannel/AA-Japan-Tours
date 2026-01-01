@@ -46,12 +46,31 @@ function CompactSearchBar() {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
 
-  const [selectedExperience, setSelectedExperience] = useState("none");
+  const [selectedExperiences, setSelectedExperiences] = useState<string[]>([]);
   
   const selectedDestination = destinations.find(d => d.id === config.location) || destinations[0];
   const selectedVehicle = vehicles.find(v => v.id === config.vehicleType) || vehicles[0];
   const selectedGuide = config.hasGuide ? guideOptions[0] : guideOptions[1];
-  const selectedCulture = culturalExperiences.find(e => e.id === selectedExperience) || culturalExperiences[5];
+
+  const toggleExperience = (expId: string) => {
+    if (expId === "none") {
+      setSelectedExperiences([]);
+    } else {
+      setSelectedExperiences(prev => 
+        prev.includes(expId) 
+          ? prev.filter(id => id !== expId)
+          : [...prev, expId]
+      );
+    }
+  };
+
+  const getExperiencesDisplay = () => {
+    if (selectedExperiences.length === 0) return "No Experiences";
+    if (selectedExperiences.length === 1) {
+      return culturalExperiences.find(e => e.id === selectedExperiences[0])?.name || "1 Experience";
+    }
+    return `${selectedExperiences.length} Experiences`;
+  };
 
   const formatDateDisplay = () => {
     const formatDate = (dateStr: string) => {
@@ -326,33 +345,35 @@ function CompactSearchBar() {
               <button className="px-4 py-2 cursor-pointer hover:bg-gray-50 transition-colors text-left" data-testid="select-culture">
                 <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Experiences</div>
                 <div className="text-sm text-gray-800 font-medium truncate flex items-center gap-1">
-                  {selectedCulture.name}
+                  {getExperiencesDisplay()}
                   <ChevronDown className="w-3 h-3 text-gray-400" />
                 </div>
               </button>
             </PopoverTrigger>
             <PopoverContent className="w-72 p-2" align="start">
               <div className="space-y-1">
-                {culturalExperiences.map((exp) => (
-                  <button
-                    key={exp.id}
-                    onClick={() => {
-                      setSelectedExperience(exp.id);
-                      setActivePopover(null);
-                    }}
-                    className={`w-full text-left px-3 py-2 rounded-lg transition-colors flex items-center gap-3 ${
-                      selectedExperience === exp.id ? "bg-[#1a2e4a] text-white" : "hover:bg-gray-100"
-                    }`}
-                    data-testid={`culture-${exp.id}`}
-                  >
-                    <Sparkles className={`w-4 h-4 ${selectedExperience === exp.id ? "text-white" : "text-gray-400"}`} />
-                    <div>
-                      <div className="font-medium text-sm">{exp.name}</div>
-                      <div className={`text-xs ${selectedExperience === exp.id ? "text-white/70" : "text-gray-500"}`}>{exp.desc}</div>
-                    </div>
-                    {selectedExperience === exp.id && <Check className="w-4 h-4 ml-auto" />}
-                  </button>
-                ))}
+                {culturalExperiences.map((exp) => {
+                  const isSelected = exp.id === "none" 
+                    ? selectedExperiences.length === 0 
+                    : selectedExperiences.includes(exp.id);
+                  return (
+                    <button
+                      key={exp.id}
+                      onClick={() => toggleExperience(exp.id)}
+                      className={`w-full text-left px-3 py-2 rounded-lg transition-colors flex items-center gap-3 ${
+                        isSelected ? "bg-[#1a2e4a] text-white" : "hover:bg-gray-100"
+                      }`}
+                      data-testid={`culture-${exp.id}`}
+                    >
+                      <Sparkles className={`w-4 h-4 ${isSelected ? "text-white" : "text-gray-400"}`} />
+                      <div>
+                        <div className="font-medium text-sm">{exp.name}</div>
+                        <div className={`text-xs ${isSelected ? "text-white/70" : "text-gray-500"}`}>{exp.desc}</div>
+                      </div>
+                      {isSelected && <Check className="w-4 h-4 ml-auto" />}
+                    </button>
+                  );
+                })}
               </div>
             </PopoverContent>
           </Popover>
