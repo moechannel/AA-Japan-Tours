@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Star, Search, CreditCard, Loader2, ChevronDown, MapPin, Calendar, Users, Car, UserCheck, Check, Minus, Plus } from "lucide-react";
+import { Star, Search, CreditCard, Loader2, ChevronDown, MapPin, Calendar, Users, Car, UserCheck, Check, Minus, Plus, Sparkles } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
@@ -31,15 +31,27 @@ const guideOptions = [
   { id: "no-guide", name: "No Guide", desc: "Driver only (basic English)" },
 ];
 
+const culturalExperiences = [
+  { id: "tea-ceremony", name: "Tea Ceremony", desc: "Traditional matcha experience" },
+  { id: "sake-tasting", name: "Sake Tasting", desc: "Premium sake brewery visit" },
+  { id: "kimono", name: "Kimono Rental", desc: "Dress in traditional attire" },
+  { id: "sushi-class", name: "Sushi Making", desc: "Learn from master chefs" },
+  { id: "calligraphy", name: "Calligraphy", desc: "Japanese brush writing art" },
+  { id: "none", name: "No Experiences", desc: "Focus on sightseeing" },
+];
+
 function CompactSearchBar() {
   const { config, updateConfig } = useTripConfig();
   const [activePopover, setActivePopover] = useState<string | null>(null);
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
 
+  const [selectedExperience, setSelectedExperience] = useState("none");
+  
   const selectedDestination = destinations.find(d => d.id === config.location) || destinations[0];
   const selectedVehicle = vehicles.find(v => v.id === config.vehicleType) || vehicles[0];
   const selectedGuide = config.hasGuide ? guideOptions[0] : guideOptions[1];
+  const selectedCulture = culturalExperiences.find(e => e.id === selectedExperience) || culturalExperiences[5];
 
   const formatDateDisplay = () => {
     const formatDate = (dateStr: string) => {
@@ -75,11 +87,11 @@ function CompactSearchBar() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.8 }}
-      className="w-full max-w-5xl mx-auto px-4"
+      className="w-full max-w-6xl mx-auto px-4"
     >
       {/* Desktop version */}
       <div className="hidden md:flex bg-white rounded-full shadow-2xl p-2 items-center">
-        <div className="flex-1 grid grid-cols-5 divide-x divide-gray-200">
+        <div className="flex-1 grid grid-cols-6 divide-x divide-gray-200">
           {/* Destination */}
           <Popover open={activePopover === "destination"} onOpenChange={(open) => setActivePopover(open ? "destination" : null)}>
             <PopoverTrigger asChild>
@@ -384,6 +396,43 @@ function CompactSearchBar() {
                     </button>
                   );
                 })}
+              </div>
+            </PopoverContent>
+          </Popover>
+
+          {/* Cultural Experiences */}
+          <Popover open={activePopover === "culture"} onOpenChange={(open) => setActivePopover(open ? "culture" : null)}>
+            <PopoverTrigger asChild>
+              <button className="px-4 py-2 cursor-pointer hover:bg-gray-50 transition-colors text-left" data-testid="select-culture">
+                <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Experiences</div>
+                <div className="text-sm text-gray-800 font-medium truncate flex items-center gap-1">
+                  {selectedCulture.name}
+                  <ChevronDown className="w-3 h-3 text-gray-400" />
+                </div>
+              </button>
+            </PopoverTrigger>
+            <PopoverContent className="w-72 p-2" align="end">
+              <div className="space-y-1">
+                {culturalExperiences.map((exp) => (
+                  <button
+                    key={exp.id}
+                    onClick={() => {
+                      setSelectedExperience(exp.id);
+                      setActivePopover(null);
+                    }}
+                    className={`w-full text-left px-3 py-2 rounded-lg transition-colors flex items-center gap-3 ${
+                      selectedExperience === exp.id ? "bg-[#1a2e4a] text-white" : "hover:bg-gray-100"
+                    }`}
+                    data-testid={`culture-${exp.id}`}
+                  >
+                    <Sparkles className={`w-4 h-4 ${selectedExperience === exp.id ? "text-white" : "text-gray-400"}`} />
+                    <div>
+                      <div className="font-medium text-sm">{exp.name}</div>
+                      <div className={`text-xs ${selectedExperience === exp.id ? "text-white/70" : "text-gray-500"}`}>{exp.desc}</div>
+                    </div>
+                    {selectedExperience === exp.id && <Check className="w-4 h-4 ml-auto" />}
+                  </button>
+                ))}
               </div>
             </PopoverContent>
           </Popover>
