@@ -19,7 +19,6 @@ export function Navbar() {
   const navLinks = [
     { name: "Services", href: "#services" },
     { name: "How to Book", href: "/how-to-book" },
-    { name: "Process", href: "#process" },
     { name: "Why Us", href: "#why-us" },
     { name: "For Agents", href: "/travel-agents" },
     { name: "Blog", href: "/blogs" },
