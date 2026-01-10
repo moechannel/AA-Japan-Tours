@@ -1,7 +1,10 @@
 import OpenAI from "openai";
 import { storage } from "./storage";
 
-const openai = new OpenAI();
+const openai = new OpenAI({
+  apiKey: process.env.AI_INTEGRATIONS_OPENAI_API_KEY,
+  baseURL: process.env.AI_INTEGRATIONS_OPENAI_BASE_URL,
+});
 
 const BLOG_TOPICS = [
   { category: "Culture", topics: ["Traditional festivals", "Tea ceremony", "Kimono culture", "Geisha traditions", "Shinto shrines", "Buddhist temples", "Japanese etiquette", "Seasonal celebrations", "Martial arts", "Traditional crafts"] },
