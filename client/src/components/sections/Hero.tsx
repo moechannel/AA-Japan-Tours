@@ -52,6 +52,21 @@ function CompactSearchBar() {
   const selectedVehicle = vehicles.find(v => v.id === config.vehicleType) || vehicles[0];
   const selectedGuide = config.hasGuide ? guideOptions[0] : guideOptions[1];
 
+  const getVehicleForGuests = (guestCount: number) => {
+    if (guestCount <= 6) return "luxury-van";
+    if (guestCount <= 13) return "mini-bus";
+    return "large-bus";
+  };
+
+  const handleGuestChange = (newCount: number) => {
+    const appropriateVehicle = getVehicleForGuests(newCount);
+    updateConfig({ 
+      numberOfPeople: newCount, 
+      vehicleType: appropriateVehicle,
+      hasVehicle: true 
+    });
+  };
+
   const toggleDestination = (destId: string) => {
     setSelectedDestinations(prev => {
       if (prev.includes(destId)) {
@@ -333,7 +348,7 @@ function CompactSearchBar() {
                 </div>
                 <div className="flex items-center gap-3">
                   <button 
-                    onClick={() => updateConfig({ numberOfPeople: Math.max(1, config.numberOfPeople - 1) })}
+                    onClick={() => handleGuestChange(Math.max(1, config.numberOfPeople - 1))}
                     className="w-8 h-8 rounded-full border flex items-center justify-center hover:bg-gray-100 transition-colors"
                     disabled={config.numberOfPeople <= 1}
                     data-testid="button-guests-minus"
@@ -342,7 +357,7 @@ function CompactSearchBar() {
                   </button>
                   <span className="text-lg font-semibold w-8 text-center">{config.numberOfPeople}</span>
                   <button 
-                    onClick={() => updateConfig({ numberOfPeople: Math.min(45, config.numberOfPeople + 1) })}
+                    onClick={() => handleGuestChange(Math.min(45, config.numberOfPeople + 1))}
                     className="w-8 h-8 rounded-full border flex items-center justify-center hover:bg-gray-100 transition-colors"
                     disabled={config.numberOfPeople >= 45}
                     data-testid="button-guests-plus"
@@ -550,6 +565,7 @@ function CompactSearchBar() {
 }
 
 function EstimatedTotalBar() {
+  const { config } = useTripConfig();
   const { executeRecaptcha } = useGoogleReCaptcha();
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
   const [paymentForm, setPaymentForm] = useState({
@@ -558,6 +574,15 @@ function EstimatedTotalBar() {
     dates: "",
     message: ""
   });
+
+  const vehiclePrices: Record<string, number> = {
+    "luxury-van": 600,
+    "mini-bus": 900,
+    "large-bus": 1500
+  };
+
+  const currentPrice = vehiclePrices[config.vehicleType] || 600;
+  const depositAmount = Math.round(currentPrice * 0.2);
 
   const scrollToContact = () => {
     const contactSection = document.getElementById("contact");
@@ -614,20 +639,20 @@ function EstimatedTotalBar() {
       name: paymentForm.name,
       email: paymentForm.email,
       dates: paymentForm.dates,
-      guests: "2",
+      guests: String(config.numberOfPeople),
       message: paymentForm.message || null,
-      location: "Tokyo",
-      hasVehicle: true,
-      vehicleType: "luxury-van",
-      hasGuide: false,
+      location: config.location || "Tokyo",
+      hasVehicle: config.hasVehicle,
+      vehicleType: config.vehicleType,
+      hasGuide: config.hasGuide,
       hasRestaurants: false,
       hasTickets: false,
       hasVip: false,
       hasCulture: false,
       cultureExperiences: [],
-      estimatedTotal: 600,
-      depositAmount: 120,
-      numberOfPeople: 2,
+      estimatedTotal: currentPrice,
+      depositAmount: depositAmount,
+      numberOfPeople: config.numberOfPeople,
       recaptchaToken: recaptchaToken
     };
 
@@ -688,12 +713,12 @@ function EstimatedTotalBar() {
         
         <div className="bg-gray-100 rounded-lg p-4 mt-4">
           <div className="flex justify-between text-sm">
-            <span className="text-gray-600">Trip Total (Luxury Van)</span>
-            <span className="font-medium">$600</span>
+            <span className="text-gray-600">Trip Total ({config.numberOfPeople} guests)</span>
+            <span className="font-medium">${currentPrice}/day</span>
           </div>
           <div className="flex justify-between text-lg font-bold mt-2">
             <span>Deposit (20%)</span>
-            <span className="text-[#1a2e4a]">$120</span>
+            <span className="text-[#1a2e4a]">${depositAmount}</span>
           </div>
         </div>
         
@@ -733,12 +758,12 @@ function EstimatedTotalBar() {
           <div className="flex items-center gap-6">
             <div className="pl-4">
               <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Starting From</span>
-              <p className="text-2xl font-bold text-gray-800">$600<span className="text-sm font-normal text-gray-500">/day</span></p>
+              <p className="text-2xl font-bold text-gray-800">${currentPrice}<span className="text-sm font-normal text-gray-500">/day</span></p>
             </div>
             <div className="h-10 w-px bg-gray-200"></div>
             <div>
               <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Deposit (20%)</span>
-              <p className="text-2xl font-bold text-[#1a2e4a]">$120</p>
+              <p className="text-2xl font-bold text-[#1a2e4a]">${depositAmount}</p>
             </div>
           </div>
           
@@ -751,7 +776,7 @@ function EstimatedTotalBar() {
                   data-testid="button-pay-deposit-hero"
                 >
                   <CreditCard className="w-4 h-4" />
-                  Pay Deposit ($120)
+                  Pay Deposit (${depositAmount})
                 </button>
               </DialogTrigger>
               <PaymentModal />
@@ -774,11 +799,11 @@ function EstimatedTotalBar() {
         <div className="flex items-center justify-between mb-3">
           <div>
             <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Per Day From</span>
-            <p className="text-2xl font-bold text-gray-800">$600</p>
+            <p className="text-2xl font-bold text-gray-800">${currentPrice}</p>
           </div>
           <div>
             <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Deposit</span>
-            <p className="text-xl font-bold text-gray-800">$120</p>
+            <p className="text-xl font-bold text-gray-800">${depositAmount}</p>
           </div>
         </div>
         <div className="flex gap-2">
