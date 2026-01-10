@@ -17,9 +17,9 @@ export function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "Services", href: "#services" },
+    { name: "Services", href: "/#services" },
     { name: "How to Book", href: "/how-to-book" },
-    { name: "Why Us", href: "#why-us" },
+    { name: "Why Us", href: "/#why-us" },
     { name: "For Agents", href: "/travel-agents" },
     { name: "Blog", href: "/blogs" },
   ];
@@ -88,7 +88,7 @@ export function Navbar() {
             )}
             asChild
           >
-            <a href="#planner">Plan My Trip</a>
+            <a href="/#planner">Plan My Trip</a>
           </Button>
         </div>
 
@@ -141,7 +141,7 @@ export function Navbar() {
             X (Twitter)
           </a>
           <Button className="w-full mt-2" asChild onClick={() => setIsMobileMenuOpen(false)}>
-            <a href="#planner">Plan My Trip</a>
+            <a href="/#planner">Plan My Trip</a>
           </Button>
         </div>
       )}
