@@ -299,13 +299,38 @@ export async function registerRoutes(
         },
       ];
 
-      for (const post of blogPosts) {
-        await storage.createBlogPost(post);
+      for (let i = 0; i < blogPosts.length; i++) {
+        const post = blogPosts[i];
+        // Set publishedAt with older dates for seeded posts so AI-generated ones appear first
+        const publishedAt = new Date(Date.now() - (blogPosts.length - i) * 24 * 60 * 60 * 1000);
+        await storage.createBlogPost({ ...post, publishedAt });
       }
 
       res.json({ message: "Blog posts seeded successfully", count: blogPosts.length });
     } catch (error: any) {
       res.status(500).json({ message: error.message || "Failed to seed blogs" });
+    }
+  });
+
+  // Fix blog post dates (one-time use to fix null publishedAt dates)
+  app.get("/api/fix-blog-dates", async (_req, res) => {
+    try {
+      const allPosts = await storage.getAllBlogPosts();
+      let fixed = 0;
+      
+      for (let i = 0; i < allPosts.length; i++) {
+        const post = allPosts[i];
+        if (!post.publishedAt && post.isPublished) {
+          // Set older dates for posts without publishedAt (seeded posts)
+          const publishedAt = new Date(Date.now() - (allPosts.length - i) * 24 * 60 * 60 * 1000);
+          await storage.updateBlogPost(post.id, { publishedAt });
+          fixed++;
+        }
+      }
+      
+      res.json({ message: `Fixed ${fixed} blog posts with missing dates` });
+    } catch (error: any) {
+      res.status(500).json({ message: error.message || "Failed to fix blog dates" });
     }
   });
 
