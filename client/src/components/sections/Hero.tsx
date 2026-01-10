@@ -36,7 +36,8 @@ const culturalExperiences = [
   { id: "kimono", name: "Kimono Rental", desc: "Dress in traditional attire" },
   { id: "sushi-class", name: "Sushi Making", desc: "Learn from master chefs" },
   { id: "calligraphy", name: "Calligraphy", desc: "Japanese brush writing art" },
-  { id: "none", name: "No Experiences", desc: "Focus on sightseeing" },
+  { id: "kobe-beef", name: "Kobe Beef Farm Tour", desc: "Visit authentic Wagyu farms" },
+  { id: "none", name: "Add Experience", desc: "Browse more options" },
 ];
 
 function CompactSearchBar() {
@@ -80,7 +81,7 @@ function CompactSearchBar() {
   };
 
   const getExperiencesDisplay = () => {
-    if (selectedExperiences.length === 0) return "No Experiences";
+    if (selectedExperiences.length === 0) return "Add Experience";
     if (selectedExperiences.length === 1) {
       return culturalExperiences.find(e => e.id === selectedExperiences[0])?.name || "1 Experience";
     }
