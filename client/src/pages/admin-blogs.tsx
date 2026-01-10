@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Plus, Edit, Trash2, Eye, ArrowLeft, Save, Loader2 } from "lucide-react";
+import { Plus, Edit, Trash2, Eye, ArrowLeft, Save, Loader2, Sparkles } from "lucide-react";
 
 interface BlogPost {
   id: number;
@@ -38,6 +38,7 @@ export default function AdminBlogsPage() {
   const [isEditorOpen, setIsEditorOpen] = useState(false);
   const [editingPost, setEditingPost] = useState<BlogPost | null>(null);
   const [formData, setFormData] = useState(emptyPost);
+  const [adminPassword, setAdminPassword] = useState("");
 
   const { data: posts, isLoading } = useQuery<BlogPost[]>({
     queryKey: ["admin-blogs"],
@@ -103,6 +104,26 @@ export default function AdminBlogsPage() {
     },
   });
 
+  const generateMutation = useMutation({
+    mutationFn: async (password: string) => {
+      const res = await fetch("/api/admin/blogs/generate", {
+        method: "POST",
+        headers: { 
+          "Content-Type": "application/json",
+          "x-admin-password": password,
+        },
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.message || "Failed to generate blog");
+      }
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-blogs"] });
+    },
+  });
+
   const handleEdit = (post: BlogPost) => {
     setEditingPost(post);
     setFormData({
@@ -153,10 +174,44 @@ export default function AdminBlogsPage() {
             </Link>
             <h1 className="text-xl font-bold text-primary">Blog Admin</h1>
           </div>
-          <Button onClick={handleNew} data-testid="button-new-blog">
-            <Plus className="w-4 h-4 mr-2" />
-            New Post
-          </Button>
+          <div className="flex items-center gap-2">
+            <Input
+              type="password"
+              placeholder="Admin password"
+              value={adminPassword}
+              onChange={(e) => setAdminPassword(e.target.value)}
+              className="w-36"
+              data-testid="input-admin-password"
+            />
+            <Button 
+              variant="outline" 
+              onClick={() => {
+                if (!adminPassword) {
+                  alert("Please enter admin password");
+                  return;
+                }
+                generateMutation.mutate(adminPassword);
+              }}
+              disabled={generateMutation.isPending || !adminPassword}
+              data-testid="button-generate-ai-blog"
+            >
+              {generateMutation.isPending ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Generating...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="w-4 h-4 mr-2" />
+                  AI Generate
+                </>
+              )}
+            </Button>
+            <Button onClick={handleNew} data-testid="button-new-blog">
+              <Plus className="w-4 h-4 mr-2" />
+              New Post
+            </Button>
+          </div>
         </div>
       </header>
 
