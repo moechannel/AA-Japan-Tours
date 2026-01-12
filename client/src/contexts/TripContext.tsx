@@ -5,8 +5,7 @@ interface TripConfig {
   selectedDestinations: string[];
   tourGuideRecommendation: boolean;
   numberOfPeople: number;
-  startDate: Date | undefined;
-  endDate: Date | undefined;
+  travelDate: Date | undefined;
   hasVehicle: boolean;
   vehicleType: string;
   hasGuide: boolean;
@@ -32,8 +31,7 @@ export function TripProvider({ children }: { children: ReactNode }) {
     selectedDestinations: [],
     tourGuideRecommendation: false,
     numberOfPeople: 4,
-    startDate: undefined,
-    endDate: undefined,
+    travelDate: undefined,
     hasVehicle: true,
     vehicleType: "luxury-van",
     hasGuide: false,

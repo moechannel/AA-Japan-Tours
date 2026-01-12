@@ -43,8 +43,7 @@ const culturalExperiences = [
 function CompactSearchBar() {
   const { config, updateConfig } = useTripConfig();
   const [activePopover, setActivePopover] = useState<string | null>(null);
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
+  const [travelDate, setTravelDate] = useState("");
 
   const [selectedExperiences, setSelectedExperiences] = useState<string[]>([]);
   const [selectedDestinations, setSelectedDestinations] = useState<string[]>(["tokyo"]);
@@ -104,25 +103,12 @@ function CompactSearchBar() {
   };
 
   const formatDateDisplay = () => {
-    const formatDate = (dateStr: string) => {
-      if (!dateStr || dateStr.includes("undefined")) return "";
-      const parts = dateStr.split("-");
-      if (parts.length !== 3 || !parts[0] || !parts[1] || !parts[2]) return "";
-      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      const month = months[parseInt(parts[1]) - 1] || "";
-      return `${month} ${parseInt(parts[2])}, ${parts[0]}`;
-    };
-    
-    const formattedStart = formatDate(startDate);
-    const formattedEnd = formatDate(endDate);
-    
-    if (formattedStart && formattedEnd) {
-      return `${formattedStart} - ${formattedEnd}`;
-    }
-    if (formattedStart) {
-      return formattedStart;
-    }
-    return "Select dates";
+    if (!travelDate || travelDate.includes("undefined")) return "Select date";
+    const parts = travelDate.split("-");
+    if (parts.length !== 3 || !parts[0] || !parts[1] || !parts[2]) return "Select date";
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const month = months[parseInt(parts[1]) - 1] || "";
+    return `${month} ${parseInt(parts[2])}, ${parts[0]}`;
   };
 
   const handleGetQuote = () => {
@@ -179,11 +165,11 @@ function CompactSearchBar() {
             </PopoverContent>
           </Popover>
 
-          {/* Travel Dates */}
+          {/* Travel Date */}
           <Popover open={activePopover === "dates"} onOpenChange={(open) => setActivePopover(open ? "dates" : null)}>
             <PopoverTrigger asChild>
               <button className="px-4 py-2 cursor-pointer hover:bg-gray-50 transition-colors text-left" data-testid="select-dates">
-                <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Travel Dates</div>
+                <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Travel Date</div>
                 <div className="text-sm text-gray-800 font-medium truncate flex items-center gap-1">
                   {formatDateDisplay()}
                   <ChevronDown className="w-3 h-3 text-gray-400" />
@@ -193,18 +179,18 @@ function CompactSearchBar() {
             <PopoverContent className="w-80 p-4" align="start">
               <div className="space-y-4">
                 <div>
-                  <label className="text-xs text-gray-500 font-medium uppercase mb-2 block">Start Date</label>
+                  <label className="text-xs text-gray-500 font-medium uppercase mb-2 block">Select Date</label>
                   <div className="flex gap-2">
                     <select
-                      value={startDate.split("-")[1] || ""}
+                      value={travelDate.split("-")[1] || ""}
                       onChange={(e) => {
-                        const parts = startDate.split("-");
+                        const parts = travelDate.split("-");
                         const year = parts[0] || new Date().getFullYear().toString();
                         const day = parts[2] || "01";
-                        setStartDate(`${year}-${e.target.value}-${day}`);
+                        setTravelDate(`${year}-${e.target.value}-${day}`);
                       }}
                       className="flex-1 px-2 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#1a2e4a] focus:outline-none"
-                      data-testid="select-start-month"
+                      data-testid="select-month"
                     >
                       <option value="">Month</option>
                       <option value="01">January</option>
@@ -221,15 +207,15 @@ function CompactSearchBar() {
                       <option value="12">December</option>
                     </select>
                     <select
-                      value={startDate.split("-")[2] || ""}
+                      value={travelDate.split("-")[2] || ""}
                       onChange={(e) => {
-                        const parts = startDate.split("-");
+                        const parts = travelDate.split("-");
                         const year = parts[0] || new Date().getFullYear().toString();
                         const month = parts[1] || "01";
-                        setStartDate(`${year}-${month}-${e.target.value}`);
+                        setTravelDate(`${year}-${month}-${e.target.value}`);
                       }}
                       className="w-20 px-2 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#1a2e4a] focus:outline-none"
-                      data-testid="select-start-day"
+                      data-testid="select-day"
                     >
                       <option value="">Day</option>
                       {Array.from({ length: 31 }, (_, i) => (
@@ -237,78 +223,15 @@ function CompactSearchBar() {
                       ))}
                     </select>
                     <select
-                      value={startDate.split("-")[0] || ""}
+                      value={travelDate.split("-")[0] || ""}
                       onChange={(e) => {
-                        const parts = startDate.split("-");
+                        const parts = travelDate.split("-");
                         const month = parts[1] || "01";
                         const day = parts[2] || "01";
-                        setStartDate(`${e.target.value}-${month}-${day}`);
+                        setTravelDate(`${e.target.value}-${month}-${day}`);
                       }}
                       className="w-24 px-2 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#1a2e4a] focus:outline-none"
-                      data-testid="select-start-year"
-                    >
-                      <option value="">Year</option>
-                      {Array.from({ length: 3 }, (_, i) => {
-                        const year = new Date().getFullYear() + i;
-                        return <option key={year} value={year}>{year}</option>;
-                      })}
-                    </select>
-                  </div>
-                </div>
-                <div>
-                  <label className="text-xs text-gray-500 font-medium uppercase mb-2 block">End Date</label>
-                  <div className="flex gap-2">
-                    <select
-                      value={endDate.split("-")[1] || ""}
-                      onChange={(e) => {
-                        const parts = endDate.split("-");
-                        const year = parts[0] || new Date().getFullYear().toString();
-                        const day = parts[2] || "01";
-                        setEndDate(`${year}-${e.target.value}-${day}`);
-                      }}
-                      className="flex-1 px-2 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#1a2e4a] focus:outline-none"
-                      data-testid="select-end-month"
-                    >
-                      <option value="">Month</option>
-                      <option value="01">January</option>
-                      <option value="02">February</option>
-                      <option value="03">March</option>
-                      <option value="04">April</option>
-                      <option value="05">May</option>
-                      <option value="06">June</option>
-                      <option value="07">July</option>
-                      <option value="08">August</option>
-                      <option value="09">September</option>
-                      <option value="10">October</option>
-                      <option value="11">November</option>
-                      <option value="12">December</option>
-                    </select>
-                    <select
-                      value={endDate.split("-")[2] || ""}
-                      onChange={(e) => {
-                        const parts = endDate.split("-");
-                        const year = parts[0] || new Date().getFullYear().toString();
-                        const month = parts[1] || "01";
-                        setEndDate(`${year}-${month}-${e.target.value}`);
-                      }}
-                      className="w-20 px-2 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#1a2e4a] focus:outline-none"
-                      data-testid="select-end-day"
-                    >
-                      <option value="">Day</option>
-                      {Array.from({ length: 31 }, (_, i) => (
-                        <option key={i + 1} value={String(i + 1).padStart(2, "0")}>{i + 1}</option>
-                      ))}
-                    </select>
-                    <select
-                      value={endDate.split("-")[0] || ""}
-                      onChange={(e) => {
-                        const parts = endDate.split("-");
-                        const month = parts[1] || "01";
-                        const day = parts[2] || "01";
-                        setEndDate(`${e.target.value}-${month}-${day}`);
-                      }}
-                      className="w-24 px-2 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-[#1a2e4a] focus:outline-none"
-                      data-testid="select-end-year"
+                      data-testid="select-year"
                     >
                       <option value="">Year</option>
                       {Array.from({ length: 3 }, (_, i) => {
@@ -321,7 +244,7 @@ function CompactSearchBar() {
                 <Button 
                   className="w-full bg-[#1a2e4a]" 
                   onClick={() => setActivePopover(null)}
-                  data-testid="button-apply-dates"
+                  data-testid="button-apply-date"
                 >
                   Apply
                 </Button>
