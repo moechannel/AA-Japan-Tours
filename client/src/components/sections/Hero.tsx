@@ -46,7 +46,7 @@ function CompactSearchBar() {
   const [travelDate, setTravelDate] = useState("");
 
   const [selectedExperiences, setSelectedExperiences] = useState<string[]>([]);
-  const [selectedDestinations, setSelectedDestinations] = useState<string[]>(["tokyo"]);
+  const [selectedDestination, setSelectedDestination] = useState("tokyo");
   
   const selectedVehicle = vehicles.find(v => v.id === config.vehicleType) || vehicles[0];
   const selectedGuide = config.hasGuide ? guideOptions[0] : guideOptions[1];
@@ -66,20 +66,13 @@ function CompactSearchBar() {
     });
   };
 
-  const toggleDestination = (destId: string) => {
-    setSelectedDestinations(prev => {
-      if (prev.includes(destId)) {
-        return prev.length > 1 ? prev.filter(id => id !== destId) : prev;
-      }
-      return [...prev, destId];
-    });
+  const selectDestination = (destId: string) => {
+    setSelectedDestination(destId);
+    setActivePopover(null);
   };
 
-  const getDestinationsDisplay = () => {
-    if (selectedDestinations.length === 1) {
-      return destinations.find(d => d.id === selectedDestinations[0])?.name || "Select";
-    }
-    return `${selectedDestinations.length} Destinations`;
+  const getDestinationDisplay = () => {
+    return destinations.find(d => d.id === selectedDestination)?.name || "Select";
   };
 
   const toggleExperience = (expId: string) => {
@@ -134,7 +127,7 @@ function CompactSearchBar() {
               <button className="px-4 py-2 cursor-pointer hover:bg-gray-50 rounded-l-full transition-colors text-left" data-testid="select-destination">
                 <div className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Destination</div>
                 <div className="text-sm text-gray-800 font-medium truncate flex items-center gap-1">
-                  {getDestinationsDisplay()}
+                  {getDestinationDisplay()}
                   <ChevronDown className="w-3 h-3 text-gray-400" />
                 </div>
               </button>
@@ -142,11 +135,11 @@ function CompactSearchBar() {
             <PopoverContent className="w-72 p-2" align="start">
               <div className="space-y-1">
                 {destinations.map((dest) => {
-                  const isSelected = selectedDestinations.includes(dest.id);
+                  const isSelected = selectedDestination === dest.id;
                   return (
                     <button
                       key={dest.id}
-                      onClick={() => toggleDestination(dest.id)}
+                      onClick={() => selectDestination(dest.id)}
                       className={`w-full text-left px-3 py-2 rounded-lg transition-colors flex items-center gap-3 ${
                         isSelected ? "bg-[#1a2e4a] text-white" : "hover:bg-gray-100"
                       }`}
@@ -429,16 +422,16 @@ function CompactSearchBar() {
             <PopoverTrigger asChild>
               <button className="bg-gray-50 rounded-lg p-3 text-left" data-testid="mobile-select-destination">
                 <div className="text-[10px] text-gray-500 font-medium uppercase">Destination</div>
-                <div className="text-sm text-gray-800 font-medium truncate">{getDestinationsDisplay()}</div>
+                <div className="text-sm text-gray-800 font-medium truncate">{getDestinationDisplay()}</div>
               </button>
             </PopoverTrigger>
             <PopoverContent className="w-64 p-2">
               {destinations.map((dest) => {
-                const isSelected = selectedDestinations.includes(dest.id);
+                const isSelected = selectedDestination === dest.id;
                 return (
                   <button
                     key={dest.id}
-                    onClick={() => toggleDestination(dest.id)}
+                    onClick={() => selectDestination(dest.id)}
                     className={`w-full text-left px-3 py-2 rounded-lg text-sm flex items-center justify-between ${isSelected ? "bg-[#1a2e4a] text-white" : "hover:bg-gray-100"}`}
                   >
                     {dest.name}
