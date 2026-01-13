@@ -576,90 +576,6 @@ function EstimatedTotalBar() {
     await checkoutMutation.mutateAsync(inquiry.id);
   };
 
-  const PaymentModal = () => (
-    <DialogContent className="bg-white text-gray-900 max-w-md">
-      <DialogHeader>
-        <DialogTitle>Pay Deposit</DialogTitle>
-        <DialogDescription>
-          Secure your booking with a 20% deposit. You'll be redirected to our secure payment page.
-        </DialogDescription>
-      </DialogHeader>
-      <div className="space-y-4 mt-4">
-        <div className="space-y-2">
-          <Label htmlFor="pay-name">Full Name *</Label>
-          <Input 
-            id="pay-name"
-            value={paymentForm.name}
-            onChange={(e) => setPaymentForm(prev => ({ ...prev, name: e.target.value }))}
-            placeholder="Taro Tanaka"
-            data-testid="input-pay-name"
-          />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="pay-email">Email *</Label>
-          <Input 
-            id="pay-email"
-            type="email"
-            value={paymentForm.email}
-            onChange={(e) => setPaymentForm(prev => ({ ...prev, email: e.target.value }))}
-            placeholder="your@email.com"
-            data-testid="input-pay-email"
-          />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="pay-dates">Travel Dates *</Label>
-          <Input 
-            id="pay-dates"
-            value={paymentForm.dates}
-            onChange={(e) => setPaymentForm(prev => ({ ...prev, dates: e.target.value }))}
-            placeholder="e.g., March 15-20, 2025"
-            data-testid="input-pay-dates"
-          />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="pay-message">Special Requests (Optional)</Label>
-          <Input 
-            id="pay-message"
-            value={paymentForm.message}
-            onChange={(e) => setPaymentForm(prev => ({ ...prev, message: e.target.value }))}
-            placeholder="Any special requirements"
-            data-testid="input-pay-message"
-          />
-        </div>
-        
-        <div className="bg-gray-100 rounded-lg p-4 mt-4">
-          <div className="flex justify-between text-sm">
-            <span className="text-gray-600">Trip Total ({config.numberOfPeople} guests)</span>
-            <span className="font-medium">${currentPrice}/day</span>
-          </div>
-          <div className="flex justify-between text-lg font-bold mt-2">
-            <span>Deposit (20%)</span>
-            <span className="text-[#1a2e4a]">${depositAmount}</span>
-          </div>
-        </div>
-        
-        <Button 
-          className="w-full bg-[#1a2e4a] hover:bg-[#152438]"
-          onClick={handlePayDeposit}
-          disabled={!paymentForm.name || !paymentForm.email || !paymentForm.dates || createInquiryMutation.isPending || checkoutMutation.isPending}
-          data-testid="button-proceed-payment"
-        >
-          {(createInquiryMutation.isPending || checkoutMutation.isPending) ? (
-            <>
-              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-              Processing...
-            </>
-          ) : (
-            <>
-              <CreditCard className="w-4 h-4 mr-2" />
-              Proceed to Payment
-            </>
-          )}
-        </Button>
-      </div>
-    </DialogContent>
-  );
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -695,7 +611,87 @@ function EstimatedTotalBar() {
                   Pay Deposit (${depositAmount})
                 </button>
               </DialogTrigger>
-              <PaymentModal />
+              <DialogContent className="bg-white text-gray-900 max-w-md">
+                <DialogHeader>
+                  <DialogTitle>Pay Deposit</DialogTitle>
+                  <DialogDescription>
+                    Secure your booking with a 20% deposit. You'll be redirected to our secure payment page.
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="space-y-4 mt-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="pay-name">Full Name *</Label>
+                    <Input 
+                      id="pay-name"
+                      value={paymentForm.name}
+                      onChange={(e) => setPaymentForm(prev => ({ ...prev, name: e.target.value }))}
+                      placeholder="Taro Tanaka"
+                      data-testid="input-pay-name"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="pay-email">Email *</Label>
+                    <Input 
+                      id="pay-email"
+                      type="email"
+                      value={paymentForm.email}
+                      onChange={(e) => setPaymentForm(prev => ({ ...prev, email: e.target.value }))}
+                      placeholder="your@email.com"
+                      data-testid="input-pay-email"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="pay-dates">Travel Date *</Label>
+                    <Input 
+                      id="pay-dates"
+                      value={paymentForm.dates}
+                      onChange={(e) => setPaymentForm(prev => ({ ...prev, dates: e.target.value }))}
+                      placeholder="e.g., March 15, 2025"
+                      data-testid="input-pay-dates"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="pay-message">Special Requests (Optional)</Label>
+                    <Input 
+                      id="pay-message"
+                      value={paymentForm.message}
+                      onChange={(e) => setPaymentForm(prev => ({ ...prev, message: e.target.value }))}
+                      placeholder="Any special requirements"
+                      data-testid="input-pay-message"
+                    />
+                  </div>
+                  
+                  <div className="bg-gray-100 rounded-lg p-4 mt-4">
+                    <div className="flex justify-between text-sm">
+                      <span className="text-gray-600">Trip Total ({config.numberOfPeople} guests)</span>
+                      <span className="font-medium">${currentPrice}/day</span>
+                    </div>
+                    <div className="flex justify-between text-lg font-bold mt-2">
+                      <span>Deposit (20%)</span>
+                      <span className="text-[#1a2e4a]">${depositAmount}</span>
+                    </div>
+                  </div>
+                  
+                  <Button 
+                    className="w-full bg-[#1a2e4a] hover:bg-[#152438]"
+                    onClick={handlePayDeposit}
+                    disabled={!paymentForm.name || !paymentForm.email || !paymentForm.dates || createInquiryMutation.isPending || checkoutMutation.isPending}
+                    data-testid="button-proceed-payment"
+                  >
+                    {(createInquiryMutation.isPending || checkoutMutation.isPending) ? (
+                      <>
+                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        Processing...
+                      </>
+                    ) : (
+                      <>
+                        <CreditCard className="w-4 h-4 mr-2" />
+                        Proceed to Payment
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </DialogContent>
             </Dialog>
             <Button 
               size="lg"
@@ -732,7 +728,82 @@ function EstimatedTotalBar() {
                 Pay Deposit
               </button>
             </DialogTrigger>
-            <PaymentModal />
+            <DialogContent className="bg-white text-gray-900 max-w-md">
+              <DialogHeader>
+                <DialogTitle>Pay Deposit</DialogTitle>
+                <DialogDescription>
+                  Secure your booking with a 20% deposit. You'll be redirected to our secure payment page.
+                </DialogDescription>
+              </DialogHeader>
+              <div className="space-y-4 mt-4">
+                <div className="space-y-2">
+                  <Label htmlFor="mobile-pay-name">Full Name *</Label>
+                  <Input 
+                    id="mobile-pay-name"
+                    value={paymentForm.name}
+                    onChange={(e) => setPaymentForm(prev => ({ ...prev, name: e.target.value }))}
+                    placeholder="Taro Tanaka"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="mobile-pay-email">Email *</Label>
+                  <Input 
+                    id="mobile-pay-email"
+                    type="email"
+                    value={paymentForm.email}
+                    onChange={(e) => setPaymentForm(prev => ({ ...prev, email: e.target.value }))}
+                    placeholder="your@email.com"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="mobile-pay-dates">Travel Date *</Label>
+                  <Input 
+                    id="mobile-pay-dates"
+                    value={paymentForm.dates}
+                    onChange={(e) => setPaymentForm(prev => ({ ...prev, dates: e.target.value }))}
+                    placeholder="e.g., March 15, 2025"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="mobile-pay-message">Special Requests (Optional)</Label>
+                  <Input 
+                    id="mobile-pay-message"
+                    value={paymentForm.message}
+                    onChange={(e) => setPaymentForm(prev => ({ ...prev, message: e.target.value }))}
+                    placeholder="Any special requirements"
+                  />
+                </div>
+                
+                <div className="bg-gray-100 rounded-lg p-4 mt-4">
+                  <div className="flex justify-between text-sm">
+                    <span className="text-gray-600">Trip Total ({config.numberOfPeople} guests)</span>
+                    <span className="font-medium">${currentPrice}/day</span>
+                  </div>
+                  <div className="flex justify-between text-lg font-bold mt-2">
+                    <span>Deposit (20%)</span>
+                    <span className="text-[#1a2e4a]">${depositAmount}</span>
+                  </div>
+                </div>
+                
+                <Button 
+                  className="w-full bg-[#1a2e4a] hover:bg-[#152438]"
+                  onClick={handlePayDeposit}
+                  disabled={!paymentForm.name || !paymentForm.email || !paymentForm.dates || createInquiryMutation.isPending || checkoutMutation.isPending}
+                >
+                  {(createInquiryMutation.isPending || checkoutMutation.isPending) ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Processing...
+                    </>
+                  ) : (
+                    <>
+                      <CreditCard className="w-4 h-4 mr-2" />
+                      Proceed to Payment
+                    </>
+                  )}
+                </Button>
+              </div>
+            </DialogContent>
           </Dialog>
           <Button 
             variant="outline"
