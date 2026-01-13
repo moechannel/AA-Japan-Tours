@@ -49,4 +49,3 @@ integrations = ["stripe:2.0.0", "google-mail:1.0.0", "javascript_openai_ai_integ
 [userenv]
 
 [userenv.shared]
-VITE_RECAPTCHA_SITE_KEY = "${RECAPTCHA_SITE_KEY}"

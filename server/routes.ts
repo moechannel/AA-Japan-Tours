@@ -98,6 +98,16 @@ export async function registerRoutes(
     }
   });
 
+  // Get reCAPTCHA site key
+  app.get("/api/recaptcha/config", async (_req, res) => {
+    try {
+      const siteKey = process.env.RECAPTCHA_SITE_KEY || "";
+      res.json({ siteKey });
+    } catch (error: any) {
+      res.status(500).json({ message: error.message || "Failed to get reCAPTCHA config" });
+    }
+  });
+
   // Create checkout session for trip deposit
   app.post("/api/trip-inquiries/:id/checkout", async (req, res) => {
     try {
