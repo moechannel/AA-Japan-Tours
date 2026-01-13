@@ -4,6 +4,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Calendar, User, ArrowLeft, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEffect } from "react";
+import ReactMarkdown from "react-markdown";
 
 interface BlogPost {
   id: number;
@@ -121,12 +122,40 @@ export default function BlogDetailPage() {
             />
           )}
 
-          <div className="prose prose-lg max-w-none text-foreground">
-            {post.content.split('\n\n').map((paragraph, index) => (
-              <p key={index} className="mb-4 leading-relaxed">
-                {paragraph}
-              </p>
-            ))}
+          <div className="prose prose-lg max-w-none text-foreground prose-headings:text-primary prose-headings:font-serif prose-h2:text-2xl prose-h3:text-xl prose-p:leading-relaxed prose-img:rounded-xl prose-img:shadow-lg prose-img:my-6">
+            <ReactMarkdown
+              components={{
+                img: ({ node, ...props }) => (
+                  <img 
+                    {...props} 
+                    className="w-full rounded-xl shadow-lg my-6" 
+                    loading="lazy"
+                  />
+                ),
+                p: ({ node, children, ...props }) => (
+                  <p {...props} className="mb-4 leading-relaxed">
+                    {children}
+                  </p>
+                ),
+                h2: ({ node, children, ...props }) => (
+                  <h2 {...props} className="text-2xl font-serif font-bold text-primary mt-8 mb-4">
+                    {children}
+                  </h2>
+                ),
+                h3: ({ node, children, ...props }) => (
+                  <h3 {...props} className="text-xl font-serif font-semibold text-primary mt-6 mb-3">
+                    {children}
+                  </h3>
+                ),
+                strong: ({ node, children, ...props }) => (
+                  <strong {...props} className="font-semibold text-primary">
+                    {children}
+                  </strong>
+                ),
+              }}
+            >
+              {post.content}
+            </ReactMarkdown>
           </div>
 
           <div className="mt-12 pt-8 border-t">
