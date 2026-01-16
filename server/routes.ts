@@ -3,9 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertTripInquirySchema, insertBlogPostSchema, insertPartnerShopSchema, insertCulturalExperienceAdminSchema } from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
-import { stripeService } from "./stripeService";
-import { getStripePublishableKey } from "./stripeClient";
-import { sendQuoteRequestEmail } from "./gmail";
+import { sendQuoteRequestEmail, sendReservationEmail } from "./gmail";
 import { triggerBlogGeneration } from "./cron";
 import { registerSEORoutes } from "./seo";
 import OpenAI from "openai";
@@ -18,26 +16,10 @@ export async function registerRoutes(
   // Register SEO routes (robots.txt, sitemap.xml)
   registerSEORoutes(app);
   
-  // Create trip inquiry
+  // Create trip inquiry (quote request)
   app.post("/api/trip-inquiries", async (req, res) => {
     try {
-      const { recaptchaToken, ...bodyData } = req.body;
-      
-      // Verify reCAPTCHA token if provided
-      if (recaptchaToken && process.env.RECAPTCHA_SECRET_KEY) {
-        const verifyUrl = 'https://www.google.com/recaptcha/api/siteverify';
-        const verifyResponse = await fetch(verifyUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: `secret=${process.env.RECAPTCHA_SECRET_KEY}&response=${recaptchaToken}`
-        });
-        const verifyData = await verifyResponse.json() as { success: boolean; score?: number };
-        if (!verifyData.success || (verifyData.score !== undefined && verifyData.score < 0.5)) {
-          return res.status(400).json({ message: "Security verification failed. Please try again." });
-        }
-      }
-      
-      const validationResult = insertTripInquirySchema.safeParse(bodyData);
+      const validationResult = insertTripInquirySchema.safeParse(req.body);
       
       if (!validationResult.success) {
         const error = fromZodError(validationResult.error);
@@ -88,60 +70,36 @@ export async function registerRoutes(
     }
   });
 
-  // Get Stripe publishable key
-  app.get("/api/stripe/config", async (_req, res) => {
+  // Create reservation request (no payment, email only)
+  app.post("/api/reservations", async (req, res) => {
     try {
-      const publishableKey = await getStripePublishableKey();
-      res.json({ publishableKey });
-    } catch (error: any) {
-      res.status(500).json({ message: error.message || "Failed to get Stripe config" });
-    }
-  });
+      const { name, email, dates, guests, message, location, vehicleType, hasGuide, estimatedTotal, numberOfPeople } = req.body;
 
-  // Get reCAPTCHA site key
-  app.get("/api/recaptcha/config", async (_req, res) => {
-    try {
-      const siteKey = process.env.RECAPTCHA_SITE_KEY || "";
-      res.json({ siteKey });
-    } catch (error: any) {
-      res.status(500).json({ message: error.message || "Failed to get reCAPTCHA config" });
-    }
-  });
-
-  // Create checkout session for trip deposit
-  app.post("/api/trip-inquiries/:id/checkout", async (req, res) => {
-    try {
-      const inquiryId = parseInt(req.params.id);
-      const inquiry = await storage.getTripInquiry(inquiryId);
-
-      if (!inquiry) {
-        return res.status(404).json({ message: "Trip inquiry not found" });
+      if (!name || !email || !dates) {
+        return res.status(400).json({ message: "Name, email, and travel date are required" });
       }
 
-      if (inquiry.depositAmount <= 0) {
-        return res.status(400).json({ message: "No deposit amount calculated" });
-      }
+      await sendReservationEmail({
+        name,
+        email,
+        dates,
+        guests: guests || numberOfPeople,
+        message: message || "",
+        location: location || "Tokyo",
+        vehicleType: vehicleType || "Luxury Van",
+        hasGuide: hasGuide || false,
+        estimatedTotal: estimatedTotal || 0,
+        numberOfPeople: numberOfPeople || guests || 1
+      });
 
-      const tripDescription = `${inquiry.location} trip for ${inquiry.numberOfPeople} guests - ${inquiry.dates}`;
-      const baseUrl = `${req.protocol}://${req.get('host')}`;
-
-      const session = await stripeService.createDepositCheckoutSession(
-        inquiry.id,
-        inquiry.depositAmount,
-        inquiry.email,
-        tripDescription,
-        `${baseUrl}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
-        `${baseUrl}/payment-cancelled`
-      );
-
-      await storage.updateTripInquiryPayment(inquiry.id, session.id, 'checkout_started');
-
-      res.json({ url: session.url });
+      console.log('Reservation email sent successfully for:', name);
+      res.status(201).json({ success: true, message: "Reservation request submitted successfully" });
     } catch (error: any) {
-      console.error('Checkout error:', error);
-      res.status(500).json({ message: error.message || "Failed to create checkout session" });
+      console.error('Failed to send reservation email:', error.message);
+      res.status(500).json({ message: error.message || "Failed to submit reservation" });
     }
   });
+
 
   // Blog routes
   // Get published blogs (public)

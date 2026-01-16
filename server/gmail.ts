@@ -120,6 +120,63 @@ Sent from AA Japan Tours website
   });
 }
 
+interface ReservationData {
+  name: string;
+  email: string;
+  dates: string;
+  guests: number;
+  message?: string;
+  location: string;
+  vehicleType: string;
+  hasGuide: boolean;
+  estimatedTotal: number;
+  numberOfPeople: number;
+}
+
+export async function sendReservationEmail(data: ReservationData): Promise<void> {
+  const gmail = await getUncachableGmailClient();
+
+  const emailSubject = `Reservation Request from ${data.name} - ${data.location} - ${data.dates}`;
+  const emailBody = `
+New Reservation Request from AA Japan Tours Website
+
+CUSTOMER INFORMATION:
+- Name: ${data.name}
+- Email: ${data.email}
+- Travel Date: ${data.dates}
+- Number of Guests: ${data.numberOfPeople}
+
+RESERVATION DETAILS:
+- Destination: ${data.location}
+- Vehicle: ${data.vehicleType}
+- English Guide: ${data.hasGuide ? "Yes" : "No"}
+- Estimated Total: $${data.estimatedTotal}/day
+
+SPECIAL REQUESTS:
+${data.message || "None"}
+
+---
+This reservation request is pending payment confirmation.
+Please contact the customer to arrange payment.
+
+Sent from AA Japan Tours website
+  `.trim();
+
+  const rawMessage = createRawMessage(
+    'rsv@air-atokyo.com',
+    emailSubject,
+    emailBody,
+    data.email
+  );
+
+  await gmail.users.messages.send({
+    userId: 'me',
+    requestBody: {
+      raw: rawMessage
+    }
+  });
+}
+
 function createRawMessage(to: string, subject: string, body: string, replyTo: string): string {
   const message = [
     `To: ${to}`,

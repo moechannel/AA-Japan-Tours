@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Star, Search, CreditCard, Loader2, ChevronDown, MapPin, Calendar, Users, Car, UserCheck, Check, Minus, Plus, Sparkles } from "lucide-react";
+import { Star, Search, Loader2, ChevronDown, MapPin, Calendar, Users, Car, UserCheck, Check, Minus, Plus, Sparkles, Send, CheckCircle } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
@@ -7,7 +7,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useMutation } from "@tanstack/react-query";
-import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { useTripConfig } from "@/contexts/TripContext";
 import heroImage from "@assets/generated_images/tokyo_sunset_with_mt_fuji.png";
 
@@ -482,9 +481,9 @@ function CompactSearchBar() {
 
 function EstimatedTotalBar() {
   const { config } = useTripConfig();
-  const { executeRecaptcha } = useGoogleReCaptcha();
-  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
-  const [paymentForm, setPaymentForm] = useState({
+  const [isReservationModalOpen, setIsReservationModalOpen] = useState(false);
+  const [reservationSuccess, setReservationSuccess] = useState(false);
+  const [reservationForm, setReservationForm] = useState({
     name: "",
     email: "",
     dates: "",
@@ -498,7 +497,6 @@ function EstimatedTotalBar() {
   };
 
   const currentPrice = vehiclePrices[config.vehicleType] || 600;
-  const depositAmount = Math.round(currentPrice * 0.2);
 
   const scrollToContact = () => {
     const contactSection = document.getElementById("contact");
@@ -507,73 +505,55 @@ function EstimatedTotalBar() {
     }
   };
 
-  const createInquiryMutation = useMutation({
+  const createReservationMutation = useMutation({
     mutationFn: async (data: any) => {
-      const response = await fetch("/api/trip-inquiries", {
+      const response = await fetch("/api/reservations", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
       });
-      if (!response.ok) throw new Error("Failed to create inquiry");
-      return response.json();
-    }
-  });
-
-  const checkoutMutation = useMutation({
-    mutationFn: async (inquiryId: number) => {
-      const response = await fetch(`/api/trip-inquiries/${inquiryId}/checkout`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" }
-      });
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.message || "Failed to create checkout");
-      }
+      if (!response.ok) throw new Error("Failed to submit reservation");
       return response.json();
     },
-    onSuccess: (data) => {
-      if (data.url) {
-        window.location.href = data.url;
-      }
+    onSuccess: () => {
+      setReservationSuccess(true);
     },
     onError: (error: Error) => {
-      alert(`Payment error: ${error.message}. Please try again.`);
+      alert(`Error: ${error.message}. Please try again.`);
     }
   });
 
-  const handlePayDeposit = async () => {
-    if (!paymentForm.name || !paymentForm.email || !paymentForm.dates) return;
+  const handleConfirmReservation = async () => {
+    if (!reservationForm.name || !reservationForm.email || !reservationForm.dates) return;
     
-    if (!executeRecaptcha) {
-      alert('Security check not ready. Please try again.');
-      return;
-    }
+    const vehicleNames: Record<string, string> = {
+      "luxury-van": "Luxury Van (up to 6 guests)",
+      "mini-bus": "Mini Bus (up to 13 guests)",
+      "large-bus": "Large Bus (up to 45 guests)"
+    };
     
-    const recaptchaToken = await executeRecaptcha('payment');
-    
-    const inquiryData = {
-      name: paymentForm.name,
-      email: paymentForm.email,
-      dates: paymentForm.dates,
-      guests: String(config.numberOfPeople),
-      message: paymentForm.message || null,
+    const reservationData = {
+      name: reservationForm.name,
+      email: reservationForm.email,
+      dates: reservationForm.dates,
+      guests: config.numberOfPeople,
+      message: reservationForm.message || "",
       location: config.location || "Tokyo",
-      hasVehicle: config.hasVehicle,
-      vehicleType: config.vehicleType,
+      vehicleType: vehicleNames[config.vehicleType] || config.vehicleType,
       hasGuide: config.hasGuide,
-      hasRestaurants: false,
-      hasTickets: false,
-      hasVip: false,
-      hasCulture: false,
-      cultureExperiences: [],
       estimatedTotal: currentPrice,
-      depositAmount: depositAmount,
-      numberOfPeople: config.numberOfPeople,
-      recaptchaToken: recaptchaToken
+      numberOfPeople: config.numberOfPeople
     };
 
-    const inquiry = await createInquiryMutation.mutateAsync(inquiryData);
-    await checkoutMutation.mutateAsync(inquiry.id);
+    await createReservationMutation.mutateAsync(reservationData);
+  };
+
+  const handleCloseModal = () => {
+    setIsReservationModalOpen(false);
+    if (reservationSuccess) {
+      setReservationSuccess(false);
+      setReservationForm({ name: "", email: "", dates: "", message: "" });
+    }
   };
 
   return (
@@ -592,105 +572,123 @@ function EstimatedTotalBar() {
               <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Starting From</span>
               <p className="text-2xl font-bold text-gray-800">${currentPrice}<span className="text-sm font-normal text-gray-500">/day</span></p>
             </div>
-            <div className="h-10 w-px bg-gray-200"></div>
-            <div>
-              <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Deposit (20%)</span>
-              <p className="text-2xl font-bold text-[#1a2e4a]">${depositAmount}</p>
-            </div>
           </div>
           
           {/* Buttons */}
           <div className="flex gap-3 pr-2">
-            <Dialog open={isPaymentModalOpen} onOpenChange={setIsPaymentModalOpen}>
+            <Dialog open={isReservationModalOpen} onOpenChange={handleCloseModal}>
               <DialogTrigger asChild>
                 <button 
                   className="rounded-full bg-[#1a2e4a] text-white hover:bg-[#152438] font-semibold px-6 py-3 flex items-center gap-2 transition-colors"
-                  data-testid="button-pay-deposit-hero"
+                  data-testid="button-confirm-reservation"
+                  onClick={() => setIsReservationModalOpen(true)}
                 >
-                  <CreditCard className="w-4 h-4" />
-                  Pay Deposit (${depositAmount})
+                  <Send className="w-4 h-4" />
+                  Confirm Reservation
                 </button>
               </DialogTrigger>
               <DialogContent className="bg-white text-gray-900 max-w-md">
-                <DialogHeader>
-                  <DialogTitle>Pay Deposit</DialogTitle>
-                  <DialogDescription>
-                    Secure your booking with a 20% deposit. You'll be redirected to our secure payment page.
-                  </DialogDescription>
-                </DialogHeader>
-                <div className="space-y-4 mt-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="pay-name">Full Name *</Label>
-                    <Input 
-                      id="pay-name"
-                      value={paymentForm.name}
-                      onChange={(e) => setPaymentForm(prev => ({ ...prev, name: e.target.value }))}
-                      placeholder="Taro Tanaka"
-                      data-testid="input-pay-name"
-                    />
+                {reservationSuccess ? (
+                  <div className="text-center py-8">
+                    <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
+                    <DialogTitle className="text-2xl font-bold text-[#1a2e4a] mb-2">Thank You!</DialogTitle>
+                    <DialogDescription className="text-gray-600 text-base">
+                      Your reservation request has been received. We will contact you shortly to confirm your booking.
+                    </DialogDescription>
+                    <Button 
+                      className="mt-6 bg-[#1a2e4a] hover:bg-[#152438]"
+                      onClick={handleCloseModal}
+                    >
+                      Close
+                    </Button>
                   </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="pay-email">Email *</Label>
-                    <Input 
-                      id="pay-email"
-                      type="email"
-                      value={paymentForm.email}
-                      onChange={(e) => setPaymentForm(prev => ({ ...prev, email: e.target.value }))}
-                      placeholder="your@email.com"
-                      data-testid="input-pay-email"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="pay-dates">Travel Date *</Label>
-                    <Input 
-                      id="pay-dates"
-                      value={paymentForm.dates}
-                      onChange={(e) => setPaymentForm(prev => ({ ...prev, dates: e.target.value }))}
-                      placeholder="e.g., March 15, 2025"
-                      data-testid="input-pay-dates"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="pay-message">Special Requests (Optional)</Label>
-                    <Input 
-                      id="pay-message"
-                      value={paymentForm.message}
-                      onChange={(e) => setPaymentForm(prev => ({ ...prev, message: e.target.value }))}
-                      placeholder="Any special requirements"
-                      data-testid="input-pay-message"
-                    />
-                  </div>
-                  
-                  <div className="bg-gray-100 rounded-lg p-4 mt-4">
-                    <div className="flex justify-between text-sm">
-                      <span className="text-gray-600">Trip Total ({config.numberOfPeople} guests)</span>
-                      <span className="font-medium">${currentPrice}/day</span>
+                ) : (
+                  <>
+                    <DialogHeader>
+                      <DialogTitle>Confirm Reservation</DialogTitle>
+                      <DialogDescription>
+                        Submit your reservation request. Our team will contact you to finalize your booking.
+                      </DialogDescription>
+                    </DialogHeader>
+                    <div className="space-y-4 mt-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="res-name">Full Name *</Label>
+                        <Input 
+                          id="res-name"
+                          value={reservationForm.name}
+                          onChange={(e) => setReservationForm(prev => ({ ...prev, name: e.target.value }))}
+                          placeholder="Taro Tanaka"
+                          data-testid="input-res-name"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="res-email">Email *</Label>
+                        <Input 
+                          id="res-email"
+                          type="email"
+                          value={reservationForm.email}
+                          onChange={(e) => setReservationForm(prev => ({ ...prev, email: e.target.value }))}
+                          placeholder="your@email.com"
+                          data-testid="input-res-email"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="res-dates">Travel Date *</Label>
+                        <Input 
+                          id="res-dates"
+                          value={reservationForm.dates}
+                          onChange={(e) => setReservationForm(prev => ({ ...prev, dates: e.target.value }))}
+                          placeholder="e.g., March 15, 2025"
+                          data-testid="input-res-dates"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="res-message">Special Requests (Optional)</Label>
+                        <Input 
+                          id="res-message"
+                          value={reservationForm.message}
+                          onChange={(e) => setReservationForm(prev => ({ ...prev, message: e.target.value }))}
+                          placeholder="Any special requirements"
+                          data-testid="input-res-message"
+                        />
+                      </div>
+                      
+                      <div className="bg-gray-100 rounded-lg p-4 mt-4">
+                        <div className="flex justify-between text-sm">
+                          <span className="text-gray-600">Trip Total ({config.numberOfPeople} guests)</span>
+                          <span className="font-medium">${currentPrice}/day</span>
+                        </div>
+                        <div className="flex justify-between text-sm mt-1">
+                          <span className="text-gray-600">Vehicle</span>
+                          <span className="font-medium">{config.vehicleType === "luxury-van" ? "Luxury Van" : config.vehicleType === "mini-bus" ? "Mini Bus" : "Large Bus"}</span>
+                        </div>
+                        <div className="flex justify-between text-sm mt-1">
+                          <span className="text-gray-600">Guide</span>
+                          <span className="font-medium">{config.hasGuide ? "English Guide" : "No Guide"}</span>
+                        </div>
+                      </div>
+                      
+                      <Button 
+                        className="w-full bg-[#1a2e4a] hover:bg-[#152438]"
+                        onClick={handleConfirmReservation}
+                        disabled={!reservationForm.name || !reservationForm.email || !reservationForm.dates || createReservationMutation.isPending}
+                        data-testid="button-submit-reservation"
+                      >
+                        {createReservationMutation.isPending ? (
+                          <>
+                            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                            Submitting...
+                          </>
+                        ) : (
+                          <>
+                            <Send className="w-4 h-4 mr-2" />
+                            Submit Reservation
+                          </>
+                        )}
+                      </Button>
                     </div>
-                    <div className="flex justify-between text-lg font-bold mt-2">
-                      <span>Deposit (20%)</span>
-                      <span className="text-[#1a2e4a]">${depositAmount}</span>
-                    </div>
-                  </div>
-                  
-                  <Button 
-                    className="w-full bg-[#1a2e4a] hover:bg-[#152438]"
-                    onClick={handlePayDeposit}
-                    disabled={!paymentForm.name || !paymentForm.email || !paymentForm.dates || createInquiryMutation.isPending || checkoutMutation.isPending}
-                    data-testid="button-proceed-payment"
-                  >
-                    {(createInquiryMutation.isPending || checkoutMutation.isPending) ? (
-                      <>
-                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                        Processing...
-                      </>
-                    ) : (
-                      <>
-                        <CreditCard className="w-4 h-4 mr-2" />
-                        Proceed to Payment
-                      </>
-                    )}
-                  </Button>
-                </div>
+                  </>
+                )}
               </DialogContent>
             </Dialog>
             <Button 
@@ -713,96 +711,107 @@ function EstimatedTotalBar() {
             <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Per Day From</span>
             <p className="text-2xl font-bold text-gray-800">${currentPrice}</p>
           </div>
-          <div>
-            <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wide">Deposit</span>
-            <p className="text-xl font-bold text-gray-800">${depositAmount}</p>
-          </div>
         </div>
         <div className="flex gap-2">
-          <Dialog open={isPaymentModalOpen} onOpenChange={setIsPaymentModalOpen}>
+          <Dialog open={isReservationModalOpen} onOpenChange={handleCloseModal}>
             <DialogTrigger asChild>
               <button 
                 className="flex-1 rounded-full bg-[#1a2e4a] text-white hover:bg-[#152438] font-semibold px-4 py-3 flex items-center justify-center gap-2 text-sm transition-colors"
+                onClick={() => setIsReservationModalOpen(true)}
               >
-                <CreditCard className="w-4 h-4" />
-                Pay Deposit
+                <Send className="w-4 h-4" />
+                Confirm Reservation
               </button>
             </DialogTrigger>
             <DialogContent className="bg-white text-gray-900 max-w-md">
-              <DialogHeader>
-                <DialogTitle>Pay Deposit</DialogTitle>
-                <DialogDescription>
-                  Secure your booking with a 20% deposit. You'll be redirected to our secure payment page.
-                </DialogDescription>
-              </DialogHeader>
-              <div className="space-y-4 mt-4">
-                <div className="space-y-2">
-                  <Label htmlFor="mobile-pay-name">Full Name *</Label>
-                  <Input 
-                    id="mobile-pay-name"
-                    value={paymentForm.name}
-                    onChange={(e) => setPaymentForm(prev => ({ ...prev, name: e.target.value }))}
-                    placeholder="Taro Tanaka"
-                  />
+              {reservationSuccess ? (
+                <div className="text-center py-8">
+                  <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
+                  <DialogTitle className="text-2xl font-bold text-[#1a2e4a] mb-2">Thank You!</DialogTitle>
+                  <DialogDescription className="text-gray-600 text-base">
+                    Your reservation request has been received. We will contact you shortly to confirm your booking.
+                  </DialogDescription>
+                  <Button 
+                    className="mt-6 bg-[#1a2e4a] hover:bg-[#152438]"
+                    onClick={handleCloseModal}
+                  >
+                    Close
+                  </Button>
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="mobile-pay-email">Email *</Label>
-                  <Input 
-                    id="mobile-pay-email"
-                    type="email"
-                    value={paymentForm.email}
-                    onChange={(e) => setPaymentForm(prev => ({ ...prev, email: e.target.value }))}
-                    placeholder="your@email.com"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="mobile-pay-dates">Travel Date *</Label>
-                  <Input 
-                    id="mobile-pay-dates"
-                    value={paymentForm.dates}
-                    onChange={(e) => setPaymentForm(prev => ({ ...prev, dates: e.target.value }))}
-                    placeholder="e.g., March 15, 2025"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="mobile-pay-message">Special Requests (Optional)</Label>
-                  <Input 
-                    id="mobile-pay-message"
-                    value={paymentForm.message}
-                    onChange={(e) => setPaymentForm(prev => ({ ...prev, message: e.target.value }))}
-                    placeholder="Any special requirements"
-                  />
-                </div>
-                
-                <div className="bg-gray-100 rounded-lg p-4 mt-4">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Trip Total ({config.numberOfPeople} guests)</span>
-                    <span className="font-medium">${currentPrice}/day</span>
+              ) : (
+                <>
+                  <DialogHeader>
+                    <DialogTitle>Confirm Reservation</DialogTitle>
+                    <DialogDescription>
+                      Submit your reservation request. Our team will contact you to finalize your booking.
+                    </DialogDescription>
+                  </DialogHeader>
+                  <div className="space-y-4 mt-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="mobile-res-name">Full Name *</Label>
+                      <Input 
+                        id="mobile-res-name"
+                        value={reservationForm.name}
+                        onChange={(e) => setReservationForm(prev => ({ ...prev, name: e.target.value }))}
+                        placeholder="Taro Tanaka"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="mobile-res-email">Email *</Label>
+                      <Input 
+                        id="mobile-res-email"
+                        type="email"
+                        value={reservationForm.email}
+                        onChange={(e) => setReservationForm(prev => ({ ...prev, email: e.target.value }))}
+                        placeholder="your@email.com"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="mobile-res-dates">Travel Date *</Label>
+                      <Input 
+                        id="mobile-res-dates"
+                        value={reservationForm.dates}
+                        onChange={(e) => setReservationForm(prev => ({ ...prev, dates: e.target.value }))}
+                        placeholder="e.g., March 15, 2025"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="mobile-res-message">Special Requests (Optional)</Label>
+                      <Input 
+                        id="mobile-res-message"
+                        value={reservationForm.message}
+                        onChange={(e) => setReservationForm(prev => ({ ...prev, message: e.target.value }))}
+                        placeholder="Any special requirements"
+                      />
+                    </div>
+                    
+                    <div className="bg-gray-100 rounded-lg p-4 mt-4">
+                      <div className="flex justify-between text-sm">
+                        <span className="text-gray-600">Trip Total ({config.numberOfPeople} guests)</span>
+                        <span className="font-medium">${currentPrice}/day</span>
+                      </div>
+                    </div>
+                    
+                    <Button 
+                      className="w-full bg-[#1a2e4a] hover:bg-[#152438]"
+                      onClick={handleConfirmReservation}
+                      disabled={!reservationForm.name || !reservationForm.email || !reservationForm.dates || createReservationMutation.isPending}
+                    >
+                      {createReservationMutation.isPending ? (
+                        <>
+                          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                          Submitting...
+                        </>
+                      ) : (
+                        <>
+                          <Send className="w-4 h-4 mr-2" />
+                          Submit Reservation
+                        </>
+                      )}
+                    </Button>
                   </div>
-                  <div className="flex justify-between text-lg font-bold mt-2">
-                    <span>Deposit (20%)</span>
-                    <span className="text-[#1a2e4a]">${depositAmount}</span>
-                  </div>
-                </div>
-                
-                <Button 
-                  className="w-full bg-[#1a2e4a] hover:bg-[#152438]"
-                  onClick={handlePayDeposit}
-                  disabled={!paymentForm.name || !paymentForm.email || !paymentForm.dates || createInquiryMutation.isPending || checkoutMutation.isPending}
-                >
-                  {(createInquiryMutation.isPending || checkoutMutation.isPending) ? (
-                    <>
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      Processing...
-                    </>
-                  ) : (
-                    <>
-                      <CreditCard className="w-4 h-4 mr-2" />
-                      Proceed to Payment
-                    </>
-                  )}
-                </Button>
-              </div>
+                </>
+              )}
             </DialogContent>
           </Dialog>
           <Button 
